@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ChevronDown, MapPin, Menu, Phone, X } from 'lucide-react';
@@ -89,12 +90,25 @@ export function Header() {
       )}
     >
       <div className="mx-auto flex h-full max-w-[1440px] items-center justify-between gap-8 px-4 sm:px-8 lg:px-12">
-        {/* Zone 1: Single-Element Brand Wordmark */}
+        {/* Zone 1: Brand Mark + Wordmark (single clean link) */}
         <Link
           href="/"
-          className="font-display text-2xl font-extrabold tracking-[0.02em] text-[var(--text-primary)] whitespace-nowrap shrink-0 hover:text-[var(--accent)] transition-colors"
+          className="group inline-flex items-center gap-2.5 whitespace-nowrap shrink-0"
         >
-          Vicky&apos;s Gym
+          <span className="relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden border border-white/15 bg-[#0B0B0A] group-hover:border-[var(--accent)] transition-colors">
+            <Image
+              src="/images/brand-logo.png"
+              alt="Vicky's Gym monogram emblem"
+              width={36}
+              height={36}
+              priority
+              referrerPolicy="no-referrer"
+              className="h-full w-full object-cover"
+            />
+          </span>
+          <span className="font-display text-2xl font-extrabold tracking-[0.02em] text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors">
+            Vicky&apos;s Gym
+          </span>
         </Link>
 
         {/* Zone 2: 5 Clean Single-Line Navigation Links */}

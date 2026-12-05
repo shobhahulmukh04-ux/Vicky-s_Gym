@@ -95,14 +95,14 @@ export function HeroSection() {
       </motion.div>
 
       {/* Main Above-the-Fold Editorial Composition */}
-      <div className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-end px-4 pt-16 pb-12 sm:px-8 lg:px-12 lg:pb-16">
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
+      <div className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-end px-4 pt-8 pb-7 sm:px-8 lg:px-12 lg:pt-10 lg:pb-10">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
             <motion.div
               initial={prefersReduced ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-              className="mb-5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-medium text-[var(--text-secondary)]"
+              className="mb-3.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-medium text-[var(--text-secondary)]"
             >
               <span className="text-[var(--accent)] font-semibold">
                 Dahisar East · Dahisar West · Malad East
@@ -120,7 +120,7 @@ export function HeroSection() {
               initial={prefersReduced ? false : { opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.48, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
-              className="font-display font-extrabold leading-[0.95] tracking-[-0.01em] text-[clamp(3rem,6.4vw,5.5rem)] text-[var(--text-primary)] max-w-4xl"
+              className="font-display font-extrabold leading-[0.94] tracking-[-0.01em] text-[clamp(2.65rem,5.2vw,4.75rem)] text-[var(--text-primary)] max-w-4xl"
             >
               Northern Mumbai&apos;s training house — built for real strength.
             </motion.h1>
@@ -129,7 +129,7 @@ export function HeroSection() {
               initial={prefersReduced ? false : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.48, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-5 max-w-2xl text-base sm:text-lg leading-relaxed text-[var(--text-primary)]/85"
+              className="mt-4 max-w-2xl text-sm sm:text-base lg:text-lg leading-relaxed text-[var(--text-primary)]/85"
             >
               Full-floor air conditioning, certified floor coaches, an outdoor synthetic turf lane,
               steam recovery, and transparent memberships from ₹3,000/month — zero lock-in stress.
@@ -139,12 +139,12 @@ export function HeroSection() {
               initial={prefersReduced ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center"
+              className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center"
             >
               <PondRippleLink
                 href="/free-trial"
                 onClick={() => trackEvent('cta_click', { location: 'hero_primary' })}
-                className="inline-flex h-13 items-center justify-center bg-[var(--accent)] px-8 text-sm font-semibold text-[var(--accent-fg)] hover:bg-[var(--accent-hover)] transition-colors whitespace-nowrap"
+                className="inline-flex h-12 items-center justify-center bg-[var(--accent)] px-8 text-sm font-semibold text-[var(--accent-fg)] hover:bg-[var(--accent-hover)] transition-colors whitespace-nowrap"
               >
                 <span>{SITE_CONFIG.hero.primaryCta}</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -153,7 +153,7 @@ export function HeroSection() {
               <a
                 href={SITE_CONFIG.primaryPhoneHref}
                 onClick={() => trackEvent('call_click', { location: 'hero_secondary' })}
-                className="inline-flex h-13 items-center justify-center gap-2.5 border border-white/25 bg-[#0B0B0A]/75 px-7 text-sm font-semibold text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors font-mono tabular-nums whitespace-nowrap"
+                className="inline-flex h-12 items-center justify-center gap-2.5 border border-white/25 bg-[#0B0B0A]/75 px-7 text-sm font-semibold text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors font-mono tabular-nums whitespace-nowrap"
               >
                 <Phone className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
                 <span>{SITE_CONFIG.primaryPhoneDisplay}</span>
@@ -162,8 +162,8 @@ export function HeroSection() {
           </div>
 
           {/* Right Quiet Editorial Cue & Accessible Video Toggle */}
-          <div className="lg:col-span-4 flex flex-row items-center justify-between lg:flex-col lg:items-end lg:justify-end gap-4">
-            <div className="text-xs text-[var(--text-secondary)] lg:text-right space-y-1">
+          <div className="lg:col-span-4 flex flex-row items-center justify-between lg:flex-col lg:items-end lg:justify-end gap-3.5">
+            <div className="text-xs text-[var(--text-secondary)] lg:text-right space-y-0.5">
               <div className="font-mono text-[var(--text-primary)] tabular-nums">
                 Mon–Sat 6:00 AM – 11:00 PM
               </div>
@@ -179,7 +179,7 @@ export function HeroSection() {
                     ? 'Pause background gym walkthrough video'
                     : 'Play background gym walkthrough video'
                 }
-                className="inline-flex h-10 items-center gap-2 border border-white/20 bg-[#0B0B0A]/80 px-4 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--accent)] transition-colors whitespace-nowrap"
+                className="inline-flex h-10 items-center gap-2 border border-white/20 bg-[#0B0B0A]/80 px-4 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--accent)] transition-colors whitespace-nowrap cursor-pointer"
               >
                 {isPlaying ? (
                   <>
@@ -199,18 +199,20 @@ export function HeroSection() {
       </div>
 
       {/* Full-Width 4-Column Architectural Proof Ledger */}
-      <div className="border-t border-white/12 bg-[#0B0B0A]/92">
+      <div className="border-t border-white/12 bg-[#0B0B0A]/94">
         <div className="mx-auto grid max-w-[1440px] grid-cols-2 divide-x divide-y divide-white/10 sm:divide-y-0 lg:grid-cols-4">
           {SITE_CONFIG.trustStats.map((stat) => (
-            <div key={stat.label} className="px-5 py-6 sm:px-8 lg:px-10">
-              <div className="font-display text-3xl sm:text-4xl font-extrabold leading-none text-[var(--text-primary)] tabular-nums">
+            <div key={stat.label} className="px-4 py-4 sm:px-8 lg:px-10 lg:py-5">
+              <div className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold leading-none text-[var(--text-primary)] tabular-nums">
                 {stat.value}
                 <span className="text-[var(--accent)]">{stat.suffix}</span>
               </div>
-              <div className="mt-2 text-sm font-semibold text-[var(--text-primary)]">
+              <div className="mt-1.5 text-xs sm:text-sm font-semibold text-[var(--text-primary)]">
                 {stat.label}
               </div>
-              <div className="mt-0.5 text-xs text-[var(--text-secondary)]">{stat.detail}</div>
+              <div className="mt-0.5 text-[11px] sm:text-xs text-[var(--text-secondary)]">
+                {stat.detail}
+              </div>
             </div>
           ))}
         </div>

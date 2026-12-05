@@ -112,13 +112,13 @@ export function FreeTrialForm({
       <div
         role="status"
         aria-live="polite"
-        className="rounded-2xl border border-[var(--accent)]/60 bg-[var(--surface-900)] p-7 sm:p-9 space-y-6"
+        className="border border-[var(--accent)]/60 bg-[#131311] p-7 sm:p-9 space-y-6"
       >
         <div className="flex items-start gap-3">
           <CheckCircle2 className="mt-0.5 h-7 w-7 shrink-0 text-[var(--success)]" aria-hidden="true" />
           <div>
-            <div className="font-mono text-xs uppercase tracking-[0.08em] text-[var(--accent)]">
-              {submitted.duplicate ? 'EXISTING BOOKING FOUND' : `REF ${submitted.id}`}
+            <div className="font-mono text-xs text-[var(--accent)]">
+              {submitted.duplicate ? 'Existing Booking Found' : `Ref ${submitted.id}`}
             </div>
             <h2 className="mt-1 font-display text-2xl font-extrabold text-[var(--text-primary)]">
               {submitted.duplicate
@@ -130,7 +130,7 @@ export function FreeTrialForm({
 
         <p className="text-sm leading-relaxed text-[var(--text-secondary)]">{submitted.message}</p>
 
-        <div className="rounded-xl border border-[var(--surface-700)] bg-[var(--surface-950)] p-4 text-xs space-y-1.5">
+        <div className="border border-white/12 bg-[#0B0B0A] p-4 text-xs space-y-1.5">
           <div className="flex justify-between gap-2">
             <span className="text-[var(--text-secondary)]">Branch</span>
             <span className="font-semibold text-[var(--text-primary)]">{submitted.branch}</span>
@@ -196,7 +196,7 @@ export function FreeTrialForm({
       onSubmit={handleSubmit(onSubmit)}
       onFocus={handleFirstInteraction}
       noValidate
-      className="rounded-2xl border border-[var(--surface-700)] bg-[var(--surface-900)] p-6 sm:p-8 space-y-5"
+      className="border border-white/12 bg-[#131311] p-6 sm:p-8 space-y-5"
     >
       {/* Hidden Honeypot */}
       <div className="hidden" aria-hidden="true">

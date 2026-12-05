@@ -21,23 +21,21 @@ export default function GalleryPage() {
           { name: 'Gallery', path: '/gallery' },
         ])}
       />
-      <section className="bg-[var(--surface-950)] pt-24 pb-8 lg:pt-28">
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--accent)]">
-              FLOOR &amp; EQUIPMENT TOUR
-            </p>
-            <h1 className="mt-3 font-display text-4xl font-extrabold tracking-[-0.025em] text-[var(--text-primary)] sm:text-5xl">
-              Step inside our Dahisar &amp; Malad training spaces
+      <section className="bg-[#0B0B0A] pt-28 pb-10 lg:pt-32">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
+          <div className="max-w-3xl">
+            <p className="text-sm font-medium text-[var(--accent)]">Floor &amp; Equipment Tour</p>
+            <h1 className="mt-3 font-display text-4xl font-extrabold leading-[0.95] tracking-[-0.015em] text-[var(--text-primary)] sm:text-6xl">
+              Step inside our Dahisar &amp; Malad training spaces.
             </h1>
-            <p className="mt-4 text-base text-[var(--text-secondary)] leading-relaxed">
+            <p className="mt-4 max-w-2xl text-base text-[var(--text-secondary)] leading-relaxed">
               Click any photo to open full-screen view with keyboard arrow navigation. Filter by
               strength zone, turf lane, cardio studio, or steam recovery.
             </p>
           </div>
 
           {/* Consent-First Photography Policy Callout */}
-          <div className="mt-8 flex flex-col gap-4 rounded-2xl border border-[var(--surface-700)] bg-[var(--surface-900)] p-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-8 flex flex-col gap-4 border border-white/12 bg-[#131311] p-5 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-start gap-3">
               <ShieldCheck
                 className="mt-0.5 h-5 w-5 shrink-0 text-[var(--accent)]"
@@ -45,9 +43,9 @@ export default function GalleryPage() {
               />
               <div className="text-xs sm:text-sm text-[var(--text-secondary)]">
                 <strong className="text-[var(--text-primary)]">Member Photo Consent Policy:</strong>{' '}
-                Every real member photograph published on Vicky&apos;s Gym digital channels requires
-                a signed DPDP-compliant release form. Demo imagery below is staged for client
-                preview prior to the on-site branch photo shoot.
+                Every member photograph published on Vicky&apos;s Gym channels requires a signed
+                DPDP-compliant release form. We never publish candid floor photos without explicit
+                permission.
               </div>
             </div>
             <a

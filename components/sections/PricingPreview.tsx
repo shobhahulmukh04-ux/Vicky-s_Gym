@@ -13,6 +13,7 @@ import { cn } from '@/lib/utils';
 
 interface PricingPreviewProps {
   showAllPlans?: boolean;
+  eyebrow?: string;
 }
 
 const PLAN_MONTHS: Record<string, number> = {
@@ -22,7 +23,10 @@ const PLAN_MONTHS: Record<string, number> = {
   annual: 12,
 };
 
-export function PricingPreview({ showAllPlans = false }: PricingPreviewProps) {
+export function PricingPreview({
+  showAllPlans = false,
+  eyebrow = '04. Transparent Membership Ledger',
+}: PricingPreviewProps) {
   const plans = showAllPlans
     ? PRICING_PLANS
     : PRICING_PLANS.filter((p) => ['monthly', 'quarterly', 'half-yearly', 'annual'].includes(p.id));
@@ -48,9 +52,7 @@ export function PricingPreview({ showAllPlans = false }: PricingPreviewProps) {
       <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
         <SilkCurtain className="flex flex-col gap-6 pb-12 lg:flex-row lg:items-end lg:justify-between border-b border-[var(--paper-rule)]">
           <div className="max-w-2xl">
-            <p className="text-sm font-semibold text-[var(--accent-ink)]">
-              04. Transparent Membership Ledger
-            </p>
+            <p className="text-sm font-semibold text-[var(--accent-ink)]">{eyebrow}</p>
             <h2
               id="pricing-heading"
               className="mt-2 font-display text-4xl font-extrabold leading-[0.96] tracking-[-0.015em] text-[var(--paper-ink)] sm:text-6xl"

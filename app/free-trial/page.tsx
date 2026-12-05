@@ -15,7 +15,7 @@ export const metadata = buildPageMetadata({
 
 export default function FreeTrialPage() {
   return (
-    <div className="bg-[var(--surface-950)] pt-24 pb-16 lg:pt-28 lg:pb-24">
+    <div className="bg-[#0B0B0A] pt-28 pb-20 lg:pt-32 lg:pb-24">
       <StructuredData
         data={buildBreadcrumbJsonLd([
           { name: 'Home', path: '/' },
@@ -23,15 +23,15 @@ export default function FreeTrialPage() {
         ])}
       />
 
-      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl mb-10">
-          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--accent)]">
-            FREE TRIAL BOOKING · UNDER 2 MINUTES
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
+        <div className="max-w-3xl mb-12 border-b border-white/10 pb-8">
+          <p className="text-sm font-medium text-[var(--accent)]">
+            Free Trial Booking · Under 2 Minutes
           </p>
-          <h1 className="mt-3 font-display text-3xl font-extrabold tracking-[-0.025em] text-[var(--text-primary)] sm:text-5xl">
-            Experience the floor before you pay a single rupee
+          <h1 className="mt-3 font-display text-4xl font-extrabold leading-[0.95] tracking-[-0.015em] text-[var(--text-primary)] sm:text-6xl">
+            Experience the floor before you pay a single rupee.
           </h1>
-          <p className="mt-4 text-base text-[var(--text-secondary)] leading-relaxed">
+          <p className="mt-4 max-w-2xl text-base text-[var(--text-secondary)] leading-relaxed">
             Pick your nearest Vicky&apos;s Gym branch and preferred time window. Walk in for a full
             floor tour, equipment trial, and 10-minute form check with a certified coach.
           </p>
@@ -45,8 +45,8 @@ export default function FreeTrialPage() {
 
           {/* Desktop / Tablet Trainer Trust Sidebar */}
           <aside className="lg:col-span-5 space-y-5">
-            <div className="overflow-hidden rounded-2xl border border-[var(--surface-700)] bg-[var(--surface-900)]">
-              <div className="relative aspect-[16/10] w-full">
+            <div className="overflow-hidden border border-white/12 bg-[#131311]">
+              <div className="liquid-glass-card relative aspect-[16/10] w-full">
                 <Image
                   src="/images/coach-session.jpg"
                   alt="Certified Vicky's Gym trainer welcoming a member on the floor"
@@ -58,15 +58,15 @@ export default function FreeTrialPage() {
                 />
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-[#121316] via-transparent to-transparent"
+                  className="absolute inset-0 bg-gradient-to-t from-[#131311] via-transparent to-transparent"
                 />
               </div>
               <div className="p-6 space-y-4">
-                <div className="flex items-center gap-2 text-xs font-mono text-[var(--accent)]">
+                <div className="flex items-center gap-2 font-mono text-xs text-[var(--accent)] tabular-nums">
                   <Star className="h-4 w-4 fill-current" aria-hidden="true" />
-                  <span>4.3★ AVERAGE · 245+ REVIEWS</span>
+                  <span>4.3★ Average · 245+ Public Reviews</span>
                 </div>
-                <h2 className="font-display text-xl font-bold text-[var(--text-primary)]">
+                <h2 className="font-display text-2xl font-bold text-[var(--text-primary)]">
                   What happens during your free trial
                 </h2>
                 <ul className="space-y-2.5 text-sm text-[var(--text-secondary)]">
@@ -88,7 +88,7 @@ export default function FreeTrialPage() {
               </div>
             </div>
 
-            <div className="rounded-2xl border border-[var(--surface-700)] bg-[var(--surface-900)] p-6 space-y-3 text-xs text-[var(--text-secondary)]">
+            <div className="border border-white/12 bg-[#131311] p-6 space-y-3 text-xs text-[var(--text-secondary)]">
               <div className="flex items-center gap-2 font-semibold text-[var(--text-primary)]">
                 <Clock className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
                 <span>Open 7 Days a Week</span>
@@ -96,7 +96,7 @@ export default function FreeTrialPage() {
               <p className="font-mono tabular-nums text-[var(--text-primary)]">
                 {SITE_CONFIG.hoursSummary}
               </p>
-              <div className="flex items-center gap-2 pt-2 border-t border-[var(--surface-700)]">
+              <div className="flex items-center gap-2 pt-3 border-t border-white/10">
                 <ShieldCheck className="h-4 w-4 shrink-0 text-[var(--accent)]" aria-hidden="true" />
                 <span>
                   DPDP-aligned privacy: your number is used strictly to confirm your branch trial.

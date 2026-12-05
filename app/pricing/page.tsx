@@ -40,16 +40,16 @@ export default function PricingPage() {
         ]}
       />
 
-      <section className="bg-[var(--surface-950)] pt-24 pb-6 lg:pt-28">
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--accent)]">
-              MEMBERSHIP PLANS · ZERO HIDDEN FEES
+      <section className="bg-[#0B0B0A] pt-28 pb-12 lg:pt-32 lg:pb-16">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
+          <div className="max-w-3xl">
+            <p className="text-sm font-medium text-[var(--accent)]">
+              Membership Plans · Zero Hidden Fees
             </p>
-            <h1 className="mt-3 font-display text-4xl font-extrabold tracking-[-0.025em] text-[var(--text-primary)] sm:text-5xl">
-              Clear pricing from ₹917/month
+            <h1 className="mt-3 font-display text-4xl font-extrabold leading-[0.95] tracking-[-0.015em] text-[var(--text-primary)] sm:text-6xl">
+              Clear Mumbai pricing from ₹917/month.
             </h1>
-            <p className="mt-4 text-base text-[var(--text-secondary)] leading-relaxed">
+            <p className="mt-4 max-w-2xl text-base text-[var(--text-secondary)] leading-relaxed">
               Every tier gives you full access to our AC floors, heavy weights, cardio studio, and
               certified floor coaches. Start with a free trial first — pay only when you love the
               vibe.
@@ -58,37 +58,46 @@ export default function PricingPage() {
         </div>
       </section>
 
-      <PricingPreview showAllPlans />
+      <PricingPreview showAllPlans eyebrow="01. Membership Tiers" />
 
       {/* Full Inclusions Matrix */}
       <section
         aria-labelledby="compare-heading"
-        className="bg-[var(--surface-900)] py-16 lg:py-24 border-t border-[var(--surface-700)]"
+        className="bg-[#0B0B0A] py-20 lg:py-24 border-t border-white/10"
       >
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
+          <p className="text-sm font-medium text-[var(--accent)]">02. Facility Inclusions Matrix</p>
           <h2
             id="compare-heading"
-            className="font-display text-2xl font-extrabold text-[var(--text-primary)] sm:text-3xl mb-8"
+            className="mt-2 font-display text-3xl font-extrabold leading-[0.98] text-[var(--text-primary)] sm:text-5xl mb-10"
           >
-            What&apos;s included in each membership tier
+            What&apos;s included in each membership tier.
           </h2>
 
-          <div className="overflow-x-auto rounded-2xl border border-[var(--surface-700)] bg-[var(--surface-950)]">
+          <div className="overflow-x-auto border border-white/12 bg-[#131311]">
             <table className="w-full min-w-[640px] border-collapse text-left text-sm">
               <thead>
-                <tr className="border-b border-[var(--surface-700)] text-xs uppercase tracking-[0.06em] text-[var(--text-secondary)]">
-                  <th className="py-4 px-5 font-semibold">Facility / Benefit</th>
-                  <th className="py-4 px-4 font-mono text-center">Monthly (₹3,000)</th>
-                  <th className="py-4 px-4 font-mono text-center text-[var(--accent)]">
+                <tr className="border-b border-white/12 text-xs text-[var(--text-secondary)]">
+                  <th className="py-4 px-5 font-semibold text-[var(--text-primary)]">
+                    Facility / Benefit
+                  </th>
+                  <th className="py-4 px-4 font-mono text-center tabular-nums">
+                    Monthly (₹3,000)
+                  </th>
+                  <th className="py-4 px-4 font-mono text-center font-semibold text-[var(--accent)] tabular-nums">
                     Quarterly (₹5,500)
                   </th>
-                  <th className="py-4 px-4 font-mono text-center">Half-Yearly (₹8,000)</th>
-                  <th className="py-4 px-4 font-mono text-center">Annual (₹11,000)</th>
+                  <th className="py-4 px-4 font-mono text-center tabular-nums">
+                    Half-Yearly (₹8,000)
+                  </th>
+                  <th className="py-4 px-4 font-mono text-center tabular-nums">
+                    Annual (₹11,000)
+                  </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[var(--surface-700)]">
+              <tbody className="divide-y divide-white/10">
                 {COMPARISON_ROWS.map((row) => (
-                  <tr key={row.feature} className="hover:bg-[var(--surface-900)]/60">
+                  <tr key={row.feature} className="hover:bg-white/[0.03] transition-colors">
                     <td className="py-4 px-5 font-medium text-[var(--text-primary)]">
                       {row.feature}
                     </td>
@@ -121,8 +130,8 @@ export default function PricingPage() {
 
       <FaqAccordion
         items={pricingFaqs}
-        eyebrow="PRICING & TRIAL FAQS"
-        heading="Questions about memberships and payments"
+        eyebrow="03. Pricing & Trial FAQs"
+        heading="Questions about memberships and payments."
       />
       <FinalCtaBand />
     </>

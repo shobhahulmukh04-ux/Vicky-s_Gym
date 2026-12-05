@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight, Mail, MapPin, Phone, ShieldCheck } from 'lucide-react';
 import { SITE_CONFIG } from '@/lib/config/site';
@@ -15,9 +16,21 @@ export function Footer() {
           <div className="lg:col-span-4 space-y-5">
             <Link
               href="/"
-              className="inline-block font-display text-3xl font-extrabold tracking-[0.02em] text-[var(--text-primary)]"
+              className="group inline-flex items-center gap-3"
             >
-              Vicky&apos;s Gym
+              <span className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden border border-white/15 bg-[#0B0B0A] group-hover:border-[var(--accent)] transition-colors">
+                <Image
+                  src="/images/brand-logo.png"
+                  alt="Vicky's Gym monogram emblem"
+                  width={44}
+                  height={44}
+                  referrerPolicy="no-referrer"
+                  className="h-full w-full object-cover"
+                />
+              </span>
+              <span className="font-display text-3xl font-extrabold tracking-[0.02em] text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors">
+                Vicky&apos;s Gym
+              </span>
             </Link>
             <p className="max-w-sm text-sm leading-relaxed text-[var(--text-secondary)]">
               Serious strength training, air-conditioned floors, functional turf conditioning, and

@@ -74,6 +74,7 @@ export function buildOrganizationJsonLd(): JsonLdObject {
     telephone: '+91-98334-87070',
     foundingDate: '2019',
     priceRange: '₹₹',
+    logo: `${CANONICAL_DOMAIN}/images/brand-logo.png`,
     image: `${CANONICAL_DOMAIN}/images/hero-gym-floor.jpg`,
     address: {
       '@type': 'PostalAddress',
@@ -205,6 +206,10 @@ export function buildArticleJsonLd(input: {
       '@type': 'Organization',
       name: "Vicky's Gym & Fitness Centre",
       url: CANONICAL_DOMAIN,
+      logo: {
+        '@type': 'ImageObject',
+        url: `${CANONICAL_DOMAIN}/images/brand-logo.png`,
+      },
     },
   };
 }

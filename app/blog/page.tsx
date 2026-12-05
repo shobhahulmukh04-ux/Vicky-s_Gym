@@ -24,33 +24,37 @@ export default function BlogHubPage() {
         ])}
       />
 
-      <section className="bg-[var(--surface-950)] pt-24 pb-16 lg:pt-28 lg:pb-24">
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl mb-12">
-            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--accent)]">
-              TRAINING NOTES &amp; LOCAL GUIDES
+      <section className="bg-[#0B0B0A] pt-28 pb-20 lg:pt-32 lg:pb-24">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
+          <div className="max-w-3xl mb-12 border-b border-white/10 pb-8">
+            <p className="text-sm font-medium text-[var(--accent)]">
+              Training Notes &amp; Local Mumbai Guides
             </p>
-            <h1 className="mt-3 font-display text-4xl font-extrabold tracking-[-0.025em] text-[var(--text-primary)] sm:text-5xl">
-              Practical fitness advice — zero hype
+            <h1 className="mt-3 font-display text-4xl font-extrabold leading-[0.95] tracking-[-0.015em] text-[var(--text-primary)] sm:text-6xl">
+              Practical fitness advice — zero hype.
             </h1>
-            <p className="mt-4 text-base text-[var(--text-secondary)]">
+            <p className="mt-4 max-w-2xl text-base text-[var(--text-secondary)]">
               Honest guides on choosing a gym in Dahisar East, balancing weights with cardio, and
               walking into Day 1 with complete confidence.
             </p>
           </div>
 
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-            {BLOG_ARTICLES.map((post) => (
+            {BLOG_ARTICLES.map((post, idx) => (
               <article
                 key={post.slug}
-                className="group overflow-hidden rounded-2xl border border-[var(--surface-700)] bg-[var(--surface-900)] flex flex-col justify-between"
+                className="group overflow-hidden border border-white/12 bg-[#131311] flex flex-col justify-between"
               >
                 <div>
-                  <Link href={`/blog/${post.slug}`} className="block relative aspect-[16/10] w-full">
+                  <Link
+                    href={`/blog/${post.slug}`}
+                    className="liquid-glass-card block relative aspect-[16/10] w-full overflow-hidden bg-[#0B0B0A]"
+                  >
                     <Image
                       src={post.heroImage}
                       alt={post.heroAlt}
                       fill
+                      priority={idx === 0}
                       sizes="(max-width: 768px) 100vw, 33vw"
                       referrerPolicy="no-referrer"
                       className="object-cover transition-transform duration-500 group-hover:scale-105"
@@ -59,12 +63,12 @@ export default function BlogHubPage() {
                   <div className="p-6">
                     <div className="flex items-center justify-between text-xs font-mono text-[var(--accent)]">
                       <span>{post.category}</span>
-                      <span className="inline-flex items-center gap-1 text-[var(--text-secondary)]">
+                      <span className="inline-flex items-center gap-1 text-[var(--text-secondary)] tabular-nums">
                         <Clock className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>{post.readTime}</span>
                       </span>
                     </div>
-                    <h2 className="mt-3 font-display text-xl font-bold text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors">
+                    <h2 className="mt-3 font-display text-2xl font-bold leading-tight text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors">
                       <Link href={`/blog/${post.slug}`}>{post.title}</Link>
                     </h2>
                     <p className="mt-3 text-sm text-[var(--text-secondary)] leading-relaxed">
@@ -76,7 +80,7 @@ export default function BlogHubPage() {
                 <div className="px-6 pb-6 pt-2">
                   <Link
                     href={`/blog/${post.slug}`}
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--accent)] hover:underline"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent)] hover:underline"
                   >
                     <span>Read Full Article</span>
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

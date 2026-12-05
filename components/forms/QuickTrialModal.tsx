@@ -125,13 +125,13 @@ export function QuickTrialModal() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
             transition={{ duration: 0.2 }}
-            className="relative z-10 w-full max-w-md rounded-2xl border border-[var(--surface-700)] bg-[var(--surface-900)] p-6 shadow-2xl"
+            className="relative z-10 w-full max-w-md border border-white/15 bg-[#131311] p-6 shadow-2xl"
           >
             <div className="flex items-start justify-between gap-4 mb-5">
               <div>
                 <h2
                   id="quick-trial-title"
-                  className="font-display text-xl font-extrabold text-[var(--text-primary)]"
+                  className="font-display text-2xl font-extrabold text-[var(--text-primary)]"
                 >
                   Quick Free Trial Slot
                 </h2>
@@ -143,7 +143,7 @@ export function QuickTrialModal() {
                 type="button"
                 onClick={handleClose}
                 aria-label="Close modal"
-                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[var(--surface-700)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                className="inline-flex h-9 w-9 shrink-0 items-center justify-center border border-white/15 text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--accent)] transition-colors cursor-pointer"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>

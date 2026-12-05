@@ -24,16 +24,14 @@ export default function FaqPage() {
           buildFaqJsonLd(EXTENDED_FAQS),
         ]}
       />
-      <section className="bg-[var(--surface-950)] pt-24 pb-4 lg:pt-28">
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--accent)]">
-              HELP &amp; POLICIES
-            </p>
-            <h1 className="mt-3 font-display text-4xl font-extrabold tracking-[-0.025em] text-[var(--text-primary)] sm:text-5xl">
-              Frequently Asked Questions
+      <section className="bg-[#0B0B0A] pt-28 pb-12 lg:pt-32 lg:pb-16">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
+          <div className="max-w-3xl">
+            <p className="text-sm font-medium text-[var(--accent)]">Help &amp; Policies</p>
+            <h1 className="mt-3 font-display text-4xl font-extrabold leading-[0.95] tracking-[-0.015em] text-[var(--text-primary)] sm:text-6xl">
+              Frequently asked questions.
             </h1>
-            <p className="mt-4 text-base text-[var(--text-secondary)]">
+            <p className="mt-4 max-w-2xl text-base text-[var(--text-secondary)]">
               Everything you need to know before stepping onto the floor for your free trial.
             </p>
           </div>
@@ -42,8 +40,8 @@ export default function FaqPage() {
 
       <FaqAccordion
         items={EXTENDED_FAQS}
-        eyebrow="ALL QUESTIONS"
-        heading="Pricing, trials, timings & facilities"
+        eyebrow="01. All Questions"
+        heading="Pricing, trials, timings & facilities."
       />
       <FinalCtaBand />
     </>

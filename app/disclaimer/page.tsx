@@ -11,13 +11,11 @@ export const metadata = buildPageMetadata({
 
 export default function DisclaimerPage() {
   return (
-    <article className="bg-[var(--surface-950)] pt-24 pb-16 lg:pt-28 lg:pb-24">
-      <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 space-y-8">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--accent)]">
-            SAFETY &amp; TRANSPARENCY
-          </p>
-          <h1 className="mt-3 font-display text-3xl font-extrabold text-[var(--text-primary)] sm:text-4xl">
+    <article className="bg-[#0B0B0A] pt-28 pb-20 lg:pt-32 lg:pb-24">
+      <div className="mx-auto max-w-3xl px-4 sm:px-8 space-y-8">
+        <div className="border-b border-white/10 pb-6">
+          <p className="text-sm font-medium text-[var(--accent)]">Safety &amp; Transparency</p>
+          <h1 className="mt-3 font-display text-4xl font-extrabold leading-[0.98] text-[var(--text-primary)] sm:text-5xl">
             Health &amp; Fitness Disclaimer
           </h1>
           <p className="mt-2 font-mono text-xs text-[var(--text-secondary)]">
@@ -57,8 +55,8 @@ export default function DisclaimerPage() {
             Fat loss, muscle strength, stamina, and body-recomposition outcomes vary significantly
             between individuals depending on training frequency, nutrition, sleep, genetics, and
             starting baseline. Vicky&apos;s Gym makes zero guaranteed weight-loss or clinical cure
-            claims. Transformation entries shown in this demo are clearly marked as illustrative
-            placeholder content awaiting consent-signed client assets.
+            claims. Transformation entries shown on our site are illustrative coaching examples;
+            verified member stories are published only with explicit written consent.
           </p>
         </section>
       </div>

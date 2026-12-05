@@ -39,6 +39,14 @@ export const metadata: Metadata = {
   },
   description:
     'Multi-location gym in Dahisar East, Dahisar West & Malad East since 2019. Air-conditioned floors, certified trainers, functional turf lane, steam recovery, and plans from ₹3,000/month. Book your free trial today.',
+  icons: {
+    icon: [
+      { url: '/icon.png', type: 'image/png', sizes: '192x192' },
+      { url: '/images/brand-logo.png', type: 'image/png', sizes: '512x512' },
+    ],
+    apple: [{ url: '/apple-icon.png', type: 'image/png', sizes: '180x180' }],
+    shortcut: ['/icon.png'],
+  },
   alternates: {
     canonical: CANONICAL_DOMAIN,
   },

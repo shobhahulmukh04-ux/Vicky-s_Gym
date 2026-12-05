@@ -51,12 +51,9 @@ export function TrustStrip() {
               <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--paper-muted)]">
                 01. ESTABLISHED IN NORTHERN MUMBAI
               </div>
-              <h2 className="mt-4 font-display text-4xl font-extrabold uppercase leading-[0.94] tracking-[-0.02em] text-[var(--paper-ink)] sm:text-6xl">
+              <h2 className="mt-4 font-display text-4xl font-extrabold leading-[0.94] tracking-[-0.02em] text-[var(--paper-ink)] sm:text-6xl">
                 Built for lifters who outgrew{' '}
-                <span className="font-editorial italic font-normal lowercase text-[var(--accent)]">
-                  cramped
-                </span>{' '}
-                neighbourhood rooms.
+                <span className="text-[var(--accent-ink)]">cramped</span> neighbourhood rooms.
               </h2>
             </Reveal>
 
