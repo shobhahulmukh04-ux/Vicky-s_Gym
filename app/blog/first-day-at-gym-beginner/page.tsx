@@ -1,0 +1,21 @@
+import React from 'react';
+import { notFound } from 'next/navigation';
+import { BlogArticleView } from '@/components/sections/BlogArticleView';
+import { getBlogBySlug } from '@/lib/config/blog-data';
+import { buildPageMetadata } from '@/lib/seo';
+
+const article = getBlogBySlug('first-day-at-gym-beginner')!;
+
+export const metadata = buildPageMetadata({
+  title: article.metaTitle,
+  description: article.metaDescription,
+  path: `/blog/${article.slug}`,
+  image: article.heroImage,
+  type: 'article',
+  publishedTime: article.publishedDateIso,
+});
+
+export default function FirstDayBeginnerPage() {
+  if (!article) notFound();
+  return <BlogArticleView article={article} />;
+}

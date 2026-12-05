@@ -1,0 +1,6 @@
+{
+  "name": "Vicky's Gym & Fitness Centre",
+  "description": "Dahisar's most trusted multi-location gym since 2019 — AC floors, certified trainers, functional turf lane, steam recovery, and honest plans from ₹3,000/month.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

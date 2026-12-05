@@ -1,0 +1,15 @@
+node_modules/
+.next/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+leads.json
+.playwright-cli/
+.aistudio/
+src/assets/images/
+public/assets/aistudio/*.md
+public/assets/aistudio/*.json
+
+
