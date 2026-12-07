@@ -11,6 +11,7 @@ import React, {
 } from 'react';
 import Lenis from 'lenis';
 import type { BRANCH_OPTIONS } from '@/lib/validations';
+import { ConciergeProvider } from '@/components/providers/ConciergeProvider';
 
 export type AccentTheme = 'volt' | 'cyan' | 'ember';
 export type BranchOption = (typeof BRANCH_OPTIONS)[number];
@@ -26,7 +27,7 @@ interface AppContextValue {
 
 const AppContext = createContext<AppContextValue | null>(null);
 
-const ACCENT_STORAGE_KEY = 'vickys-gym-accent';
+const ACCENT_STORAGE_KEY = 'syro-fitness-accent';
 const accentListeners = new Set<() => void>();
 
 function subscribeAccent(cb: () => void) {
@@ -64,7 +65,7 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
   );
   const [isTrialModalOpen, setIsTrialModalOpen] = useState(false);
   const [preselectedBranch, setPreselectedBranch] = useState<BranchOption>(
-    'Kokanipada (Dahisar East)'
+    'Mindspace (Malad West)'
   );
 
   // Sync DOM dataset attribute when accent changes
@@ -100,9 +101,10 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
     if (reducedMotion) return;
 
     const lenis = new Lenis({
-      duration: 1.05,
+      duration: 1.22,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
+      wheelMultiplier: 0.92,
     });
 
     let rafId = 0;
@@ -130,5 +132,9 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
     [accent, setAccent, isTrialModalOpen, preselectedBranch, openTrialModal, closeTrialModal]
   );
 
-  return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
+  return (
+    <AppContext.Provider value={value}>
+      <ConciergeProvider>{children}</ConciergeProvider>
+    </AppContext.Provider>
+  );
 }

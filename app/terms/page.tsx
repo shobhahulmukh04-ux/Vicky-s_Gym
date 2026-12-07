@@ -5,17 +5,19 @@ import { buildPageMetadata } from '@/lib/seo';
 export const metadata = buildPageMetadata({
   title: 'Terms of Use',
   description:
-    'Website terms of use, membership fee transparency, and branch floor etiquette for Vicky’s Gym & Fitness Centre.',
+    'Website terms of use, membership tier transparency, and sanctuary floor etiquette for SYRO Innovative Fitness.',
   path: '/terms',
 });
 
 export default function TermsPage() {
   return (
-    <article className="bg-[#0B0B0A] pt-28 pb-20 lg:pt-32 lg:pb-24">
+    <article className="bg-[var(--surface-950)] pt-28 pb-20 lg:pt-32 lg:pb-24">
       <div className="mx-auto max-w-3xl px-4 sm:px-8 space-y-8">
         <div className="border-b border-white/10 pb-6">
-          <p className="text-sm font-medium text-[var(--accent)]">Legal</p>
-          <h1 className="mt-3 font-display text-4xl font-extrabold leading-[0.98] text-[var(--text-primary)] sm:text-5xl">
+          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--accent)]">
+            Legal
+          </p>
+          <h1 className="mt-3 font-display text-4xl font-semibold leading-[1.02] text-[var(--text-primary)] sm:text-5xl">
             Terms of Use
           </h1>
           <p className="mt-2 font-mono text-xs text-[var(--text-secondary)]">
@@ -24,48 +26,49 @@ export default function TermsPage() {
         </div>
 
         <section className="space-y-3 text-sm leading-relaxed text-[var(--text-secondary)]">
-          <h2 className="font-display text-xl font-bold text-[var(--text-primary)]">
-            1. Website &amp; Trial Bookings
+          <h2 className="font-display text-xl font-semibold text-[var(--text-primary)]">
+            1. Website &amp; Private Club Tours
           </h2>
           <p>
-            Submitting a Free Trial booking reserves an introductory tour and floor session at the
-            selected Vicky&apos;s Gym branch subject to branch open hours and safe floor capacity.
-            Free trials are limited to one complimentary visit per first-time visitor.
+            Submitting a Private Club Tour booking reserves a guided introductory tour and trial
+            session at the selected SYRO Innovative Fitness club (Mindspace, Malad West or Thakur
+            Village, Kandivali East) subject to club open hours and capacity guidelines. Complimentary
+            tours are limited to one visit per first-time guest.
           </p>
         </section>
 
         <section className="space-y-3 text-sm leading-relaxed text-[var(--text-secondary)]">
-          <h2 className="font-display text-xl font-bold text-[var(--text-primary)]">
-            2. Membership Plans &amp; Pricing
+          <h2 className="font-display text-xl font-semibold text-[var(--text-primary)]">
+            2. Membership Tiers &amp; Pricing
           </h2>
           <p>
-            Published membership fees (Monthly ₹3,000, Quarterly ₹5,500, Half-Yearly ₹8,000, Annual
-            ₹11,000, and FlexIndia Day Pass ₹49) reflect standard branch rates. Final enrollment
-            terms, optional Personal Training fees, and receipt invoices are issued directly at the
-            branch reception desk.
+            Published membership fees (Monthly ₹5,500, Quarterly ₹13,500, Half-Yearly ₹22,000,
+            Annual ₹36,000, and SYRO Concierge Guest Day Pass ₹1,200) reflect standard club rates.
+            Final enrollment agreements, optional 1-on-1 Personal Coaching packages, corporate
+            invoices, and receipt statements are issued directly at club concierge reception.
           </p>
         </section>
 
         <section className="space-y-3 text-sm leading-relaxed text-[var(--text-secondary)]">
-          <h2 className="font-display text-xl font-bold text-[var(--text-primary)]">
-            3. Floor Etiquette &amp; Safety
+          <h2 className="font-display text-xl font-semibold text-[var(--text-primary)]">
+            3. Sanctuary Floor &amp; Recovery Suite Etiquette
           </h2>
           <ul className="list-disc pl-5 space-y-1.5">
-            <li>Clean indoor athletic footwear and a personal hand towel are mandatory on the floor.</li>
-            <li>Members must re-rack weights, wipe benches after use, and follow coach safety guidance.</li>
-            <li>Harassment, unsafe equipment misuse, or recording other members without consent is strictly prohibited.</li>
+            <li>Clean indoor athletic footwear is mandatory across strength floors and the indoor track.</li>
+            <li>Members must shower prior to entering the ice plunge or red-light Himalayan salt sauna.</li>
+            <li>Harassment, unsafe equipment misuse, or filming other members without explicit consent is strictly prohibited.</li>
           </ul>
         </section>
 
         <section className="space-y-3 text-sm leading-relaxed text-[var(--text-secondary)]">
-          <h2 className="font-display text-xl font-bold text-[var(--text-primary)]">
+          <h2 className="font-display text-xl font-semibold text-[var(--text-primary)]">
             4. Intellectual Property
           </h2>
           <p>
-            &ldquo;{SITE_CONFIG.brandName}&rdquo; and &ldquo;{SITE_CONFIG.legalName}&rdquo; are
-            registered trademarks held by proprietor {SITE_CONFIG.proprietor} (Application ID{' '}
-            {SITE_CONFIG.trademark.appId}, {SITE_CONFIG.trademark.classNo}, valid through{' '}
-            {SITE_CONFIG.trademark.validUntil}). Unauthorized commercial reproduction is prohibited.
+            &ldquo;{SITE_CONFIG.brandName}&rdquo;, &ldquo;{SITE_CONFIG.legalName}&rdquo;, SYRO Eats,
+            and all original visual identity elements, architectural photography, and editorial copy
+            on this site are proprietary to {SITE_CONFIG.legalName}. Unauthorized commercial
+            reproduction is prohibited.
           </p>
         </section>
       </div>

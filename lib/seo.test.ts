@@ -13,10 +13,10 @@ import { HOMEPAGE_FAQS } from './config/site.ts';
 import { LOCATIONS } from './config/location-data.ts';
 import { BLOG_ARTICLES } from './config/blog-data.ts';
 
-test('buildCanonicalUrl resolves root and subpaths onto https://www.vickysgym.in', () => {
-  assert.equal(buildCanonicalUrl('/'), 'https://www.vickysgym.in');
-  assert.equal(buildCanonicalUrl('/pricing'), 'https://www.vickysgym.in/pricing');
-  assert.equal(buildCanonicalUrl('free-trial'), 'https://www.vickysgym.in/free-trial');
+test('buildCanonicalUrl resolves root and subpaths onto https://www.syrofitness.in', () => {
+  assert.equal(buildCanonicalUrl('/'), 'https://www.syrofitness.in');
+  assert.equal(buildCanonicalUrl('/pricing'), 'https://www.syrofitness.in/pricing');
+  assert.equal(buildCanonicalUrl('free-trial'), 'https://www.syrofitness.in/free-trial');
 });
 
 test('Organization, LocalBusiness, FAQPage, Article, and BreadcrumbList JSON-LD validate cleanly', () => {
@@ -25,7 +25,7 @@ test('Organization, LocalBusiness, FAQPage, Article, and BreadcrumbList JSON-LD 
 
   for (const loc of LOCATIONS) {
     const locSchema = buildLocationJsonLd({
-      name: `Vicky's Gym — ${loc.shortName}`,
+      name: `SYRO Innovative Fitness — ${loc.shortName}`,
       slug: loc.slug,
       streetAddress: loc.address,
       locality: loc.area,

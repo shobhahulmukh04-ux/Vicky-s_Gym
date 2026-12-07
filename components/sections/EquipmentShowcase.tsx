@@ -51,20 +51,20 @@ export function EquipmentShowcase({
   return (
     <section
       aria-labelledby={showHeader ? 'equipment-heading' : undefined}
-      className="bg-[#0B0B0A] text-[var(--text-primary)] py-20 lg:py-28 border-t border-white/10"
+      className="bg-[var(--surface-950)] text-[var(--text-primary)] py-20 lg:py-28 border-t border-white/10"
     >
       <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
         {showHeader && (
           <Reveal className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between pb-12 border-b border-white/10 mb-12">
             <div>
-              <p className="text-sm font-medium text-[var(--accent)]">
-                Inside the Floor
+              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--accent)]">
+                Inside the Sanctuary
               </p>
               <h2
                 id="equipment-heading"
-                className="mt-2 font-display text-4xl font-extrabold leading-[0.96] tracking-[-0.015em] sm:text-6xl"
+                className="mt-3 font-display text-4xl font-extrabold uppercase leading-[0.94] tracking-[-0.015em] sm:text-6xl"
               >
-                Real iron, turf &amp; recovery.
+                Iron, indoor track &amp; contrast <span className="text-[var(--accent)]">recovery</span>.
               </h2>
             </div>
 
@@ -113,7 +113,7 @@ export function EquipmentShowcase({
                   }}
                   aria-label={`Inspect photo plate: ${item.title}`}
                   className={cn(
-                    'relative w-full overflow-hidden bg-[#131311] text-left focus-visible:ring-2 focus-visible:ring-[var(--accent)]',
+                    'relative w-full overflow-hidden bg-[#111114] text-left focus-visible:ring-2 focus-visible:ring-[var(--accent)] cursor-pointer',
                     aspectClass
                   )}
                 >
@@ -169,14 +169,14 @@ export function EquipmentShowcase({
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={closeLightbox}
-              className="fixed inset-0 bg-[#0B0B0A]/94 backdrop-blur-md"
+              className="fixed inset-0 bg-[#150D10]/94 backdrop-blur-md"
             />
             <motion.div
               initial={{ opacity: 0, scale: 0.97 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.97 }}
               transition={{ duration: 0.2 }}
-              className="relative z-10 w-full max-w-5xl border border-white/15 bg-[#131311]"
+              className="relative z-10 w-full max-w-5xl border border-white/15 bg-[#111114]"
             >
               <div className="relative aspect-[16/10] w-full bg-black">
                 <Image
@@ -194,7 +194,7 @@ export function EquipmentShowcase({
                   <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--accent)]">
                     PLATE 0{activeIndex + 1} / 0{items.length} · {activeItem.branch}
                   </div>
-                  <h3 className="mt-1 font-display text-2xl font-bold uppercase tracking-[0.03em] text-[var(--text-primary)]">
+                  <h3 className="mt-1 font-display text-2xl font-semibold text-[var(--text-primary)]">
                     {activeItem.title}
                   </h3>
                   <p className="mt-1 text-xs sm:text-sm text-[var(--text-secondary)]">

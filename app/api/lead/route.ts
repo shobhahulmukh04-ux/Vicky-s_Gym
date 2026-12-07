@@ -30,7 +30,7 @@ interface StoredLead {
 async function persistLeadLocally(lead: StoredLead): Promise<void> {
   const candidates = [
     path.join(process.cwd(), 'leads.json'),
-    path.join(os.tmpdir(), 'vickys-gym-leads.json'),
+    path.join(os.tmpdir(), 'syro-fitness-leads.json'),
   ];
 
   for (const filePath of candidates) {
@@ -81,8 +81,8 @@ export async function POST(req: NextRequest) {
 
     const parsed = freeTrialSchema.safeParse({
       ...body,
-      preferredTime: body?.preferredTime || 'Evening Peak (5:00 PM – 11:00 PM)',
-      goal: body?.goal || 'General Fitness',
+      preferredTime: body?.preferredTime || 'Evening Track & Iron (5:00 PM – 11:00 PM)',
+      goal: body?.goal || 'Longevity & General Fitness',
       website: body?.website ?? '',
     });
 
@@ -99,7 +99,7 @@ export async function POST(req: NextRequest) {
     }
 
     const data = parsed.data;
-    const whatsappMessage = `Hi Vicky's Gym, I just booked a free trial for ${data.branch} (${data.preferredTime}). My name is ${data.fullName} and my goal is ${data.goal}.`;
+    const whatsappMessage = `Hello SYRO Innovative Fitness, I just booked a Private Club Walkthrough at ${data.branch} (${data.preferredTime}). My name is ${data.fullName} and my focus is ${data.goal}.`;
     const whatsappUrl = buildWhatsAppUrl(SITE_CONFIG.whatsappNumber, whatsappMessage);
 
     // Friendly 24h duplicate guard for same phone + branch
@@ -110,14 +110,14 @@ export async function POST(req: NextRequest) {
           duplicate: true,
           id: `DUP-${Date.now()}`,
           whatsappUrl,
-          message: `We already received your trial booking for ${data.branch} within the last 24 hours. Message us on WhatsApp if you want to adjust your timing.`,
+          message: `We already have your walkthrough reserved at ${data.branch} within the last 24 hours. Message our concierge on WhatsApp if you would like to adjust your timing.`,
         },
         { status: 200 }
       );
     }
 
     const leadRecord: StoredLead = {
-      id: `VG-${Date.now().toString(36).toUpperCase()}`,
+      id: `SYRO-${Date.now().toString(36).toUpperCase()}`,
       createdAt: new Date().toISOString(),
       fullName: data.fullName,
       phone: `+91${data.phone}`,
@@ -136,7 +136,7 @@ export async function POST(req: NextRequest) {
 
     await persistLeadLocally(leadRecord);
 
-    console.info('[VICKYS_GYM_LEAD]', JSON.stringify(leadRecord));
+    console.info('[SYRO_FITNESS_LEAD]', JSON.stringify(leadRecord));
 
     // Brief realistic network delay for polished feedback UX
     await new Promise((resolve) => setTimeout(resolve, 450));
@@ -147,7 +147,7 @@ export async function POST(req: NextRequest) {
         duplicate: false,
         id: leadRecord.id,
         whatsappUrl,
-        message: `Your free trial slot at ${data.branch} is reserved. Our desk will contact you within 2 hours during open hours.`,
+        message: `Your Private Club Walkthrough at ${data.branch} is reserved. Our concierge will reach out within 2 hours during open hours.`,
       },
       { status: 200 }
     );
@@ -155,7 +155,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json(
       {
         ok: false,
-        error: 'Unable to process your request right now. Please call +91 98334 87070.',
+        error: `Unable to process your request right now. Please call ${SITE_CONFIG.primaryPhoneDisplay}.`,
       },
       { status: 500 }
     );

@@ -4,7 +4,7 @@ import { LocationPageView } from '@/components/sections/LocationPageView';
 import { getLocationBySlug } from '@/lib/config/location-data';
 import { buildPageMetadata } from '@/lib/seo';
 
-const location = getLocationBySlug('dahisar-east-kokanipada')!;
+const location = getLocationBySlug('kandivali-east-thakur-village')!;
 
 export const metadata = buildPageMetadata({
   title: location.metaTitle,
@@ -13,7 +13,7 @@ export const metadata = buildPageMetadata({
   image: location.heroImage,
 });
 
-export default function KokanipadaLocationPage() {
+export default function ThakurVillageLocationPage() {
   if (!location) notFound();
   return <LocationPageView location={location} />;
 }

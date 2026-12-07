@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 
-export const CANONICAL_DOMAIN = 'https://www.vickysgym.in';
+export const CANONICAL_DOMAIN = 'https://www.syrofitness.in';
 
 export function buildCanonicalUrl(path: string): string {
   const normalized = path.startsWith('/') ? path : `/${path}`;
@@ -20,7 +20,7 @@ export function buildPageMetadata({
   title,
   description,
   path,
-  image = '/images/hero-gym-floor.jpg',
+  image = '/images/syro-hero-club.jpg',
   type = 'website',
   publishedTime,
 }: PageMetaInput): Metadata {
@@ -35,7 +35,7 @@ export function buildPageMetadata({
       title,
       description,
       url: canonical,
-      siteName: "Vicky's Gym & Fitness Centre",
+      siteName: 'SYRO Innovative Fitness',
       locale: 'en_IN',
       type,
       ...(publishedTime ? { publishedTime } : {}),
@@ -67,25 +67,24 @@ export function buildOrganizationJsonLd(): JsonLdObject {
   return {
     '@context': 'https://schema.org',
     '@type': ['Organization', 'SportsActivityLocation', 'HealthClub', 'LocalBusiness'],
-    name: "Vicky's Gym & Fitness Centre",
-    alternateName: "Vicky's Gym",
+    name: 'SYRO Innovative Fitness',
+    alternateName: 'Syro Fitness Mumbai',
     url: CANONICAL_DOMAIN,
-    email: 'vivekkadam7070@gmail.com',
-    telephone: '+91-98334-87070',
-    foundingDate: '2019',
-    priceRange: '₹₹',
+    email: 'concierge@syrofitness.in',
+    telephone: '+91-90826-76005',
+    priceRange: '₹₹₹',
     logo: `${CANONICAL_DOMAIN}/images/brand-logo.png`,
-    image: `${CANONICAL_DOMAIN}/images/hero-gym-floor.jpg`,
+    image: `${CANONICAL_DOMAIN}/images/syro-hero-club.jpg`,
+    sameAs: ['https://www.instagram.com/syrofitness/'],
     address: {
       '@type': 'PostalAddress',
-      streetAddress:
-        'Shop 03 & 04, Shelke Chawl, Near Godavari School, Opp SP Banquet Hall, Ashok Nagar, Kokanipada',
-      addressLocality: 'Dahisar East',
+      streetAddress: '4th Floor, Link House, Mindspace, Chincholi Bunder, New Link Road',
+      addressLocality: 'Malad West',
       addressRegion: 'Maharashtra',
-      postalCode: '400068',
+      postalCode: '400064',
       addressCountry: 'IN',
     },
-    areaServed: ['Dahisar East', 'Dahisar West', 'Malad East', 'Borivali East'],
+    areaServed: ['Malad West', 'Mindspace', 'Kandivali East', 'Thakur Village', 'Goregaon West'],
     openingHoursSpecification: [
       {
         '@type': 'OpeningHoursSpecification',
@@ -97,13 +96,13 @@ export function buildOrganizationJsonLd(): JsonLdObject {
         '@type': 'OpeningHoursSpecification',
         dayOfWeek: ['Sunday'],
         opens: '07:00',
-        closes: '13:00',
+        closes: '21:00',
       },
     ],
     aggregateRating: {
       '@type': 'AggregateRating',
-      ratingValue: '4.3',
-      reviewCount: '245',
+      ratingValue: '4.9',
+      reviewCount: '310',
       bestRating: '5',
     },
   };
@@ -134,7 +133,7 @@ export function buildLocationJsonLd(loc: LocationSchemaInput): JsonLdObject {
     url: buildCanonicalUrl(`/locations/${loc.slug}`),
     image: `${CANONICAL_DOMAIN}${loc.image}`,
     telephone: loc.phone,
-    priceRange: '₹₹',
+    priceRange: '₹₹₹',
     address: {
       '@type': 'PostalAddress',
       streetAddress: loc.streetAddress,
@@ -204,7 +203,7 @@ export function buildArticleJsonLd(input: {
     },
     publisher: {
       '@type': 'Organization',
-      name: "Vicky's Gym & Fitness Centre",
+      name: 'SYRO Innovative Fitness',
       url: CANONICAL_DOMAIN,
       logo: {
         '@type': 'ImageObject',

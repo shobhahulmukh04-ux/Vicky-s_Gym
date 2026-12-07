@@ -44,7 +44,7 @@ export function FloatingActions() {
 
   const whatsappHref = buildWhatsAppUrl(
     SITE_CONFIG.whatsappNumber,
-    "Hi Vicky's Gym, I saw your website and would like to book a free trial session."
+    'Hello SYRO Innovative Fitness, I would like to schedule a Private Club Walkthrough.'
   );
 
   return (
@@ -56,9 +56,9 @@ export function FloatingActions() {
         rel="noopener noreferrer"
         data-testid="whatsapp-desk-fab"
         onClick={() => trackEvent('whatsapp_click', { location: 'floating_fab' })}
-        aria-label="Chat with Vicky's Gym on WhatsApp"
+        aria-label="Chat with SYRO Innovative Fitness concierge on WhatsApp"
         className={cn(
-          'group fixed bottom-5 right-5 z-40 hidden lg:inline-flex h-11 w-11 items-center justify-center border border-[#25D366]/55 bg-[#131311] text-[#25D366] shadow-2xl hover:border-[#25D366] hover:bg-[#19281E] transition-all duration-200',
+          'group fixed bottom-5 right-5 z-40 hidden lg:inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#25D366]/55 bg-[#1E1317] text-[#25D366] shadow-2xl hover:border-[#25D366] hover:bg-[#17261F] transition-all duration-200',
           showDesktopWhatsApp
             ? 'translate-y-0 opacity-100 pointer-events-auto'
             : 'translate-y-4 opacity-0 pointer-events-none'
@@ -66,9 +66,9 @@ export function FloatingActions() {
       >
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute right-full mr-2.5 whitespace-nowrap border border-white/15 bg-[#131311] px-3 py-1.5 text-xs font-semibold text-[#F2EFE9] opacity-0 translate-x-1 transition-all duration-150 group-hover:opacity-100 group-hover:translate-x-0"
+          className="pointer-events-none absolute right-full mr-2.5 whitespace-nowrap border border-white/15 bg-[#1E1317] px-3 py-1.5 text-xs font-semibold text-[#F4EFE6] opacity-0 translate-x-1 transition-all duration-150 group-hover:opacity-100 group-hover:translate-x-0"
         >
-          WhatsApp Desk
+          WhatsApp Concierge
         </span>
         <MessageCircle className="h-5 w-5" aria-hidden="true" />
       </a>
@@ -77,7 +77,7 @@ export function FloatingActions() {
       <div
         aria-label="Quick actions"
         className={cn(
-          'fixed inset-x-0 bottom-0 z-40 h-[52px] border-t border-white/12 bg-[#0B0B0A]/96 px-3 flex items-center lg:hidden transition-transform duration-200',
+          'fixed inset-x-0 bottom-0 z-40 h-[52px] border-t border-white/12 bg-[#150D10]/96 px-3 flex items-center lg:hidden transition-transform duration-200',
           showMobileBar ? 'translate-y-0' : 'translate-y-full pointer-events-none'
         )}
       >
@@ -85,17 +85,17 @@ export function FloatingActions() {
           <a
             href={SITE_CONFIG.primaryPhoneHref}
             onClick={() => trackEvent('call_click', { location: 'sticky_mobile_bar' })}
-            className="inline-flex h-9 items-center justify-center gap-2 border border-white/15 bg-[#131311] text-xs font-semibold text-[var(--text-primary)]"
+            className="inline-flex h-9 items-center justify-center gap-2 rounded-full border border-white/15 bg-[#1E1317] text-xs font-semibold text-[var(--text-primary)]"
           >
             <Phone className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
-            <span>Call Desk</span>
+            <span>Call Concierge</span>
           </a>
           <Link
             href="/free-trial"
             onClick={() => trackEvent('cta_click', { location: 'sticky_mobile_bar' })}
-            className="inline-flex h-9 items-center justify-center bg-[var(--accent)] text-xs font-semibold text-[var(--accent-fg)]"
+            className="inline-flex h-9 items-center justify-center rounded-full bg-[#F4EFE6] text-xs font-semibold text-[#150D10]"
           >
-            Book Free Trial
+            Book Private Tour
           </Link>
         </div>
       </div>

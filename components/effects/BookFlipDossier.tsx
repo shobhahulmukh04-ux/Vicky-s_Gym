@@ -5,7 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { FollowCursorLabel } from '@/components/effects/FollowCursorLabel';
+import { ParallaxFrame } from '@/components/effects/ParallaxLayer';
 import { trackEvent } from '@/lib/analytics';
 import { cn } from '@/lib/utils';
 
@@ -26,81 +26,81 @@ interface DossierSpread {
 const DOSSIER_SPREADS: DossierSpread[] = [
   {
     pageNo: '01 / 04',
-    chapter: '90-Day Strength Blueprint',
-    title: 'Why Quarterly Members Stick',
+    chapter: 'Contrast Recovery Protocol',
+    title: 'Ice Plunge & Red-Light Salt Sauna',
     summary:
-      'Thirty days is barely enough to groove your barbell mechanics. Our 90-day Quarterly plan (₹5,500 · ₹1,833/mo) pairs structured progression with monthly coach reviews so consistency becomes automatic.',
+      'True athletic longevity happens between sets. SYRO integrates cold-immersion plunge pools directly alongside backlit Himalayan salt-brick red-light saunas so recovery is woven into every week.',
     bullets: [
-      'Week 1–2: Joint mobility, squat/hinge/press mechanics & starter split',
-      'Week 3–8: Progressive overload tracking across racks & cable stations',
-      'Week 9–12: Turf sled conditioning + sustainable Mumbai nutrition habits',
+      '15 minutes in our warm Himalayan salt-brick & red-light infrared sanctuary',
+      '2–3 minutes in calibrated cold-immersion ice plunge for vascular clarity',
+      'Spotless five-star shower suites & towels ready before heading back to Mindspace',
     ],
-    metricLabel: 'Most chosen tier',
-    metricValue: '₹61 / day',
-    image: '/images/equipment-strength.jpg',
-    imageAlt: 'Dual cable crossover and heavy dumbbell rack inside Vicky’s Gym',
+    metricLabel: 'Sanctuary recovery',
+    metricValue: '4°C / 65°C',
+    image: '/images/syro-recovery-suite.jpg',
+    imageAlt: 'SYRO Innovative Fitness cold plunge tub beside glowing Himalayan salt-brick sauna',
     ctaLabel: 'Compare Membership Tiers',
     ctaHref: '/pricing',
   },
   {
     pageNo: '02 / 04',
-    chapter: 'Zero-Intimidation Onboarding',
-    title: 'What Happens In Your Free Trial',
+    chapter: 'Private Club Walkthrough',
+    title: 'Your First Visit Inside SYRO',
     summary:
-      'Never touched a barbell before? Walk in with indoor shoes and a towel. No hard-sell pitch desk — you get a full floor tour, a movement check, and a real 60-minute guided workout.',
+      'No crowded lobbies or hurried sales desks. Reserve a private walkthrough at Link House (Mindspace) or Thakur Village to tour every zone, calibrate biomechanics with a coach, and feel the stillness.',
     bullets: [
-      '10-min branch tour across AC strength floor, cardio bay & steam suite',
-      '15-min coach-led posture & machine setup calibration',
-      '35-min actual workout matched to your energy and goal — ₹0 obligation',
+      '15-min architectural tour: strength floor, indoor track, yoga room & SYRO Eats',
+      '15-min coach-led posture & movement baseline calibration',
+      '30-min introductory workout & contrast recovery preview — ₹0 obligation',
     ],
-    metricLabel: 'First-visit trial fee',
-    metricValue: '₹0 Free',
-    image: '/images/coach-session.jpg',
-    imageAlt: 'Certified coach guiding dumbbell shoulder press mechanics on the floor',
-    ctaLabel: 'Book Your Free Trial',
+    metricLabel: 'Private guest walkthrough',
+    metricValue: '₹0 VIP',
+    image: '/images/syro-hero-club.jpg',
+    imageAlt: 'Architectural strength floor at SYRO Innovative Fitness Mindspace Malad West',
+    ctaLabel: 'Book Private Club Tour',
     ctaHref: '/free-trial',
   },
   {
     pageNo: '03 / 04',
-    chapter: 'Respectful Floor Culture',
-    title: "Women's Comfort & Coaching Standard",
+    chapter: 'Athletic Speed & Space',
+    title: 'Indoor Running Track & Zero-Crowd Floor',
     summary:
-      'One of our most praised qualities across 245+ public reviews is our respectful crowd and attentive floor supervision. Dedicated changing rooms, clean lockers, and calm mid-morning slots make lifting welcoming.',
+      'One of our highest-praised distinctions across 4.9★ member reviews is generous spatial layout. Sprint, push weighted sleds on our dedicated indoor track, or flow calmly inside our private Yoga Room.',
     bullets: [
-      'Active certified floor coaches across morning & evening shifts',
-      'Calm mid-morning & afternoon training window (10:30 AM – 4:30 PM)',
-      'Dedicated clean ladies changing rooms, hot/cold showers & steam access',
+      'Full-length architectural indoor running track with weighted performance sleds',
+      'Quiet glass-partitioned Yoga Studio for breathwork, core stability & mobility',
+      'Next-generation strength machines spaced generously — zero peak-hour friction',
     ],
-    metricLabel: 'Public directory rating',
-    metricValue: '4.3★ · 245+',
-    image: '/images/transformation-editorial.jpg',
-    imageAlt: 'Focused kettlebell conditioning training inside Vicky’s Gym',
+    metricLabel: 'Member club rating',
+    metricValue: '4.9★ Rated',
+    image: '/images/syro-running-track.jpg',
+    imageAlt: 'Fluted dark architectural indoor sprint track with weighted sled at SYRO',
     ctaLabel: 'Meet Our Coaches',
     ctaHref: '/trainers',
   },
   {
     pageNo: '04 / 04',
-    chapter: 'Conditioning & Recovery',
-    title: 'Turf Sleds & Detox Steam Suite',
+    chapter: 'In-House Clean Nutrition',
+    title: 'SYRO Eats & Post-Training Ritual',
     summary:
-      'Most neighbourhood gyms stop at treadmills and mirrors. Vicky’s Gym pairs an outdoor synthetic turf conditioning lane with post-workout hot/cold showers and a detox steam room under one transparent fee.',
+      'Fueling clean after an intense session should never mean settling for packaged shakes. Our honed travertine SYRO Eats counter serves macro-balanced protein bowls, cold-pressed elixirs, matcha, and espresso.',
     bullets: [
-      'Weighted prowler sleds, heavy battle ropes & athletic kettlebell work',
-      'Full-floor HVAC engineered for Mumbai summer & monsoon humidity',
-      'Post-session steam room recovery & hydration desk before heading home',
+      'Freshly prepared high-protein bowls tailored for lean recomposition',
+      'Artisanal espresso, ceremonial matcha & clean hydration electrolytes',
+      'Designed for Mindspace & Thakur Village professionals moving straight to work',
     ],
     metricLabel: 'Open Mon–Sat',
     metricValue: '06:00–23:00',
-    image: '/images/functional-turf.jpg',
-    imageAlt: 'Outdoor functional synthetic turf lane with sleds and battle ropes',
-    ctaLabel: 'Explore Mumbai Branches',
+    image: '/images/syro-eats-lounge.jpg',
+    imageAlt: 'SYRO Eats travertine and brushed brass nutrition counter with fresh bowls and espresso',
+    ctaLabel: 'Explore Mumbai Clubs',
     ctaHref: '/locations',
   },
 ];
 
 /**
  * BookFlipDossier — Interactive 3D perspective double-spread physical club manual
- * crafted on warm Chalk-Stone paper with realistic center spine crease & hinge motion.
+ * crafted on warm Architectural Limestone paper with realistic center spine crease & hinge motion.
  */
 export function BookFlipDossier() {
   const [pageIdx, setPageIdx] = useState(0);
@@ -118,21 +118,23 @@ export function BookFlipDossier() {
 
   return (
     <section
+      id="manual"
       aria-labelledby="dossier-heading"
-      className="bg-[#131311] text-[var(--text-primary)] py-20 lg:py-28 border-t border-white/10"
+      className="scroll-mt-[72px] bg-[var(--surface-900)] text-[var(--text-primary)] py-24 lg:py-36 border-t border-white/10"
     >
       <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
         {/* Section Header */}
-        <div className="flex flex-col gap-6 pb-10 lg:flex-row lg:items-end lg:justify-between border-b border-white/10">
+        <div className="flex flex-col gap-6 pb-12 lg:flex-row lg:items-end lg:justify-between border-b border-white/10">
           <div className="max-w-2xl">
-            <p className="text-sm font-medium text-[var(--accent)]">
-              05. Member House Manual
+            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[var(--accent)]">
+              05 · Sanctuary House Manual
             </p>
             <h2
               id="dossier-heading"
-              className="mt-2 font-display text-4xl font-extrabold leading-[0.96] tracking-[-0.015em] sm:text-6xl"
+              className="mt-4 font-display font-normal leading-[0.95] tracking-[-0.025em] text-[clamp(2.7rem,5.1vw,4.7rem)] text-[var(--text-primary)]"
             >
-              Turn the pages. See how we coach.
+              Turn the pages. Inside the{' '}
+              <em className="italic font-normal text-[var(--accent)]">SYRO</em> standard.
             </h2>
           </div>
 
@@ -145,10 +147,10 @@ export function BookFlipDossier() {
                 aria-label={`Flip to manual page ${idx + 1}: ${spread.title}`}
                 aria-pressed={idx === pageIdx}
                 className={cn(
-                  'h-10 px-3.5 font-mono text-xs font-semibold tabular-nums border transition-colors',
+                  'h-10 w-10 rounded-full font-mono text-xs font-medium tabular-nums border transition-colors cursor-pointer',
                   idx === pageIdx
-                    ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-fg)]'
-                    : 'border-white/15 bg-[#0B0B0A] text-[var(--text-secondary)] hover:text-white hover:border-white/35'
+                    ? 'border-[#F4EFE6] bg-[#F4EFE6] text-[#150D10]'
+                    : 'border-white/15 bg-[var(--surface-950)] text-[var(--text-secondary)] hover:text-[#F4EFE6] hover:border-white/35'
                 )}
               >
                 0{idx + 1}
@@ -158,19 +160,18 @@ export function BookFlipDossier() {
         </div>
 
         {/* 3D Book Spread Stage */}
-        <FollowCursorLabel label="Flip Spread" className="mt-10">
-          <div className="book-stage relative">
+        <div className="book-stage relative mt-10" data-cursor="FLIP PAGE">
             {/* Subtle Physical Paper Stack Depth Edges */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -bottom-2 inset-x-3 h-2 bg-[#CFC9BC] border-x border-b border-[#A59F90] hidden sm:block"
+              className="pointer-events-none absolute -bottom-2 inset-x-3 h-2 bg-[#D9D0C2] border-x border-b border-[#B7AC9A] hidden sm:block"
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -bottom-4 inset-x-6 h-2 bg-[#B8B2A4] border-x border-b border-[#8F897B] hidden sm:block"
+              className="pointer-events-none absolute -bottom-4 inset-x-6 h-2 bg-[#C4B9A9] border-x border-b border-[#9F9381] hidden sm:block"
             />
 
-            <div className="relative overflow-hidden border border-[#CFC9BC] bg-[var(--paper-100)] text-[var(--paper-ink)] shadow-2xl">
+            <div className="relative overflow-hidden border border-[#D4C9B9] bg-[var(--paper-100)] text-[var(--paper-ink)] shadow-2xl">
               {/* Center Book Spine Crease (Desktop) */}
               <div
                 aria-hidden="true"
@@ -204,13 +205,16 @@ export function BookFlipDossier() {
                   {/* Left Page: Photographic Plate + Spec */}
                   <div className="relative flex flex-col justify-between border-b border-[var(--paper-rule)] p-6 sm:p-10 lg:border-b-0 lg:border-r">
                     <div className="flex items-center justify-between text-xs text-[var(--paper-muted)]">
-                      <span>Vicky&apos;s Gym · Mumbai House Manual</span>
+                      <span>SYRO Innovative Fitness · Mumbai Manual</span>
                       <span className="font-mono tabular-nums font-semibold text-[var(--paper-ink)]">
                         {current.pageNo}
                       </span>
                     </div>
 
-                    <div className="liquid-glass-card relative my-6 aspect-[16/10] w-full overflow-hidden border border-[var(--paper-rule)] bg-[#0B0B0A]">
+                    <ParallaxFrame
+                      travelPercent={6}
+                      className="liquid-glass-card my-6 aspect-[16/10] w-full border border-[var(--paper-rule)] bg-[#150D10]"
+                    >
                       <Image
                         src={current.image}
                         alt={current.imageAlt}
@@ -219,19 +223,19 @@ export function BookFlipDossier() {
                         referrerPolicy="no-referrer"
                         className="object-cover"
                       />
-                    </div>
+                    </ParallaxFrame>
 
                     <div className="flex items-end justify-between border-t border-[var(--paper-rule)] pt-4">
                       <div>
                         <div className="text-xs text-[var(--paper-muted)]">
                           {current.metricLabel}
                         </div>
-                        <div className="mt-1 font-display text-4xl font-extrabold leading-none text-[var(--paper-ink)] tabular-nums">
+                        <div className="mt-1 font-display text-4xl font-light leading-none text-[var(--paper-ink)] tabular-nums">
                           {current.metricValue}
                         </div>
                       </div>
                       <div className="font-mono text-xs text-[var(--accent-ink)] font-semibold tabular-nums">
-                        Est. 2019 · TM 4116149
+                        4.9★ · Mindspace &amp; Thakur Village
                       </div>
                     </div>
                   </div>
@@ -239,10 +243,10 @@ export function BookFlipDossier() {
                   {/* Right Page: Editorial Blueprint Copy + Flip Controls */}
                   <div className="flex flex-col justify-between p-6 sm:p-10">
                     <div>
-                      <div className="text-sm font-semibold text-[var(--accent-ink)]">
+                      <div className="font-mono text-[10.5px] uppercase tracking-[0.20em] font-semibold text-[var(--accent-ink)]">
                         {current.chapter}
                       </div>
-                      <h3 className="mt-2 font-display text-3xl sm:text-5xl font-extrabold leading-[0.96] tracking-[-0.015em] text-[var(--paper-ink)]">
+                      <h3 className="mt-3 font-display text-3xl sm:text-[2.95rem] font-light leading-[0.98] tracking-[-0.02em] text-[var(--paper-ink)]">
                         {current.title}
                       </h3>
                       <p className="mt-4 text-sm sm:text-base text-[var(--paper-muted)] leading-relaxed">
@@ -267,7 +271,7 @@ export function BookFlipDossier() {
                     <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--paper-rule)] pt-6">
                       <Link
                         href={current.ctaHref}
-                        className="inline-flex h-11 items-center gap-2 bg-[var(--paper-ink)] px-5 text-xs font-semibold text-[var(--paper-100)] hover:bg-[var(--accent)] hover:text-[var(--accent-fg)] transition-colors whitespace-nowrap"
+                        className="inline-flex h-11 items-center gap-2 rounded-full bg-[var(--paper-ink)] px-6 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--paper-100)] hover:bg-[var(--accent-ink)] transition-colors whitespace-nowrap"
                       >
                         <span>{current.ctaLabel}</span>
                         <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -278,7 +282,7 @@ export function BookFlipDossier() {
                           type="button"
                           onClick={() => turnPage(pageIdx - 1)}
                           aria-label="Previous manual spread"
-                          className="inline-flex h-10 w-10 items-center justify-center border border-[var(--paper-ink)]/25 text-[var(--paper-ink)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
+                          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--paper-ink)]/25 text-[var(--paper-ink)] hover:border-[var(--accent-ink)] hover:text-[var(--accent-ink)] transition-colors cursor-pointer"
                         >
                           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                         </button>
@@ -286,7 +290,7 @@ export function BookFlipDossier() {
                           type="button"
                           onClick={() => turnPage(pageIdx + 1)}
                           aria-label="Next manual spread"
-                          className="inline-flex h-10 items-center gap-1.5 border border-[var(--paper-ink)] bg-transparent px-4 text-xs font-semibold text-[var(--paper-ink)] hover:bg-[var(--paper-ink)] hover:text-[var(--paper-100)] transition-colors whitespace-nowrap"
+                          className="inline-flex h-10 items-center gap-1.5 rounded-full border border-[var(--paper-ink)] bg-transparent px-5 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--paper-ink)] hover:bg-[var(--paper-ink)] hover:text-[var(--paper-100)] transition-colors whitespace-nowrap cursor-pointer"
                         >
                           <span>Flip Page</span>
                           <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -298,7 +302,6 @@ export function BookFlipDossier() {
               </AnimatePresence>
             </div>
           </div>
-        </FollowCursorLabel>
       </div>
     </section>
   );

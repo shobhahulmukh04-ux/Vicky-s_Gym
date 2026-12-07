@@ -4,7 +4,7 @@ import { LocationPageView } from '@/components/sections/LocationPageView';
 import { getLocationBySlug } from '@/lib/config/location-data';
 import { buildPageMetadata } from '@/lib/seo';
 
-const location = getLocationBySlug('dahisar-east-cs-road')!;
+const location = getLocationBySlug('malad-west-mindspace')!;
 
 export const metadata = buildPageMetadata({
   title: location.metaTitle,
@@ -13,7 +13,7 @@ export const metadata = buildPageMetadata({
   image: location.heroImage,
 });
 
-export default function CsRoadLocationPage() {
+export default function MindspaceLocationPage() {
   if (!location) notFound();
   return <LocationPageView location={location} />;
 }

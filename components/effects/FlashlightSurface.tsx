@@ -64,14 +64,14 @@ export function FlashlightSurface({
         />
       )}
 
-      {/* Warm forge studio spotlight */}
+      {/* Crisp liquid-silver & ember studio spotlight */}
       {!prefersReduced && (
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 transition-opacity duration-300"
           style={{
             opacity: coords.active ? 1 : 0,
-            background: `radial-gradient(${beamRadius}px circle at ${coords.x}px ${coords.y}px, rgba(232, 76, 30, 0.14), rgba(244, 241, 234, 0.04) 38%, transparent 72%)`,
+            background: `radial-gradient(${beamRadius}px circle at ${coords.x}px ${coords.y}px, rgba(229, 203, 184, 0.14), rgba(114, 27, 46, 0.06) 44%, transparent 72%)`,
           }}
         />
       )}

@@ -1,8 +1,11 @@
 import type { Metadata } from 'next';
-import { Barlow_Condensed, Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google';
+import { Cormorant_Garamond, Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import { AppProviders } from '@/components/providers/AppProviders';
 import { PourScrollBar } from '@/components/effects/PourScrollBar';
+import { AtelierCursor } from '@/components/effects/AtelierCursor';
+import { ArchitecturalFrame } from '@/components/effects/ArchitecturalFrame';
+import { SanctuaryCurtain } from '@/components/effects/SanctuaryCurtain';
 import { SilkPageTransition } from '@/components/effects/SilkPageTransition';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
@@ -10,10 +13,11 @@ import { FloatingActions } from '@/components/layout/FloatingActions';
 import { QuickTrialModal } from '@/components/forms/QuickTrialModal';
 import { CANONICAL_DOMAIN } from '@/lib/seo';
 
-const barlowCondensed = Barlow_Condensed({
+const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
-  weight: ['600', '700', '800'],
-  variable: '--font-barlow-condensed',
+  weight: ['300', '400', '500', '600'],
+  style: ['normal', 'italic'],
+  variable: '--font-cormorant',
   display: 'swap',
 });
 
@@ -26,7 +30,7 @@ const jakarta = Plus_Jakarta_Sans({
 
 const jetbrains = JetBrains_Mono({
   subsets: ['latin'],
-  weight: ['500', '600'],
+  weight: ['400', '500', '600'],
   variable: '--font-jetbrains',
   display: 'swap',
 });
@@ -34,15 +38,15 @@ const jetbrains = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(CANONICAL_DOMAIN),
   title: {
-    default: "Vicky's Gym & Fitness Centre — Dahisar East & Malad East, Mumbai",
-    template: "%s | Vicky's Gym Mumbai",
+    default: 'SYRO Innovative Fitness — Malad West (Mindspace) & Kandivali East, Mumbai',
+    template: '%s | SYRO Innovative Fitness Mumbai',
   },
   description:
-    'Multi-location gym in Dahisar East, Dahisar West & Malad East since 2019. Air-conditioned floors, certified trainers, functional turf lane, steam recovery, and plans from ₹3,000/month. Book your free trial today.',
+    'Mumbai’s architectural fitness & recovery club at Mindspace Malad West and Thakur Village Kandivali East. Ice plunge, red-light Himalayan salt sauna, indoor running track, dedicated yoga studio, and SYRO Eats nutrition bar.',
   icons: {
     icon: [
       { url: '/icon.png', type: 'image/png', sizes: '192x192' },
-      { url: '/images/brand-logo.png', type: 'image/png', sizes: '512x512' },
+      { url: '/images/syro-monogram-2026.jpg', type: 'image/jpeg', sizes: '512x512' },
     ],
     apple: [{ url: '/apple-icon.png', type: 'image/png', sizes: '180x180' }],
     shortcut: ['/icon.png'],
@@ -51,28 +55,28 @@ export const metadata: Metadata = {
     canonical: CANONICAL_DOMAIN,
   },
   openGraph: {
-    title: "Vicky's Gym & Fitness Centre — Dahisar's Most Trusted Gym",
+    title: 'SYRO Innovative Fitness — Performance, Recovery & Longevity in Mumbai',
     description:
-      'AC floors, certified trainers, functional turf lane, steam room & honest plans from ₹3,000/month across northern Mumbai.',
+      '4.9★ architectural wellness clubs at Mindspace Malad West & Thakur Village Kandivali East. Next-gen strength, ice plunge, red-light salt sauna, indoor track & SYRO Eats.',
     url: CANONICAL_DOMAIN,
-    siteName: "Vicky's Gym & Fitness Centre",
+    siteName: 'SYRO Innovative Fitness',
     locale: 'en_IN',
     type: 'website',
     images: [
       {
-        url: `${CANONICAL_DOMAIN}/images/hero-gym-floor.jpg`,
+        url: `${CANONICAL_DOMAIN}/images/syro-hero-club.jpg`,
         width: 1200,
         height: 675,
-        alt: "Vicky's Gym & Fitness Centre main training floor in Dahisar East",
+        alt: 'SYRO Innovative Fitness flagship architectural training floor in Mindspace Malad West',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: "Vicky's Gym & Fitness Centre — Dahisar's Most Trusted Gym",
+    title: 'SYRO Innovative Fitness — Malad West & Kandivali East, Mumbai',
     description:
-      'AC floors, certified trainers, functional turf lane, steam recovery & plans from ₹3,000/month. Book your free trial today.',
-    images: [`${CANONICAL_DOMAIN}/images/hero-gym-floor.jpg`],
+      'Next-generation strength floor, ice plunge, Himalayan salt red-light sauna, indoor track, yoga sanctuary & SYRO Eats.',
+    images: [`${CANONICAL_DOMAIN}/images/syro-hero-club.jpg`],
   },
 };
 
@@ -81,7 +85,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="en-IN"
       data-theme="dark"
-      className={`${barlowCondensed.variable} ${jakarta.variable} ${jetbrains.variable}`}
+      className={`${cormorant.variable} ${jakarta.variable} ${jetbrains.variable}`}
       suppressHydrationWarning
     >
       <body suppressHydrationWarning className="min-h-screen flex flex-col">
@@ -89,6 +93,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <a href="#main-content" className="skip-link">
             Skip to main content
           </a>
+          <SanctuaryCurtain />
+          <div aria-hidden="true" className="atelier-film-grain" />
+          <ArchitecturalFrame />
+          <AtelierCursor />
           <PourScrollBar />
           <Header />
           <main id="main-content" className="flex-1">

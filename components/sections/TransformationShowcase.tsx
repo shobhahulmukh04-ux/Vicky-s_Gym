@@ -6,7 +6,6 @@ import Link from 'next/link';
 import { ArrowLeftRight, ArrowUpRight, Info } from 'lucide-react';
 import { TRANSFORMATIONS } from '@/lib/config/site';
 import { Reveal } from '@/components/motion/MotionPrimitives';
-import { FollowCursorLabel } from '@/components/effects/FollowCursorLabel';
 
 interface TransformationShowcaseProps {
   compact?: boolean;
@@ -20,19 +19,20 @@ export function TransformationShowcase({ compact = true }: TransformationShowcas
   return (
     <section
       aria-labelledby="transformations-heading"
-      className="bg-[#0B0B0A] text-[var(--text-primary)] py-20 lg:py-28 border-t border-white/10"
+      className="bg-[var(--surface-950)] text-[var(--text-primary)] py-20 lg:py-28 border-t border-white/10"
     >
       <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
         <Reveal className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between pb-10 border-b border-white/10">
           <div>
-            <p className="text-sm font-medium text-[var(--accent)]">
-              Discipline &amp; Consistency
+            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[var(--accent)]">
+              Discipline &amp; Longevity
             </p>
             <h2
               id="transformations-heading"
-              className="mt-2 font-display text-4xl font-extrabold leading-[0.96] tracking-[-0.015em] sm:text-6xl"
+              className="mt-3 font-display font-light leading-[0.95] tracking-[-0.025em] text-[clamp(2.5rem,5vw,4.5rem)]"
             >
-              Real routines. <span className="text-[var(--accent)]">Earned</span> week by week.
+              Measured routines. <em className="italic font-light text-[var(--accent)]">Earned</em>{' '}
+              week by week.
             </h2>
           </div>
 
@@ -41,33 +41,35 @@ export function TransformationShowcase({ compact = true }: TransformationShowcas
               href="/transformations"
               className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-[var(--text-primary)] border-b border-white/30 pb-1 hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors whitespace-nowrap"
             >
-              <span>See All Member Stories</span>
+              <span>See All Member Journeys</span>
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
           )}
         </Reveal>
 
         {/* Ethical Illustrative Demo Colophon */}
-        <div className="mt-6 flex items-start gap-2.5 border border-white/10 bg-[#131311] px-4 py-3 text-xs text-[var(--text-secondary)]">
+        <div className="mt-6 flex items-start gap-2.5 border border-white/10 bg-[var(--surface-900)] px-4 py-3 text-xs text-[var(--text-secondary)]">
           <Info className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent)]" aria-hidden="true" />
           <p>
             <strong className="text-[var(--text-primary)] uppercase tracking-wider font-mono text-[11px]">
-              Illustrative Demo Content:
+              Illustrative Member Dossier:
             </strong>{' '}
-            Visuals and member journeys below showcase the transformation layout and will be
-            replaced with verified, consent-signed Vicky&apos;s Gym member stories prior to live
-            launch. Individual results vary with consistency and nutrition.
+            Visuals and member journeys below showcase the SYRO progression architecture and will be
+            paired with consent-signed SYRO Innovative Fitness member records. Individual results
+            vary with training consistency, contrast recovery, and nutrition.
           </p>
         </div>
 
         {/* Full-Frame Interactive Before/After Spotlight */}
         <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12 items-center">
           <div className="lg:col-span-7">
-            <FollowCursorLabel label="Drag to Compare">
-              <div className="relative aspect-[16/10] w-full overflow-hidden border border-white/15 bg-black select-none">
+            <div
+              data-cursor="DRAG COMPARE"
+              className="relative aspect-[16/10] w-full overflow-hidden border border-white/15 bg-[#150D10] select-none"
+            >
                 <Image
                   src={featured.imageAfter}
-                  alt="After: guided coaching and strength progression at Vicky's Gym (illustrative demo)"
+                  alt="After: guided coaching, track conditioning, and strength progression at SYRO Innovative Fitness (illustrative demo)"
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 58vw"
@@ -81,7 +83,7 @@ export function TransformationShowcase({ compact = true }: TransformationShowcas
                 >
                   <Image
                     src={featured.imageBefore}
-                    alt="Before: starting Day 1 on the gym floor (illustrative demo)"
+                    alt="Before: starting Day 1 performance baseline at SYRO Innovative Fitness (illustrative demo)"
                     fill
                     priority
                     sizes="(max-width: 1024px) 100vw, 58vw"
@@ -100,11 +102,11 @@ export function TransformationShowcase({ compact = true }: TransformationShowcas
                   </div>
                 </div>
 
-                <div className="pointer-events-none absolute left-4 top-4 bg-[#0B0B0A]/85 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-white">
-                  DAY 01 · STARTING POINT
+                <div className="pointer-events-none absolute left-4 top-4 rounded-full bg-[#150D10]/85 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-[#F4EFE6]">
+                  DAY 01 · BASELINE
                 </div>
-                <div className="pointer-events-none absolute right-4 top-4 bg-[var(--accent)] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[var(--accent-fg)]">
-                  MONTH 05 · COACHED ROUTINE
+                <div className="pointer-events-none absolute right-4 top-4 rounded-full bg-[#F4EFE6] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#150D10]">
+                  MONTH 05 · SYRO PROTOCOL
                 </div>
 
                 <label htmlFor="transformation-compare-slider" className="sr-only">
@@ -119,18 +121,17 @@ export function TransformationShowcase({ compact = true }: TransformationShowcas
                   onChange={(e) => setSliderPos(Number(e.target.value))}
                   className="absolute inset-0 h-full w-full cursor-ew-resize opacity-0"
                 />
-              </div>
-            </FollowCursorLabel>
+            </div>
             <p className="mt-2.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--text-secondary)]">
               DRAG OR USE ARROW KEYS TO COMPARE DAY 01 VS. MONTH 05
             </p>
           </div>
 
           <div className="lg:col-span-5 space-y-6">
-            <div className="text-xs font-semibold text-[var(--accent)]">
-              Illustrative Story · {featured.duration}
+            <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--accent)]">
+              Illustrative Protocol · {featured.duration}
             </div>
-            <h3 className="font-display text-3xl sm:text-4xl font-extrabold leading-[1.0]">
+            <h3 className="font-display text-3xl sm:text-4xl font-light leading-[1.05]">
               {featured.goalResult}
             </h3>
             <blockquote className="text-base sm:text-lg leading-relaxed text-[var(--text-primary)]/90">
@@ -144,9 +145,9 @@ export function TransformationShowcase({ compact = true }: TransformationShowcas
             </div>
             <Link
               href="/free-trial"
-              className="inline-flex h-12 items-center justify-center gap-2 bg-[var(--accent)] px-7 text-sm font-semibold text-[var(--accent-fg)] hover:bg-[var(--accent-hover)] transition-colors"
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#F4EFE6] px-7 text-xs font-semibold uppercase tracking-[0.14em] text-[#150D10] hover:bg-white transition-colors"
             >
-              <span>Start Your Own Routine</span>
+              <span>Begin Your Assessment</span>
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
@@ -164,9 +165,9 @@ export function TransformationShowcase({ compact = true }: TransformationShowcas
                   <span className="text-[var(--accent)]">
                     0{idx + 1} · {story.duration}
                   </span>
-                  <span className="text-[var(--text-secondary)]">Illustrative Routine</span>
+                  <span className="text-[var(--text-secondary)]">Illustrative Protocol</span>
                 </div>
-                <h3 className="mt-3 font-display text-2xl font-bold leading-tight text-[var(--text-primary)]">
+                <h3 className="mt-3 font-display text-2xl font-semibold leading-tight text-[var(--text-primary)]">
                   {story.goalResult}
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">

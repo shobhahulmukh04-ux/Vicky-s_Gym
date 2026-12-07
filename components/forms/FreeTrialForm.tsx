@@ -32,7 +32,7 @@ interface FreeTrialFormProps {
 }
 
 export function FreeTrialForm({
-  defaultBranch = 'Kokanipada (Dahisar East)',
+  defaultBranch = 'Mindspace (Malad West)',
 }: FreeTrialFormProps) {
   const [serverError, setServerError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState<SubmissionResult | null>(null);
@@ -50,8 +50,8 @@ export function FreeTrialForm({
       phone: '',
       email: '',
       branch: defaultBranch,
-      preferredTime: 'Morning (6:00 AM – 11:00 AM)',
-      goal: 'Fat Loss',
+      preferredTime: 'Morning (6:00 AM – 10:30 AM)',
+      goal: 'Strength & Longevity',
       heardFrom: '',
       consent: false,
       website: '',
@@ -112,27 +112,27 @@ export function FreeTrialForm({
       <div
         role="status"
         aria-live="polite"
-        className="border border-[var(--accent)]/60 bg-[#131311] p-7 sm:p-9 space-y-6"
+        className="border border-[var(--accent)]/60 bg-[#111114] p-7 sm:p-9 space-y-6"
       >
         <div className="flex items-start gap-3">
           <CheckCircle2 className="mt-0.5 h-7 w-7 shrink-0 text-[var(--success)]" aria-hidden="true" />
           <div>
             <div className="font-mono text-xs text-[var(--accent)]">
-              {submitted.duplicate ? 'Existing Booking Found' : `Ref ${submitted.id}`}
+              {submitted.duplicate ? 'Existing Pass Found' : `Ref ${submitted.id}`}
             </div>
-            <h2 className="mt-1 font-display text-2xl font-extrabold text-[var(--text-primary)]">
+            <h2 className="mt-1 font-display text-2xl font-semibold text-[var(--text-primary)]">
               {submitted.duplicate
-                ? `We already have your slot, ${submitted.fullName}!`
-                : `You’re booked, ${submitted.fullName}!`}
+                ? `We already have your slot, ${submitted.fullName}.`
+                : `Your private tour is reserved, ${submitted.fullName}.`}
             </h2>
           </div>
         </div>
 
         <p className="text-sm leading-relaxed text-[var(--text-secondary)]">{submitted.message}</p>
 
-        <div className="border border-white/12 bg-[#0B0B0A] p-4 text-xs space-y-1.5">
+        <div className="border border-white/12 bg-[var(--surface-950)] p-4 text-xs space-y-1.5">
           <div className="flex justify-between gap-2">
-            <span className="text-[var(--text-secondary)]">Branch</span>
+            <span className="text-[var(--text-secondary)]">Club</span>
             <span className="font-semibold text-[var(--text-primary)]">{submitted.branch}</span>
           </div>
           <div className="flex justify-between gap-2">
@@ -141,7 +141,7 @@ export function FreeTrialForm({
           </div>
           <div className="flex justify-between gap-2">
             <span className="text-[var(--text-secondary)]">What to bring</span>
-            <span className="text-[var(--text-primary)]">Clean indoor shoes, towel &amp; water bottle</span>
+            <span className="text-[var(--text-primary)]">Clean indoor training shoes &amp; sportswear (towels provided)</span>
           </div>
         </div>
 
@@ -154,7 +154,7 @@ export function FreeTrialForm({
             className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-sm bg-[#25D366] px-6 text-sm font-bold text-[#052410] hover:brightness-105 transition-all"
           >
             <MessageCircle className="h-4 w-4" aria-hidden="true" />
-            <span>Open WhatsApp Now</span>
+            <span>Open WhatsApp Concierge</span>
           </a>
           <a
             href={SITE_CONFIG.primaryPhoneHref}
@@ -174,18 +174,18 @@ export function FreeTrialForm({
               phone: '',
               email: '',
               branch: defaultBranch,
-              preferredTime: 'Morning (6:00 AM – 11:00 AM)',
-              goal: 'Fat Loss',
+              preferredTime: 'Morning (6:00 AM – 10:30 AM)',
+              goal: 'Strength & Longevity',
               heardFrom: '',
               consent: false,
               website: '',
               formType: 'full',
             });
           }}
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
         >
           <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>Book another slot for a friend</span>
+          <span>Book another pass for a guest</span>
         </button>
       </div>
     );
@@ -196,7 +196,7 @@ export function FreeTrialForm({
       onSubmit={handleSubmit(onSubmit)}
       onFocus={handleFirstInteraction}
       noValidate
-      className="border border-white/12 bg-[#131311] p-6 sm:p-8 space-y-5"
+      className="border border-white/12 bg-[#111114] p-6 sm:p-8 space-y-5"
     >
       {/* Hidden Honeypot */}
       <div className="hidden" aria-hidden="true">
@@ -216,7 +216,7 @@ export function FreeTrialForm({
           id="trial-fullName"
           type="text"
           autoComplete="name"
-          placeholder="e.g., Rohan Patil"
+          placeholder="e.g., Siddharth Mehta"
           aria-invalid={Boolean(errors.fullName)}
           aria-describedby={errors.fullName ? 'trial-fullName-err' : undefined}
           className={cn(
@@ -246,7 +246,7 @@ export function FreeTrialForm({
             type="tel"
             inputMode="tel"
             autoComplete="tel"
-            placeholder="98334 87070"
+            placeholder="90826 76005"
             aria-invalid={Boolean(errors.phone)}
             aria-describedby={errors.phone ? 'trial-phone-err' : 'trial-phone-hint'}
             className={cn(
@@ -397,8 +397,8 @@ export function FreeTrialForm({
             {...register('consent')}
           />
           <span>
-            I agree to be contacted by Vicky&apos;s Gym &amp; Fitness Centre via phone/WhatsApp
-            about my free trial and acknowledge the{' '}
+            I agree to be contacted by SYRO Innovative Fitness via phone/WhatsApp about my private
+            club tour and acknowledge the{' '}
             <Link href="/privacy" className="text-[var(--accent)] underline underline-offset-2">
               Privacy Policy
             </Link>
@@ -429,10 +429,10 @@ export function FreeTrialForm({
         {isSubmitting ? (
           <>
             <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-            <span>Reserving Your Free Trial...</span>
+            <span>Reserving Your Private Tour...</span>
           </>
         ) : (
-          <span>Reserve Free Trial Slot</span>
+          <span>Reserve Private Club Tour</span>
         )}
       </button>
     </form>

@@ -3,36 +3,40 @@
 
 :root,
 [data-theme="dark"] {
-  /* Obsidian Iron & Warm Architectural Chalk-Stone Palette (60-30-10) */
-  --surface-950: #0B0B0A;
-  --surface-900: #131311;
-  --surface-800: #1C1C19;
-  --surface-700: #2A2A26;
+  /* SYRO Haute Gallery Palette — Smoked Oxblood-Umber, Imperial Bordeaux, Olive-Bronze & Warm Museum Silk */
+  --surface-950: #150D10;
+  --surface-900: #1E1317;
+  --surface-800: #2A1B20;
+  --surface-700: #3D2830;
 
-  --text-primary: #F2EFE9;
-  --text-secondary: #A39F96;
+  --text-primary: #F4EFE6;
+  --text-secondary: #B5A89E;
 
-  /* Architectural Chalk-Stone Editorial Chapters (ERA Residence / Pasqua tonal cadence) */
-  --paper-100: #F2EFE9;
-  --paper-200: #E7E2D8;
-  --paper-ink: #11110F;
-  --paper-muted: #55524B;
-  --paper-rule: rgba(17, 17, 15, 0.13);
+  /* Raw Museum Parchment Silk Chapters (ERA Residence × Pasqua × Nationalgalerie cadence) */
+  --paper-100: #F4EFE6;
+  --paper-200: #E9E1D3;
+  --paper-ink: #1A1013;
+  --paper-muted: #62584E;
+  --paper-rule: rgba(26, 16, 19, 0.13);
 
-  /* Focused 10% Forge Ember Accent (Heated Cast Iron & Mumbai Dusk) */
-  --accent: #E84C1E;
-  --accent-fg: #FFFFFF;
-  --accent-hover: #D03F15;
-  --accent-glow: rgba(232, 76, 30, 0.28);
-  --accent-ink: #B93812;
+  /* Focused Gallery Accent — Warm Blush-Parchment Silk on Dark, Imperial Bordeaux Velvet on Parchment */
+  --accent: #E5CBB8;
+  --accent-fg: #150D10;
+  --accent-hover: #F4EFE6;
+  --accent-glow: rgba(114, 27, 46, 0.34);
+  --accent-ink: #721B2E;
+
+  /* Secondary Architectural Cue — Pasqua Raw Olive-Bronze */
+  --cobalt: #8A7D60;
+  --cobalt-soft: rgba(138, 125, 96, 0.24);
 
   --success: #22C55E;
-  --warning: #D99026;
+  --warning: #E5CBB8;
   --error: #EF4444;
 }
 
 @theme inline {
-  --font-display: var(--font-barlow-condensed), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-cormorant), Georgia, 'Times New Roman', serif;
   --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
 }
@@ -49,11 +53,16 @@ body {
   color: var(--text-primary);
   font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
   font-size: 16px;
-  line-height: 1.6;
+  line-height: 1.62;
   letter-spacing: 0.008em;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: var(--accent-ink);
+  color: var(--paper-100);
 }
 
 h1,
@@ -61,12 +70,25 @@ h2,
 h3,
 h4,
 .font-display {
-  font-family: var(--font-barlow-condensed), system-ui, -apple-system, sans-serif;
+  font-family: var(--font-cormorant), Georgia, 'Times New Roman', serif;
+  font-weight: 400;
+  font-optical-sizing: auto;
   text-wrap: balance;
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+/* Tactile Architectural Print Film Grain (Leica / Kodak subtle matte texture) */
+.atelier-film-grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 65;
+  opacity: 0.03;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 /* Focus visibility for WCAG 2.2 AA */
@@ -82,8 +104,8 @@ h4,
   left: 16px;
   z-index: 100;
   padding: 10px 18px;
-  background-color: var(--accent);
-  color: var(--accent-fg);
+  background-color: var(--paper-100);
+  color: var(--surface-950);
   font-weight: 700;
   transition: top 150ms ease;
 }
@@ -96,15 +118,15 @@ h4,
   /* Architectural hairline grid (used subtly inside FlashlightSurface spotlight) */
   .iron-micro-grid {
     background-image:
-      linear-gradient(to right, rgba(242, 239, 233, 0.055) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(242, 239, 233, 0.055) 1px, transparent 1px);
-    background-size: 56px 56px;
+      linear-gradient(to right, rgba(244, 239, 230, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(244, 239, 230, 0.05) 1px, transparent 1px);
+    background-size: 64px 64px;
   }
 
   .bg-architectural-grid {
     background-image:
-      linear-gradient(to right, rgba(242, 239, 233, 0.032) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(242, 239, 233, 0.032) 1px, transparent 1px);
+      linear-gradient(to right, rgba(244, 239, 230, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(244, 239, 230, 0.035) 1px, transparent 1px);
     background-size: 72px 72px;
   }
 
@@ -121,12 +143,12 @@ h4,
     z-index: 15;
     background: linear-gradient(
       132deg,
-      rgba(255, 255, 255, 0.16) 0%,
-      rgba(255, 255, 255, 0.03) 26%,
-      transparent 52%,
-      rgba(232, 76, 30, 0.06) 100%
+      rgba(244, 239, 230, 0.14) 0%,
+      rgba(244, 239, 230, 0.02) 26%,
+      transparent 54%,
+      rgba(229, 203, 184, 0.12) 100%
     );
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    box-shadow: inset 0 1px 0 rgba(244, 239, 230, 0.18);
   }
 
   .pond-ripple-ring {
@@ -135,8 +157,8 @@ h4,
     pointer-events: none;
     background: radial-gradient(
       circle,
-      rgba(255, 255, 255, 0.45) 0%,
-      rgba(255, 255, 255, 0.12) 48%,
+      rgba(244, 239, 230, 0.48) 0%,
+      rgba(114, 27, 46, 0.22) 48%,
       transparent 74%
     );
     animation: pond-ripple-expand 500ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
@@ -151,17 +173,30 @@ h4,
     transform-style: preserve-3d;
     backface-visibility: hidden;
   }
+
+  .animate-seal-spin {
+    animation: seal-spin 30s linear infinite;
+  }
 }
 
 /* Pond-Ripple tactile CTA shockwave (compositor-only transform + opacity) */
 @keyframes pond-ripple-expand {
   0% {
     transform: translate(-50%, -50%) scale(0.15);
-    opacity: 0.58;
+    opacity: 0.6;
   }
   100% {
     transform: translate(-50%, -50%) scale(2.8);
     opacity: 0;
+  }
+}
+
+@keyframes seal-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
   }
 }
 

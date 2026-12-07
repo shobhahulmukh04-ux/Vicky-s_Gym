@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { ArrowUpRight, ChevronDown } from 'lucide-react';
+import { ArrowUpRight, Plus } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import type { FaqItem } from '@/lib/config/site';
 import { cn } from '@/lib/utils';
@@ -16,8 +16,8 @@ interface FaqAccordionProps {
 
 export function FaqAccordion({
   items,
-  heading = 'Common questions before your first workout.',
-  eyebrow = '09. Straight Answers',
+  heading = 'Common questions before your first session.',
+  eyebrow = '09 · Club Concierge · Straight Answers',
   showSeeAllLink = false,
 }: FaqAccordionProps) {
   const [openId, setOpenId] = useState<string | null>(items[0]?.id ?? null);
@@ -26,34 +26,37 @@ export function FaqAccordion({
   return (
     <section
       aria-labelledby="faq-section-heading"
-      className="bg-[#131311] text-[var(--text-primary)] py-20 lg:py-28 border-t border-white/10"
+      className="bg-[var(--surface-900)] text-[var(--text-primary)] py-24 lg:py-36 border-t border-white/10"
     >
       <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <p className="text-sm font-medium text-[var(--accent)]">{eyebrow}</p>
+            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[var(--accent)]">
+              {eyebrow}
+            </p>
             <h2
               id="faq-section-heading"
-              className="mt-2 font-display text-4xl font-extrabold leading-[0.96] tracking-[-0.015em] text-[var(--text-primary)] sm:text-5xl"
+              className="mt-4 font-display text-4xl font-light leading-[0.98] tracking-[-0.02em] text-[var(--text-primary)] sm:text-[3.3rem]"
             >
               {heading}
             </h2>
-            <p className="mt-4 text-sm leading-relaxed text-[var(--text-secondary)]">
-              Clear policies on fees, free trials, timings, and floor etiquette across every branch.
+            <p className="mt-4 text-sm leading-[1.72] text-[var(--text-secondary)]">
+              Transparent membership terms, recovery lounge access, club timings, and private tour
+              protocol across Mindspace and Thakur Village.
             </p>
             {showSeeAllLink && (
               <Link
                 href="/faq"
-                className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent)] hover:underline"
+                className="mt-7 inline-flex h-10 items-center gap-2 rounded-full border border-[#F4EFE6]/25 px-5 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
               >
                 <span>View All FAQs</span>
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
             )}
           </div>
 
           <div className="lg:col-span-8 divide-y divide-white/10 border-y border-white/10">
-            {items.map((item) => {
+            {items.map((item, idx) => {
               const isOpen = openId === item.id;
               const panelId = `faq-panel-${item.id}`;
               const triggerId = `faq-trigger-${item.id}`;
@@ -66,16 +69,27 @@ export function FaqAccordion({
                       aria-expanded={isOpen}
                       aria-controls={panelId}
                       onClick={() => setOpenId(isOpen ? null : item.id)}
-                      className="flex w-full items-center justify-between gap-4 py-5 text-left text-base font-semibold text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors"
+                      className="group flex w-full items-center justify-between gap-5 py-6 text-left transition-colors cursor-pointer"
                     >
-                      <span>{item.question}</span>
-                      <ChevronDown
-                        className={cn(
-                          'h-5 w-5 shrink-0 text-[var(--accent)] transition-transform duration-200',
-                          isOpen && 'rotate-180'
-                        )}
+                      <span className="flex items-baseline gap-4 sm:gap-6">
+                        <span className="font-mono text-xs tabular-nums text-[var(--accent)]/75 shrink-0">
+                          0{idx + 1}.
+                        </span>
+                        <span className="font-display text-xl sm:text-[1.6rem] font-light leading-snug text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors">
+                          {item.question}
+                        </span>
+                      </span>
+                      <span
                         aria-hidden="true"
-                      />
+                        className={cn(
+                          'inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-all duration-200',
+                          isOpen
+                            ? 'border-[var(--accent)] bg-[var(--accent)]/15 text-[var(--accent)] rotate-45'
+                            : 'border-white/18 text-[var(--text-secondary)] group-hover:border-[var(--accent)] group-hover:text-[var(--accent)]'
+                        )}
+                      >
+                        <Plus className="h-4 w-4" />
+                      </span>
                     </button>
                   </h3>
 
@@ -88,10 +102,10 @@ export function FaqAccordion({
                         initial={prefersReduced ? false : { height: 0, opacity: 0 }}
                         animate={{ height: 'auto', opacity: 1 }}
                         exit={prefersReduced ? undefined : { height: 0, opacity: 0 }}
-                        transition={{ duration: 0.2 }}
+                        transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
                         className="overflow-hidden"
                       >
-                        <p className="pb-5 pr-8 text-sm leading-relaxed text-[var(--text-secondary)]">
+                        <p className="pb-6 pl-8 sm:pl-12 pr-8 text-sm leading-[1.78] text-[var(--text-secondary)]">
                           {item.answer}
                         </p>
                       </motion.div>

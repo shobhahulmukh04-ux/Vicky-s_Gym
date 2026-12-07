@@ -26,7 +26,7 @@ export function PourScrollBar() {
     >
       <motion.div
         style={{ scaleX }}
-        className="h-full w-full origin-left bg-gradient-to-r from-[var(--accent)] via-[#FF7849] to-[#F4F1EA]"
+        className="h-full w-full origin-left bg-gradient-to-r from-[var(--accent-ink)] via-[var(--cobalt)] to-[#F4EFE6]"
       />
     </div>
   );

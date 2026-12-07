@@ -24,16 +24,16 @@ const GLASS_SHARDS: ShardSpec[] = [
 ];
 
 const FREE_TRIAL_VALUE_STACK = [
-  { item: 'Full 60-minute AC floor & outdoor turf workout pass', value: '₹450 value' },
-  { item: '1-on-1 posture & form check with a certified floor coach', value: '₹600 value' },
-  { item: 'Branch tour, steam suite walkthrough & transparent fee sheet', value: '₹450 value' },
-  { item: 'Zero-pressure guarantee — walk out free with no obligation', value: 'Included' },
+  { item: 'Full 60-minute strength floor & indoor running track access', value: '₹800 value' },
+  { item: '1-on-1 biomechanics & posture calibration with a SYRO coach', value: '₹900 value' },
+  { item: 'Ice Plunge, Red-Light Salt Sauna & Yoga Studio preview', value: '₹800 value' },
+  { item: 'Zero-pressure promise — private walkthrough with no obligation', value: 'Complimentary' },
 ];
 
 /**
  * ImpactBreakReveal — Interactive obsidian glass-shatter offer reveal.
  * Clicking fractures the smoked glass seal into 6 GPU-composited shards in 520ms,
- * unveiling the ₹0 First-Visit Floor & Coach Pass with direct trial booking CTA.
+ * unveiling the ₹0 SYRO VIP Private Club Walkthrough & Recovery Preview.
  */
 export function ImpactBreakReveal() {
   const [shattered, setShattered] = useState(false);
@@ -42,7 +42,7 @@ export function ImpactBreakReveal() {
 
   const triggerBreak = () => {
     if (shattered) return;
-    trackEvent('offer_shatter_unlock', { offer: 'free_trial_value_stack' });
+    trackEvent('offer_shatter_unlock', { offer: 'syro_vip_walkthrough' });
     if (prefersReduced) {
       setShattered(true);
       return;
@@ -53,17 +53,20 @@ export function ImpactBreakReveal() {
   };
 
   return (
-    <div className="relative mt-10 border border-[var(--paper-ink)] bg-[#0B0B0A] text-[var(--text-primary)] overflow-hidden">
+    <div
+      data-cursor={shattered ? undefined : 'BREAK SEAL'}
+      className="relative mt-10 border border-[var(--paper-ink)] bg-[#150D10] text-[var(--text-primary)] overflow-hidden"
+    >
       {/* Revealed Value Stack Underneath */}
-      <div className="p-6 sm:p-8 lg:p-10">
+      <div className="p-7 sm:p-9 lg:p-11">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 text-xs font-medium text-[var(--accent)]">
+            <div className="inline-flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.20em] text-[var(--accent)]">
               <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-              <span>Zero-Risk First Visit · ₹1,500 Value Included Free</span>
+              <span>Private Guest Invitation · ₹2,500 Value Included</span>
             </div>
-            <h3 className="mt-2 font-display text-3xl sm:text-4xl font-extrabold leading-[0.98] text-[var(--text-primary)]">
-              Experience Vicky&apos;s Gym before paying a single rupee.
+            <h3 className="mt-3 font-display text-3xl sm:text-[2.6rem] font-light leading-[1.02] text-[var(--text-primary)]">
+              Experience SYRO Innovative Fitness before choosing your tier.
             </h3>
             <ul className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
               {FREE_TRIAL_VALUE_STACK.map((row) => (
@@ -88,53 +91,54 @@ export function ImpactBreakReveal() {
 
           <div className="flex flex-col gap-3 shrink-0 lg:items-end">
             <div className="text-xs text-[var(--text-secondary)] font-mono tabular-nums">
-              First-visit pass:{' '}
-              <span className="line-through opacity-55">₹1,500</span>{' '}
+              Private Walkthrough:{' '}
+              <span className="line-through opacity-55">₹2,500</span>{' '}
               <span className="text-[var(--accent)] font-bold text-base">₹0</span>
             </div>
             <PondRippleLink
               href="/free-trial"
               onClick={() => trackEvent('cta_click', { location: 'value_stack_book_trial' })}
-              className="inline-flex h-12 items-center justify-center bg-[var(--accent)] px-7 text-sm font-semibold text-[var(--accent-fg)] hover:bg-[var(--accent-hover)] transition-colors whitespace-nowrap"
+              className="inline-flex h-12 items-center justify-center rounded-full bg-[#F4EFE6] px-8 text-xs font-semibold uppercase tracking-[0.14em] text-[#150D10] hover:bg-[var(--accent)] transition-colors whitespace-nowrap"
             >
-              <span>Claim Your ₹0 Free Trial</span>
+              <span>Claim Your ₹0 Club Tour</span>
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </PondRippleLink>
           </div>
         </div>
       </div>
 
-      {/* Intact Smoked Obsidian Glass Seal (clickable to shatter) */}
+      {/* Intact Smoked Oxblood Glass Seal (clickable to shatter) */}
       {!shattered && (
         <button
           type="button"
           onClick={triggerBreak}
-          className="liquid-glass-card group absolute inset-0 z-20 flex flex-col items-center justify-center bg-[#0B0B0A]/94 px-6 text-center transition-colors hover:bg-[#121210]/94 cursor-pointer"
+          className="liquid-glass-card group absolute inset-0 z-20 flex flex-col items-center justify-center bg-[#150D10]/96 px-6 text-center transition-colors hover:bg-[#1E1317]/96 cursor-pointer"
         >
           <svg
             aria-hidden="true"
             viewBox="0 0 100 100"
             preserveAspectRatio="none"
-            className="pointer-events-none absolute inset-0 h-full w-full opacity-25 group-hover:opacity-55 transition-opacity"
+            className="pointer-events-none absolute inset-0 h-full w-full opacity-30 group-hover:opacity-60 transition-opacity"
           >
-            <line x1="34" y1="0" x2="22" y2="48" stroke="#F2EFE9" strokeWidth="0.25" />
-            <line x1="68" y1="0" x2="54" y2="44" stroke="#E84C1E" strokeWidth="0.3" />
-            <line x1="0" y1="38" x2="22" y2="48" stroke="#F2EFE9" strokeWidth="0.25" />
-            <line x1="22" y1="48" x2="54" y2="44" stroke="#E84C1E" strokeWidth="0.35" />
-            <line x1="54" y1="44" x2="100" y2="42" stroke="#F2EFE9" strokeWidth="0.25" />
-            <line x1="22" y1="48" x2="30" y2="100" stroke="#F2EFE9" strokeWidth="0.25" />
-            <line x1="54" y1="44" x2="62" y2="100" stroke="#E84C1E" strokeWidth="0.3" />
+            <line x1="34" y1="0" x2="22" y2="48" stroke="#F4EFE6" strokeWidth="0.22" />
+            <line x1="68" y1="0" x2="54" y2="44" stroke="#A6344C" strokeWidth="0.32" />
+            <line x1="0" y1="38" x2="22" y2="48" stroke="#F4EFE6" strokeWidth="0.22" />
+            <line x1="22" y1="48" x2="54" y2="44" stroke="#E5CBB8" strokeWidth="0.34" />
+            <line x1="54" y1="44" x2="100" y2="42" stroke="#F4EFE6" strokeWidth="0.22" />
+            <line x1="22" y1="48" x2="30" y2="100" stroke="#F4EFE6" strokeWidth="0.22" />
+            <line x1="54" y1="44" x2="62" y2="100" stroke="#A6344C" strokeWidth="0.32" />
           </svg>
 
-          <div className="relative z-10 inline-flex items-center gap-2 border border-[var(--accent)]/60 bg-[#0B0B0A] px-4 py-1.5 text-xs font-medium text-[var(--accent)]">
+          <div className="relative z-10 inline-flex items-center gap-2 rounded-full border border-[var(--accent)]/50 bg-[#150D10] px-4 py-1.5 font-mono text-[10.5px] uppercase tracking-[0.18em] text-[var(--accent)]">
             <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Break Glass · Reveal First-Visit Pass</span>
+            <span>Break Seal · Unlock Private Guest Pass</span>
           </div>
-          <div className="relative z-10 mt-3 font-display text-3xl sm:text-5xl font-extrabold leading-[0.98] text-[var(--text-primary)]">
-            Tap to break the seal &amp; see what&apos;s included free
+          <div className="relative z-10 mt-4 font-display text-3xl sm:text-[2.85rem] font-light leading-[1.02] text-[var(--text-primary)]">
+            Tap to break the glass &amp; unlock your{' '}
+            <em className="italic text-[var(--accent)]">complimentary</em> walkthrough
           </div>
-          <span className="relative z-10 mt-2 font-mono text-xs text-[var(--text-secondary)] tabular-nums">
-            ₹1,500 first-visit floor &amp; coach session — ₹0 today
+          <span className="relative z-10 mt-3 font-mono text-xs text-[var(--text-secondary)] tabular-nums">
+            ₹2,500 VIP strength &amp; contrast-recovery preview — ₹0 today
           </span>
         </button>
       )}
@@ -160,7 +164,7 @@ export function ImpactBreakReveal() {
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.52, ease: [0.16, 1, 0.3, 1] }}
                 style={{ clipPath: shard.clipPath }}
-                className="absolute inset-0 bg-gradient-to-br from-[#232320] via-[#131311] to-[#0B0B0A] border border-white/20"
+                className="absolute inset-0 bg-gradient-to-br from-[#2B1B21] via-[#1E1317] to-[#150D10] border border-[#E5CBB8]/20"
               />
             ))}
           </div>

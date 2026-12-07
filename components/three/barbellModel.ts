@@ -95,9 +95,43 @@ function createSleeveGrooveTexture(): THREE.CanvasTexture {
   return tex;
 }
 
-/** Procedural competition weight plate embossed face texture */
+/** Draw crisp curved lettering along an upper or lower circular arc */
+function drawArcText(
+  ctx: CanvasRenderingContext2D,
+  text: string,
+  cx: number,
+  cy: number,
+  radius: number,
+  centerAngle: number,
+  letterSpacingRad: number,
+  bottomArc = false
+) {
+  const chars = Array.from(text);
+  const widths = chars.map((ch) => ctx.measureText(ch).width);
+  const totalWidth = widths.reduce((sum, w) => sum + w, 0);
+  const totalArc = totalWidth / radius + Math.max(0, chars.length - 1) * letterSpacingRad;
+
+  let angle = bottomArc ? centerAngle + totalArc / 2 : centerAngle - totalArc / 2;
+
+  for (let i = 0; i < chars.length; i++) {
+    const charArc = widths[i] / radius;
+    const midAngle = bottomArc ? angle - charArc / 2 : angle + charArc / 2;
+
+    ctx.save();
+    ctx.translate(cx + Math.cos(midAngle) * radius, cy + Math.sin(midAngle) * radius);
+    ctx.rotate(bottomArc ? midAngle - Math.PI / 2 : midAngle + Math.PI / 2);
+    ctx.fillText(chars[i], 0, 0);
+    ctx.restore();
+
+    angle = bottomArc
+      ? angle - charArc - letterSpacingRad
+      : angle + charArc + letterSpacingRad;
+  }
+}
+
+/** Procedural competition weight plate embossed face texture (1024px, zero rim clipping) */
 function createPlateFaceTexture(spec: PlateSpec): THREE.CanvasTexture {
-  const size = 512;
+  const size = 1024;
   const canvas = document.createElement('canvas');
   canvas.width = size;
   canvas.height = size;
@@ -106,89 +140,107 @@ function createPlateFaceTexture(spec: PlateSpec): THREE.CanvasTexture {
     const cx = size / 2;
     const cy = size / 2;
 
-    // Base cast-iron tone
+    // Base cast-iron tone matching calibrated IPF plate color
     ctx.fillStyle = spec.hexColor;
     ctx.fillRect(0, 0, size, size);
 
-    // Subtle radial brushed metallic sheen
-    const grad = ctx.createRadialGradient(cx, cy, 42, cx, cy, size * 0.49);
-    grad.addColorStop(0, 'rgba(255,255,255,0.16)');
-    grad.addColorStop(0.28, 'rgba(0,0,0,0.18)');
-    grad.addColorStop(0.78, 'rgba(255,255,255,0.06)');
-    grad.addColorStop(0.92, 'rgba(0,0,0,0.28)');
-    grad.addColorStop(1, 'rgba(0,0,0,0.45)');
+    // Subtle radial brushed metallic sheen across recessed dish
+    const grad = ctx.createRadialGradient(cx, cy, size * 0.12, cx, cy, size * 0.5);
+    grad.addColorStop(0, 'rgba(255,255,255,0.12)');
+    grad.addColorStop(0.32, 'rgba(0,0,0,0.12)');
+    grad.addColorStop(0.76, 'rgba(255,255,255,0.05)');
+    grad.addColorStop(0.92, 'rgba(0,0,0,0.22)');
+    grad.addColorStop(1, 'rgba(0,0,0,0.38)');
     ctx.fillStyle = grad;
     ctx.beginPath();
     ctx.arc(cx, cy, size * 0.5, 0, Math.PI * 2);
     ctx.fill();
 
-    // Outer recessed lip rings
+    // Precision outer dish machined groove rings
     ctx.strokeStyle = 'rgba(255,255,255,0.22)';
-    ctx.lineWidth = 4;
+    ctx.lineWidth = 5;
     ctx.beginPath();
-    ctx.arc(cx, cy, size * 0.445, 0, Math.PI * 2);
+    ctx.arc(cx, cy, size * 0.455, 0, Math.PI * 2);
     ctx.stroke();
 
-    ctx.strokeStyle = 'rgba(0,0,0,0.4)';
-    ctx.lineWidth = 6;
+    ctx.strokeStyle = 'rgba(0,0,0,0.34)';
+    ctx.lineWidth = 7;
     ctx.beginPath();
-    ctx.arc(cx, cy, size * 0.425, 0, Math.PI * 2);
+    ctx.arc(cx, cy, size * 0.435, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // Fine inner calibration ring
+    ctx.strokeStyle =
+      spec.weightKg === 15 || spec.weightKg === 5
+        ? 'rgba(17,17,17,0.24)'
+        : 'rgba(255,255,255,0.20)';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.arc(cx, cy, size * 0.215, 0, Math.PI * 2);
     ctx.stroke();
 
     // Inner machined steel collar ring
-    ctx.fillStyle = '#B8B4AC';
+    ctx.fillStyle = '#C4C0B8';
     ctx.beginPath();
-    ctx.arc(cx, cy, size * 0.145, 0, Math.PI * 2);
+    ctx.arc(cx, cy, size * 0.168, 0, Math.PI * 2);
     ctx.fill();
 
-    ctx.strokeStyle = '#3A3A36';
-    ctx.lineWidth = 3;
+    ctx.strokeStyle = '#383633';
+    ctx.lineWidth = 5;
     ctx.beginPath();
-    ctx.arc(cx, cy, size * 0.145, 0, Math.PI * 2);
+    ctx.arc(cx, cy, size * 0.168, 0, Math.PI * 2);
     ctx.stroke();
 
     // Precision hex bolts around steel hub
     for (let i = 0; i < 6; i++) {
       const a = (i / 6) * Math.PI * 2;
-      const bx = cx + Math.cos(a) * (size * 0.11);
-      const by = cy + Math.sin(a) * (size * 0.11);
-      ctx.fillStyle = '#504E49';
+      const bx = cx + Math.cos(a) * (size * 0.128);
+      const by = cy + Math.sin(a) * (size * 0.128);
+      ctx.fillStyle = '#4B4944';
       ctx.beginPath();
-      ctx.arc(bx, by, 5, 0, Math.PI * 2);
+      ctx.arc(bx, by, 10, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,0.32)';
+      ctx.beginPath();
+      ctx.arc(bx - 2, by - 2, 3.2, 0, Math.PI * 2);
       ctx.fill();
     }
 
     // Center bore dark ring
-    ctx.fillStyle = '#0D0D0C';
+    ctx.fillStyle = '#0D0B0C';
     ctx.beginPath();
-    ctx.arc(cx, cy, size * 0.065, 0, Math.PI * 2);
+    ctx.arc(cx, cy, size * 0.075, 0, Math.PI * 2);
     ctx.fill();
 
-    // Crisp embossed brand lettering (top arc) & calibrated weight (bottom)
+    // Crisp embossed curved brand lettering (upper arc) & calibrated weight (lower arc)
     ctx.fillStyle = spec.accentHex;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
 
-    ctx.font = '700 28px "Barlow Condensed", "Arial Narrow", sans-serif';
-    ctx.fillText("VICKY'S GYM", cx, cy - size * 0.275);
+    // Top primary wordmark — safely inside 0.345 * size radius (zero rim clipping)
+    ctx.font = '800 72px "Barlow Condensed", "Helvetica Neue", Arial, sans-serif';
+    drawArcText(ctx, 'SYRO', cx, cy, size * 0.335, -Math.PI / 2, 0.042, false);
 
-    ctx.font = '600 16px "JetBrains Mono", monospace';
-    ctx.globalAlpha = 0.85;
-    ctx.fillText('CALIBRATED · MUMBAI', cx, cy - size * 0.215);
-    ctx.globalAlpha = 1;
+    // Secondary calibration micro-arc right below SYRO
+    ctx.save();
+    ctx.globalAlpha = 0.86;
+    ctx.font = '600 22px "JetBrains Mono", monospace';
+    drawArcText(ctx, 'CALIBRATED · MUMBAI', cx, cy, size * 0.258, -Math.PI / 2, 0.014, false);
+    ctx.restore();
 
-    ctx.font = '800 54px "Barlow Condensed", "Arial Narrow", sans-serif';
-    ctx.fillText(spec.label, cx, cy + size * 0.275);
+    // Bottom calibrated weight callout (large, bold, safely inside dish bounds)
+    ctx.font = '800 94px "Barlow Condensed", "Helvetica Neue", Arial, sans-serif';
+    ctx.fillText(spec.label, cx, cy + size * 0.31);
 
-    // Side weight marks (left & right)
-    ctx.font = '700 24px "JetBrains Mono", monospace';
-    ctx.fillText(`${spec.weightKg}`, cx - size * 0.285, cy);
-    ctx.fillText(`${spec.weightKg}`, cx + size * 0.285, cy);
+    // Subtle precision side weight stamps (9 o'clock & 3 o'clock)
+    ctx.font = '700 40px "JetBrains Mono", monospace';
+    ctx.fillText(`${spec.weightKg}`, cx - size * 0.315, cy);
+    ctx.fillText(`${spec.weightKg}`, cx + size * 0.315, cy);
   }
 
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = 4;
+  tex.anisotropy = 8;
   return tex;
 }
 
@@ -227,10 +279,10 @@ function createPlatformOakTexture(): THREE.CanvasTexture {
     ctx.lineWidth = 2;
     ctx.strokeRect(44, 44, 424, 424);
 
-    ctx.fillStyle = 'rgba(244, 241, 234, 0.22)';
+    ctx.fillStyle = 'rgba(246, 245, 242, 0.26)';
     ctx.textAlign = 'center';
-    ctx.font = '700 28px "Barlow Condensed", sans-serif';
-    ctx.fillText("VICKY'S GYM · EST. 2019", 256, 448);
+    ctx.font = '700 30px "Barlow Condensed", Arial, sans-serif';
+    ctx.fillText('SYRO INNOVATIVE FITNESS', 256, 448);
   }
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
@@ -249,7 +301,7 @@ function createRubberMatTexture(): THREE.CanvasTexture {
     ctx.fillRect(0, 0, 256, 256);
 
     // Deterministic speckles (no flickering randomness)
-    let seed = 4116149;
+    let seed = 2026049;
     const rand = () => {
       seed = (seed * 1664525 + 1013904223) % 4294967296;
       return seed / 4294967296;
@@ -259,7 +311,7 @@ function createRubberMatTexture(): THREE.CanvasTexture {
       const y = rand() * 256;
       const r = 0.7 + rand() * 1.4;
       const isEmber = rand() > 0.91;
-      ctx.fillStyle = isEmber ? 'rgba(232, 76, 30, 0.28)' : 'rgba(244, 241, 234, 0.09)';
+      ctx.fillStyle = isEmber ? 'rgba(232, 76, 30, 0.34)' : 'rgba(246, 245, 242, 0.08)';
       ctx.fillRect(x, y, r, r);
     }
   }
@@ -312,32 +364,32 @@ function createCompetitionPlateMesh(
   const halfT = spec.thickness * 0.5;
   const r = spec.radius;
   const innerBore = 0.052;
-  const dishStart = r * 0.42;
-  const lipStart = r * 0.87;
+  const dishFlatEnd = r * 0.845;
+  const lipStart = r * 0.895;
   const bevel = 0.008;
 
-  // Lathe revolves around Y axis; we rotate Z by PI/2 so plate axle aligns along X
+  // Flat inner dish + crisp stepped raised outer rim so embossed face disc NEVER clips
   const profile: THREE.Vector2[] = [
-    new THREE.Vector2(innerBore, -halfT * 0.82),
-    new THREE.Vector2(dishStart, -halfT * 0.82),
+    new THREE.Vector2(innerBore, -halfT * 0.84),
+    new THREE.Vector2(dishFlatEnd, -halfT * 0.84),
     new THREE.Vector2(lipStart, -halfT),
     new THREE.Vector2(r - bevel, -halfT),
     new THREE.Vector2(r, -halfT + bevel),
     new THREE.Vector2(r, halfT - bevel),
     new THREE.Vector2(r - bevel, halfT),
     new THREE.Vector2(lipStart, halfT),
-    new THREE.Vector2(dishStart, halfT * 0.82),
-    new THREE.Vector2(innerBore, halfT * 0.82),
+    new THREE.Vector2(dishFlatEnd, halfT * 0.84),
+    new THREE.Vector2(innerBore, halfT * 0.84),
   ];
 
-  const rimGeo = new THREE.LatheGeometry(profile, 48);
+  const rimGeo = new THREE.LatheGeometry(profile, 64);
   rimGeo.rotateZ(Math.PI / 2);
   geometriesToDispose.push(rimGeo);
 
   const rimMat = new THREE.MeshStandardMaterial({
     color: new THREE.Color(spec.hexColor),
-    metalness: 0.42,
-    roughness: 0.46,
+    metalness: 0.4,
+    roughness: 0.44,
   });
   materialsToDispose.push(rimMat);
 
@@ -346,26 +398,29 @@ function createCompetitionPlateMesh(
   rimMesh.receiveShadow = true;
   plateGroup.add(rimMesh);
 
-  // Embossed front & back textured discs
-  const faceGeo = new THREE.CircleGeometry(r * 0.94, 48);
+  // Embossed front & back textured discs seated cleanly inside flat dish recess
+  const faceGeo = new THREE.CircleGeometry(r * 0.842, 64);
   geometriesToDispose.push(faceGeo);
 
   const faceMat = new THREE.MeshStandardMaterial({
     color: 0xffffff,
     map: faceTex,
-    metalness: 0.36,
-    roughness: 0.42,
+    metalness: 0.34,
+    roughness: 0.4,
+    polygonOffset: true,
+    polygonOffsetFactor: -1,
+    polygonOffsetUnits: -1,
   });
   materialsToDispose.push(faceMat);
 
   const rightFace = new THREE.Mesh(faceGeo, faceMat);
   rightFace.rotation.y = Math.PI / 2;
-  rightFace.position.x = halfT * 0.88;
+  rightFace.position.x = halfT * 0.855;
   plateGroup.add(rightFace);
 
   const leftFace = new THREE.Mesh(faceGeo, faceMat);
   leftFace.rotation.y = -Math.PI / 2;
-  leftFace.position.x = -halfT * 0.88;
+  leftFace.position.x = -halfT * 0.855;
   plateGroup.add(leftFace);
 
   // Machined inner steel hub sleeve
@@ -409,15 +464,15 @@ function createQuickLockCollar(
   body.castShadow = true;
   collar.add(body);
 
-  // Anodized Forge Ember trim ring
+  // Anodized Imperial Bordeaux & Champagne Bronze trim ring
   const ringGeo = new THREE.TorusGeometry(0.079, 0.006, 12, 32);
   ringGeo.rotateY(Math.PI / 2);
   geometriesToDispose.push(ringGeo);
 
   const ringMat = new THREE.MeshStandardMaterial({
-    color: 0xe84c1e,
-    metalness: 0.65,
-    roughness: 0.26,
+    color: 0xc8a97e,
+    metalness: 0.72,
+    roughness: 0.24,
   });
   materialsToDispose.push(ringMat);
 
@@ -430,9 +485,9 @@ function createQuickLockCollar(
   geometriesToDispose.push(leverGeo);
 
   const leverMat = new THREE.MeshStandardMaterial({
-    color: 0xd4a853,
-    metalness: 0.88,
-    roughness: 0.24,
+    color: 0xd8dce4,
+    metalness: 0.92,
+    roughness: 0.2,
   });
   materialsToDispose.push(leverMat);
 
@@ -460,8 +515,8 @@ function createRackCradle(
   });
   const linerMat = new THREE.MeshStandardMaterial({
     color: 0xe84c1e,
-    metalness: 0.25,
-    roughness: 0.55,
+    metalness: 0.3,
+    roughness: 0.48,
   });
   materialsToDispose.push(steelMat, linerMat);
 
@@ -717,9 +772,9 @@ export function buildOlympicBarbellRig(): OlympicBarbellRig {
   capGeo.rotateZ(Math.PI / 2);
   geometriesToDispose.push(capGeo);
   const capMat = new THREE.MeshStandardMaterial({
-    color: 0xe84c1e,
-    metalness: 0.72,
-    roughness: 0.28,
+    color: 0x721b2e,
+    metalness: 0.68,
+    roughness: 0.24,
   });
   materialsToDispose.push(capMat);
 

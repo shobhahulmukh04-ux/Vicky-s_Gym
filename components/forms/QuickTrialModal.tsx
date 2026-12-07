@@ -11,6 +11,7 @@ import {
   type QuickTrialInput,
 } from '@/lib/validations';
 import { useAppContext } from '@/components/providers/AppProviders';
+import { SITE_CONFIG } from '@/lib/config/site';
 import { trackEvent } from '@/lib/analytics';
 
 interface ModalResult {
@@ -80,13 +81,13 @@ export function QuickTrialModal() {
         body: JSON.stringify({
           ...data,
           preferredTime: 'Evening Peak (5:00 PM – 11:00 PM)',
-          goal: 'General Fitness',
+          goal: 'Strength & Longevity',
           formType: 'modal',
         }),
       });
       const json = await res.json();
       if (!res.ok || !json.ok) {
-        setServerError(json.error || 'Could not book your trial right now. Please try again.');
+        setServerError(json.error || 'Could not reserve your tour right now. Please try again.');
         trackEvent('form_error', { source: 'quick_modal' });
         return;
       }
@@ -99,7 +100,7 @@ export function QuickTrialModal() {
         message: json.message,
       });
     } catch {
-      setServerError('Network error. Please call +91 98334 87070 or try again.');
+      setServerError(`Network error. Please call ${SITE_CONFIG.primaryPhoneDisplay} or try again.`);
     }
   };
 
@@ -125,18 +126,18 @@ export function QuickTrialModal() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
             transition={{ duration: 0.2 }}
-            className="relative z-10 w-full max-w-md border border-white/15 bg-[#131311] p-6 shadow-2xl"
+            className="relative z-10 w-full max-w-md border border-white/15 bg-[#111114] p-6 shadow-2xl"
           >
             <div className="flex items-start justify-between gap-4 mb-5">
               <div>
                 <h2
                   id="quick-trial-title"
-                  className="font-display text-2xl font-extrabold text-[var(--text-primary)]"
+                  className="font-display text-2xl font-semibold text-[var(--text-primary)]"
                 >
-                  Quick Free Trial Slot
+                  Private Club Tour Pass
                 </h2>
                 <p className="mt-1 text-sm text-[var(--text-secondary)]">
-                  30-second booking — zero obligation, walk in and tour the floor.
+                  30-second concierge booking — tour the floor, indoor track, and recovery suite.
                 </p>
               </div>
               <button
@@ -223,7 +224,7 @@ export function QuickTrialModal() {
                     type="tel"
                     inputMode="tel"
                     autoComplete="tel"
-                    placeholder="98334 87070"
+                    placeholder="90826 76005"
                     aria-invalid={Boolean(errors.phone)}
                     className="h-11 w-full rounded-xl border border-[var(--surface-700)] bg-[var(--surface-950)] px-3.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]/60 focus:border-[var(--accent)] focus:outline-none font-mono tabular-nums"
                     {...register('phone')}
@@ -240,7 +241,7 @@ export function QuickTrialModal() {
                     htmlFor="quick-branch"
                     className="block text-xs font-semibold uppercase tracking-[0.06em] text-[var(--text-secondary)] mb-1.5"
                   >
-                    Preferred Branch
+                    Preferred Club
                   </label>
                   <select
                     id="quick-branch"
@@ -262,8 +263,8 @@ export function QuickTrialModal() {
                     {...register('consent')}
                   />
                   <span>
-                    I agree to be contacted by Vicky&apos;s Gym via phone/WhatsApp regarding my free
-                    trial.
+                    I agree to be contacted by SYRO Innovative Fitness via phone/WhatsApp regarding
+                    my private club tour.
                   </span>
                 </label>
                 {errors.consent && (

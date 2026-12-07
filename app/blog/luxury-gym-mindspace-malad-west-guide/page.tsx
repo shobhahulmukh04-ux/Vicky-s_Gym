@@ -4,7 +4,7 @@ import { BlogArticleView } from '@/components/sections/BlogArticleView';
 import { getBlogBySlug } from '@/lib/config/blog-data';
 import { buildPageMetadata } from '@/lib/seo';
 
-const article = getBlogBySlug('gym-in-dahisar-east-guide')!;
+const article = getBlogBySlug('luxury-gym-mindspace-malad-west-guide')!;
 
 export const metadata = buildPageMetadata({
   title: article.metaTitle,
@@ -15,7 +15,7 @@ export const metadata = buildPageMetadata({
   publishedTime: article.publishedDateIso,
 });
 
-export default function GymInDahisarGuidePage() {
+export default function LuxuryGymMindspaceGuidePage() {
   if (!article) notFound();
   return <BlogArticleView article={article} />;
 }

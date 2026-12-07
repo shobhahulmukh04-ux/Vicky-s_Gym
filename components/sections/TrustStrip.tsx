@@ -5,24 +5,24 @@ import { SITE_CONFIG } from '@/lib/config/site';
 import { AnimatedCounter, Reveal } from '@/components/motion/MotionPrimitives';
 
 const TICKER_ITEMS = [
-  'KOKANIPADA FLAGSHIP',
-  'C.S. ROAD STUDIO',
-  'MARATHA COLONY',
-  'DAHISAR WEST (4.8★)',
-  'MALAD EAST',
-  'FULL-FLOOR AC',
-  'OUTDOOR SYNTHETIC TURF',
-  'DETOX STEAM ROOM',
+  'MINDSPACE MALAD WEST FLAGSHIP',
+  'THAKUR VILLAGE KANDIVALI EAST',
+  '4.9★ VERIFIED RATING',
+  'ICE PLUNGE CONTRAST SUITE',
+  'RED-LIGHT HIMALAYAN SALT SAUNA',
+  'ELEVATED INDOOR RUNNING TRACK',
+  'SYRO EATS MACRO LOUNGE',
+  'DEDICATED YOGA & PILATES STUDIO',
+  'IMPORTED BIOMECHANICAL IRON',
   'PLANS FROM ₹3,000/MO',
-  '₹49 FLEXINDIA DAY PASS',
-  'REGISTERED TM 4116149',
+  '₹1,200 CONCIERGE GUEST PASS',
 ];
 
 export function TrustStrip() {
   return (
     <div aria-label="Brand ticker and proof ledger">
-      {/* Kinetic Raw-Iron Marquee Band */}
-      <div className="overflow-hidden border-y border-white/10 bg-[#131311] py-3.5">
+      {/* Kinetic Obsidian Architectural Marquee Band */}
+      <div className="overflow-hidden border-y border-white/10 bg-[var(--surface-900)] py-3.5">
         <div className="animate-gym-marquee" aria-hidden="true">
           {[0, 1].map((dup) => (
             <div key={dup} className="flex shrink-0 items-center">
@@ -40,7 +40,7 @@ export function TrustStrip() {
         </div>
       </div>
 
-      {/* Warm Chalk-Bone Tonal Contrast Chapter — Architectural Proof Ledger */}
+      {/* Warm Architectural Limestone Tonal Contrast Chapter — Proof Ledger */}
       <section
         aria-label="Key milestones and trust indicators"
         className="bg-[var(--paper-100)] text-[var(--paper-ink)] border-b border-[var(--paper-rule)]"
@@ -49,20 +49,21 @@ export function TrustStrip() {
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 items-end pb-12 border-b border-[var(--paper-rule)]">
             <Reveal className="lg:col-span-7">
               <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--paper-muted)]">
-                01. ESTABLISHED IN NORTHERN MUMBAI
+                01. ARCHITECTURAL PERFORMANCE SANCTUARY · MUMBAI
               </div>
-              <h2 className="mt-4 font-display text-4xl font-extrabold leading-[0.94] tracking-[-0.02em] text-[var(--paper-ink)] sm:text-6xl">
-                Built for lifters who outgrew{' '}
-                <span className="text-[var(--accent-ink)]">cramped</span> neighbourhood rooms.
+              <h2 className="mt-4 font-display text-4xl font-extrabold uppercase leading-[0.94] tracking-[-0.02em] text-[var(--paper-ink)] sm:text-6xl">
+                Designed for members who outgrew{' '}
+                <span className="text-[var(--accent-ink)]">ordinary</span> commercial gyms.
               </h2>
             </Reveal>
 
             <Reveal delay={0.1} className="lg:col-span-5">
               <p className="text-base leading-relaxed text-[var(--paper-muted)]">
-                Founded in 2019 by proprietor <strong className="text-[var(--paper-ink)]">Vivek Bapu Kadam</strong>,
-                Vicky&apos;s Gym pairs commercial-grade Olympic racks, heavy knurled iron, and
-                synthetic sled turf with honest suburban Mumbai pricing — zero corporate upsell
-                scripts.
+                Across <strong className="text-[var(--paper-ink)]">Mindspace, Malad West</strong> and{' '}
+                <strong className="text-[var(--paper-ink)]">Thakur Village, Kandivali East</strong>,
+                SYRO Innovative Fitness unites biomechanical strength iron, an indoor running track,
+                cold-plunge &amp; red-light salt sauna contrast recovery, and SYRO Eats macro dining
+                under one calm roof.
               </p>
             </Reveal>
           </div>

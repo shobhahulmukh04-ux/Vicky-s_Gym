@@ -33,7 +33,7 @@ interface CameraPreset {
 const CAMERA_PRESETS: CameraPreset[] = [
   { id: 'hero', label: 'Hero 3/4', position: [2.25, 1.38, 2.95], target: [0, 0.42, 0] },
   { id: 'knurl', label: 'Knurling', position: [0.35, 0.72, 1.15], target: [0.22, 0.48, 0] },
-  { id: 'plate', label: 'Plate Face', position: [2.62, 0.62, 0.48], target: [0.98, 0.48, 0] },
+  { id: 'plate', label: 'Plate Face', position: [2.38, 0.56, 0.46], target: [1.02, 0.48, 0] },
   { id: 'exploded', label: 'Exploded', position: [0.35, 1.95, 3.65], target: [0, 0.44, 0] },
 ];
 
@@ -117,16 +117,16 @@ export function IronForgeStage() {
     renderer.toneMappingExposure = 1.1;
     renderer.shadowMap.enabled = !isSoftwareGl;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-    renderer.setClearColor(0x0b0b0a, 1);
+    renderer.setClearColor(0x150d10, 1);
 
     mountEl.innerHTML = '';
     mountEl.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    const bgColor = new THREE.Color(0x0b0b0a);
-    const fogColor = new THREE.Color(0x0b0b0a);
+    const bgColor = new THREE.Color(0x150d10);
+    const fogColor = new THREE.Color(0x150d10);
     scene.background = bgColor;
-    scene.fog = new THREE.FogExp2(fogColor.getHex(), 0.082);
+    scene.fog = new THREE.FogExp2(fogColor.getHex(), 0.165);
 
     // RoomEnvironment studio reflections via PMREMGenerator (always active on every device)
     const pmrem = new THREE.PMREMGenerator(renderer);
@@ -174,7 +174,7 @@ export function IronForgeStage() {
     }
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0xe84c1e, 1.55);
+    const rimLight = new THREE.DirectionalLight(0xb84a5e, 1.85);
     rimLight.position.set(-3.4, 2.2, -3.5);
     scene.add(rimLight);
 
@@ -184,12 +184,12 @@ export function IronForgeStage() {
     scene.add(flashSpot);
     scene.add(flashSpot.target);
 
-    // Dark matte studio floor extending smoothly into horizon fog
-    const studioFloorGeo = new THREE.PlaneGeometry(28, 28);
+    // Deep matte Smoked Oxblood studio floor seamlessly dissolving into horizon fog
+    const studioFloorGeo = new THREE.PlaneGeometry(34, 34);
     const studioFloorMat = new THREE.MeshStandardMaterial({
-      color: 0x10100e,
-      roughness: 0.92,
-      metalness: 0.08,
+      color: 0x10090c,
+      roughness: 0.96,
+      metalness: 0.03,
     });
     const studioFloor = new THREE.Mesh(studioFloorGeo, studioFloorMat);
     studioFloor.rotation.x = -Math.PI / 2;
@@ -210,9 +210,9 @@ export function IronForgeStage() {
     // Pre-allocated scratch vectors & colors for zero-GC render loop
     const goalPos = new THREE.Vector3(2.25, 1.38, 2.95);
     const goalTarget = new THREE.Vector3(0, 0.42, 0);
-    const targetBg = new THREE.Color(0x0b0b0a);
+    const targetBg = new THREE.Color(0x150d10);
     const targetKeyColor = new THREE.Color(0xfff0dc);
-    const targetRimColor = new THREE.Color(0xe84c1e);
+    const targetRimColor = new THREE.Color(0xb84a5e);
 
     let cameraAnimating = false;
     let activeLightMode: StudioLightMode = 'forge';
@@ -301,13 +301,13 @@ export function IronForgeStage() {
         activeLightMode === 'flashlight' ? 0.24 : activeLightMode === 'dawn' ? 1.05 : 0.88;
 
       if (activeLightMode === 'dawn') {
-        targetBg.setHex(0x16120f);
-        targetKeyColor.setHex(0xffc98b);
-        targetRimColor.setHex(0x88b4e8);
+        targetBg.setHex(0x211519);
+        targetKeyColor.setHex(0xffd8b0);
+        targetRimColor.setHex(0x9d7e60);
       } else {
-        targetBg.setHex(0x0b0b0a);
+        targetBg.setHex(0x150d10);
         targetKeyColor.setHex(0xfff0dc);
-        targetRimColor.setHex(0xe84c1e);
+        targetRimColor.setHex(0xb84a5e);
       }
 
       const colorStep = Math.min(1, dt * 6);
@@ -480,38 +480,40 @@ export function IronForgeStage() {
       id="iron-forge"
       aria-labelledby="iron-forge-heading"
       data-preset={selectedPreset.id}
-      className="relative bg-[#0B0B0A] text-[var(--text-primary)] py-20 lg:py-28 border-t border-white/10"
+      className="relative bg-[var(--surface-950)] text-[var(--text-primary)] py-24 lg:py-32 border-t border-white/10"
     >
       <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
         {/* Editorial Chapter Header */}
-        <div className="flex flex-col gap-6 pb-10 lg:flex-row lg:items-end lg:justify-between border-b border-white/10">
+        <div className="flex flex-col gap-6 pb-12 lg:flex-row lg:items-end lg:justify-between border-b border-white/10">
           <div className="max-w-2xl">
-            <p className="text-sm font-medium text-[var(--accent)]">
-              02. Interactive 3D Iron Studio
+            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[var(--accent)]">
+              02 · Interactive 3D Iron Studio
             </p>
             <h2
               id="iron-forge-heading"
-              className="mt-2 font-display text-4xl font-extrabold leading-[0.96] tracking-[-0.015em] sm:text-6xl"
+              className="mt-4 font-display font-normal leading-[0.95] tracking-[-0.025em] text-[clamp(2.7rem,5.1vw,4.7rem)] text-[var(--text-primary)]"
             >
-              Load the bar. Inspect our calibrated iron.
+              Load the bar. Inspect{' '}
+              <em className="italic font-normal text-[var(--accent)]">calibrated</em> iron.
             </h2>
           </div>
 
-          <p className="max-w-[40ch] text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
+          <p className="max-w-[40ch] text-sm sm:text-[15px] text-[var(--text-secondary)] leading-[1.7]">
             Drag to orbit our IPF-spec knurled Olympic barbell and competition plates in real-time
-            3D. Pick your working weight below to preview your coaching track at Vicky&apos;s Gym.
+            3D. Select your working weight below to preview your coaching track at SYRO Innovative
+            Fitness.
           </p>
         </div>
 
         {/* Main 3D Stage — Zero backdrop-filter over WebGL canvas */}
-        <div className="relative mt-8 border border-white/12 bg-[#0B0B0A]">
+        <div className="relative mt-8 border border-white/12 bg-[var(--surface-950)]">
           <div className="relative h-[440px] sm:h-[540px] lg:h-[600px] w-full overflow-hidden">
             {webglUnavailable ? (
-              <div className="flex h-full w-full flex-col items-center justify-center bg-[#131311] p-8 text-center">
+              <div className="flex h-full w-full flex-col items-center justify-center bg-[var(--surface-900)] p-8 text-center">
                 <div className="font-mono text-xs text-[var(--accent)] tabular-nums">
                   Calibrated Olympic Loadout · {selectedPreset.totalKg} kg
                 </div>
-                <p className="mt-3 font-display text-4xl font-extrabold">{selectedPreset.title}</p>
+                <p className="mt-3 font-display text-4xl font-semibold">{selectedPreset.title}</p>
                 <p className="mt-2 max-w-md text-sm text-[var(--text-secondary)]">
                   {selectedPreset.coachNote}
                 </p>
@@ -520,6 +522,7 @@ export function IronForgeStage() {
               <div
                 ref={canvasMountRef}
                 data-testid="iron-forge-canvas"
+                data-cursor="DRAG 3D"
                 aria-label="Interactive 3D Olympic barbell with calibrated competition plates"
                 className={cn(
                   'h-full w-full touch-none select-none',
@@ -529,10 +532,12 @@ export function IronForgeStage() {
             )}
 
             {/* Top-Left Solid Matte HUD Readout (zero backdrop-blur over WebGL) */}
-            <div className="pointer-events-none absolute top-4 left-4 sm:top-6 sm:left-6 z-10 border border-white/15 bg-[#0B0B0A]/94 px-4 py-3">
-              <div className="text-xs text-[var(--text-secondary)]">Loaded Barbell</div>
+            <div className="pointer-events-none absolute top-4 left-4 sm:top-6 sm:left-6 z-10 border border-white/14 bg-[#150D10]/94 px-4 py-3">
+              <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--text-secondary)]">
+                Loaded Barbell
+              </div>
               <div className="mt-1 flex items-baseline gap-2">
-                <span className="font-display text-4xl sm:text-5xl font-extrabold leading-none text-[var(--text-primary)] tabular-nums">
+                <span className="font-display text-4xl sm:text-5xl font-light leading-none text-[var(--text-primary)] tabular-nums">
                   {selectedPreset.totalKg}
                 </span>
                 <span className="font-mono text-xs font-semibold text-[var(--accent)]">kg</span>
@@ -543,7 +548,7 @@ export function IronForgeStage() {
             </div>
 
             {/* Top-Right Compact Interaction Cue */}
-            <div className="pointer-events-none absolute top-4 right-4 sm:top-6 sm:right-6 z-10 hidden sm:flex items-center gap-2 border border-white/12 bg-[#0B0B0A]/94 px-3.5 py-2 text-xs text-[var(--text-secondary)]">
+            <div className="pointer-events-none absolute top-4 right-4 sm:top-6 sm:right-6 z-10 hidden sm:flex items-center gap-2 rounded-full border border-white/14 bg-[#150D10]/94 px-4 py-2 font-mono text-[10.5px] uppercase tracking-[0.16em] text-[var(--text-secondary)]">
               <Eye className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
               <span>
                 {lightMode === 'flashlight'
@@ -554,8 +559,8 @@ export function IronForgeStage() {
 
             {/* Collapsible Bottom Control Dock (Unobstructed Center Viewport) */}
             <div className="absolute inset-x-3 bottom-3 sm:inset-x-5 sm:bottom-5 z-10">
-              <div className="border border-white/15 bg-[#0B0B0A]/96">
-                <div className="flex items-center justify-between gap-3 px-4 py-2 border-b border-white/10">
+              <div className="border border-white/14 bg-[#150D10]/96">
+                <div className="flex items-center justify-between gap-3 px-4 py-2.5 border-b border-white/10">
                   <div className="flex items-center gap-2 text-xs text-[var(--text-secondary)]">
                     <span className="font-semibold text-[var(--text-primary)]">
                       {selectedPreset.title}
@@ -570,7 +575,7 @@ export function IronForgeStage() {
                     type="button"
                     onClick={() => setDockExpanded((v) => !v)}
                     aria-expanded={dockExpanded}
-                    className="inline-flex items-center gap-1 text-xs font-medium text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors whitespace-nowrap"
+                    className="inline-flex items-center gap-1 font-mono text-[10.5px] uppercase tracking-[0.14em] text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors whitespace-nowrap cursor-pointer"
                   >
                     <span>{dockExpanded ? 'Hide Controls' : 'Show Controls'}</span>
                     {dockExpanded ? (
@@ -589,7 +594,9 @@ export function IronForgeStage() {
                       role="group"
                       aria-label="Barbell weight presets"
                     >
-                      <span className="mr-1 text-xs text-[var(--text-secondary)]">Weight:</span>
+                      <span className="mr-1 font-mono text-[10.5px] uppercase tracking-[0.16em] text-[var(--text-secondary)]">
+                        Weight:
+                      </span>
                       {LOADOUT_PRESETS.map((preset) => {
                         const active = preset.id === selectedPreset.id;
                         return (
@@ -602,10 +609,10 @@ export function IronForgeStage() {
                             }}
                             aria-pressed={active}
                             className={cn(
-                              'h-9 px-3 font-mono text-xs font-semibold tabular-nums transition-colors border whitespace-nowrap',
+                              'h-8 rounded-full px-3.5 font-mono text-[11px] font-semibold tabular-nums transition-colors border whitespace-nowrap cursor-pointer',
                               active
-                                ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-fg)]'
-                                : 'border-white/15 bg-[#131311] text-[var(--text-primary)] hover:border-white/40'
+                                ? 'border-[#F4EFE6] bg-[#F4EFE6] text-[#150D10]'
+                                : 'border-white/15 bg-[#1E1317] text-[var(--text-primary)] hover:border-[var(--accent)]'
                             )}
                           >
                             {preset.totalKg} kg
@@ -624,10 +631,10 @@ export function IronForgeStage() {
                             type="button"
                             onClick={() => handleCameraPreset(preset.id)}
                             className={cn(
-                              'h-9 px-3 text-xs font-medium transition-colors border whitespace-nowrap',
+                              'h-8 rounded-full px-3.5 text-[11px] font-medium transition-colors border whitespace-nowrap cursor-pointer',
                               active
-                                ? 'border-white text-white bg-white/10'
-                                : 'border-white/15 text-[var(--text-secondary)] hover:text-white hover:border-white/35'
+                                ? 'border-[var(--accent)] text-[#F4EFE6] bg-white/10'
+                                : 'border-white/15 text-[var(--text-secondary)] hover:text-[#F4EFE6] hover:border-white/35'
                             )}
                           >
                             {preset.label}
@@ -640,10 +647,10 @@ export function IronForgeStage() {
                         onClick={handleToggleExploded}
                         aria-pressed={exploded}
                         className={cn(
-                          'inline-flex h-9 items-center gap-1.5 px-3 text-xs font-medium transition-colors border whitespace-nowrap',
+                          'inline-flex h-8 rounded-full items-center gap-1.5 px-3.5 text-[11px] font-medium transition-colors border whitespace-nowrap cursor-pointer',
                           exploded
                             ? 'border-[var(--accent)] bg-[var(--accent)]/15 text-[var(--accent)]'
-                            : 'border-white/15 text-[var(--text-secondary)] hover:text-white hover:border-white/35'
+                            : 'border-white/15 text-[var(--text-secondary)] hover:text-[#F4EFE6] hover:border-white/35'
                         )}
                       >
                         <Layers className="h-3.5 w-3.5" aria-hidden="true" />
@@ -657,10 +664,10 @@ export function IronForgeStage() {
                         }
                         aria-pressed={lightMode === 'dawn'}
                         className={cn(
-                          'inline-flex h-9 items-center gap-1.5 px-3 text-xs font-medium transition-colors border whitespace-nowrap',
+                          'inline-flex h-8 rounded-full items-center gap-1.5 px-3.5 text-[11px] font-medium transition-colors border whitespace-nowrap cursor-pointer',
                           lightMode === 'dawn'
-                            ? 'border-[#F5B971] bg-[#F5B971]/15 text-[#F5B971]'
-                            : 'border-white/15 text-[var(--text-secondary)] hover:text-white hover:border-white/35'
+                            ? 'border-[var(--accent)] bg-[var(--accent)]/18 text-[var(--accent)]'
+                            : 'border-white/15 text-[var(--text-secondary)] hover:text-[#F4EFE6] hover:border-white/35'
                         )}
                       >
                         <Sun className="h-3.5 w-3.5" aria-hidden="true" />
@@ -674,10 +681,10 @@ export function IronForgeStage() {
                         }
                         aria-pressed={lightMode === 'flashlight'}
                         className={cn(
-                          'inline-flex h-9 items-center gap-1.5 px-3 text-xs font-medium transition-colors border whitespace-nowrap',
+                          'inline-flex h-8 rounded-full items-center gap-1.5 px-3.5 text-[11px] font-medium transition-colors border whitespace-nowrap cursor-pointer',
                           lightMode === 'flashlight'
-                            ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-fg)]'
-                            : 'border-white/15 text-[var(--text-secondary)] hover:text-white hover:border-white/35'
+                            ? 'border-[#F4EFE6] bg-[#F4EFE6] text-[#150D10]'
+                            : 'border-white/15 text-[var(--text-secondary)] hover:text-[#F4EFE6] hover:border-white/35'
                         )}
                       >
                         <Flashlight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -692,7 +699,7 @@ export function IronForgeStage() {
                           handleCameraPreset('hero');
                         }}
                         aria-label="Reset 3D camera view"
-                        className="inline-flex h-9 w-9 items-center justify-center border border-white/15 text-[var(--text-secondary)] hover:text-white hover:border-white/35 transition-colors"
+                        className="inline-flex h-8 w-8 rounded-full items-center justify-center border border-white/15 text-[var(--text-secondary)] hover:text-[#F4EFE6] hover:border-white/35 transition-colors cursor-pointer"
                       >
                         <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                       </button>
@@ -704,12 +711,12 @@ export function IronForgeStage() {
           </div>
 
           {/* Bottom Conversion Bar — Connects 3D Play Directly to Trial Bookings */}
-          <div className="grid grid-cols-1 gap-5 border-t border-white/10 bg-[#131311] p-6 sm:p-8 lg:grid-cols-12 lg:items-center">
+          <div className="grid grid-cols-1 gap-5 border-t border-white/10 bg-[#1E1317] p-6 sm:p-8 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-8">
-              <div className="text-xs font-medium text-[var(--accent)]">
+              <div className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-[var(--accent)]">
                 Recommended Floor Track · {selectedPreset.programMatch}
               </div>
-              <p className="mt-1.5 text-sm sm:text-base text-[var(--text-primary)]/90 leading-relaxed">
+              <p className="mt-2 text-sm sm:text-base text-[var(--text-primary)]/90 leading-relaxed">
                 {selectedPreset.coachNote}
               </p>
             </div>
@@ -722,7 +729,7 @@ export function IronForgeStage() {
                     preset: selectedPreset.id,
                   })
                 }
-                className="inline-flex h-12 w-full lg:w-auto items-center justify-center bg-[var(--accent)] px-6 text-sm font-semibold text-[var(--accent-fg)] hover:bg-[var(--accent-hover)] transition-colors whitespace-nowrap"
+                className="inline-flex h-12 w-full lg:w-auto items-center justify-center rounded-full bg-[#F4EFE6] px-7 text-xs font-semibold uppercase tracking-[0.14em] text-[#150D10] hover:bg-[var(--accent)] transition-colors whitespace-nowrap"
               >
                 <span>Train This Track Free</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

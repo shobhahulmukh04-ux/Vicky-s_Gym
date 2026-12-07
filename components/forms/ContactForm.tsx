@@ -25,7 +25,7 @@ export function ContactForm() {
     defaultValues: {
       fullName: '',
       phone: '',
-      branch: 'Kokanipada (Dahisar East)',
+      branch: 'Mindspace (Malad West)',
       message: '',
       consent: true,
       website: '',
@@ -40,8 +40,8 @@ export function ContactForm() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           ...data,
-          preferredTime: 'Morning (6:00 AM – 11:00 AM)',
-          goal: 'General Fitness',
+          preferredTime: 'Morning (6:00 AM – 10:30 AM)',
+          goal: 'Strength & Longevity',
           formType: 'contact',
         }),
       });
@@ -61,16 +61,16 @@ export function ContactForm() {
     return (
       <div
         role="status"
-        className="border border-[var(--accent)] bg-[#131311] p-7 sm:p-8 space-y-5"
+        className="border border-[var(--accent)] bg-[#111114] p-7 sm:p-8 space-y-5"
       >
         <div className="flex items-center gap-2.5 text-[var(--success)]">
           <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
-          <h3 className="font-display text-2xl font-extrabold text-[var(--text-primary)]">
+          <h3 className="font-display text-2xl font-semibold text-[var(--text-primary)]">
             Message Received, {successInfo.name}
           </h3>
         </div>
         <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
-          Our branch coordinator will call or WhatsApp you back shortly during open hours.
+          Our club concierge will call or WhatsApp you back shortly during open hours.
         </p>
         <div className="flex flex-wrap items-center gap-3 pt-1">
           <a
@@ -98,7 +98,7 @@ export function ContactForm() {
     <form
       onSubmit={handleSubmit(onSubmit)}
       noValidate
-      className="border border-white/12 bg-[#131311] p-6 sm:p-8 space-y-5"
+      className="border border-white/12 bg-[#111114] p-6 sm:p-8 space-y-5"
     >
       <div className="hidden" aria-hidden="true">
         <input tabIndex={-1} autoComplete="off" {...register('website')} />
@@ -115,7 +115,7 @@ export function ContactForm() {
           id="contact-name"
           type="text"
           placeholder="Your full name"
-          className="h-11 w-full border border-white/15 bg-[#0B0B0A] px-3.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]/50 focus:border-[var(--accent)] focus:outline-none"
+          className="h-11 w-full border border-white/15 bg-[var(--surface-950)] px-3.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]/50 focus:border-[var(--accent)] focus:outline-none"
           {...register('fullName')}
         />
         {errors.fullName && (
@@ -137,8 +137,8 @@ export function ContactForm() {
             id="contact-phone"
             type="tel"
             inputMode="tel"
-            placeholder="98334 87070"
-            className="h-11 w-full border border-white/15 bg-[#0B0B0A] px-3.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]/50 focus:border-[var(--accent)] focus:outline-none font-mono tabular-nums"
+            placeholder="90826 76005"
+            className="h-11 w-full border border-white/15 bg-[var(--surface-950)] px-3.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]/50 focus:border-[var(--accent)] focus:outline-none font-mono tabular-nums"
             {...register('phone')}
           />
           {errors.phone && (
@@ -153,11 +153,11 @@ export function ContactForm() {
             htmlFor="contact-branch"
             className="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5"
           >
-            Branch
+            Club
           </label>
           <select
             id="contact-branch"
-            className="h-11 w-full border border-white/15 bg-[#0B0B0A] px-3.5 text-sm text-[var(--text-primary)] focus:border-[var(--accent)] focus:outline-none"
+            className="h-11 w-full border border-white/15 bg-[var(--surface-950)] px-3.5 text-sm text-[var(--text-primary)] focus:border-[var(--accent)] focus:outline-none"
             {...register('branch')}
           >
             {BRANCH_OPTIONS.map((b) => (
@@ -179,8 +179,8 @@ export function ContactForm() {
         <textarea
           id="contact-message"
           rows={4}
-          placeholder="Ask about ladies batch timings, personal training packages, or corporate memberships..."
-          className="w-full border border-white/15 bg-[#0B0B0A] p-3.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]/50 focus:border-[var(--accent)] focus:outline-none"
+          placeholder="Ask about Mindspace corporate memberships, ice plunge & red-light salt sauna bookings, personal coaching, or SYRO Eats..."
+          className="w-full border border-white/15 bg-[var(--surface-950)] p-3.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]/50 focus:border-[var(--accent)] focus:outline-none"
           {...register('message')}
         />
         {errors.message && (
@@ -196,7 +196,7 @@ export function ContactForm() {
           className="mt-0.5 h-4 w-4 accent-[var(--accent)]"
           {...register('consent')}
         />
-        <span>I agree to receive a response from Vicky&apos;s Gym via phone or WhatsApp.</span>
+        <span>I agree to receive a response from SYRO Innovative Fitness via phone or WhatsApp.</span>
       </label>
 
       {serverError && (

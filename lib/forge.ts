@@ -26,23 +26,23 @@ export const PLATE_SPECS: Record<PlateWeightKg, PlateSpec> = {
     label: '25 KG',
     radius: 0.45,
     thickness: 0.056,
-    hexColor: '#B83316', // Calibrated Competition Forge Ember
-    accentHex: '#F4F1EA',
+    hexColor: '#C62828', // IPF Competition Crimson Red
+    accentHex: '#F6F5F2',
   },
   20: {
     weightKg: 20,
     label: '20 KG',
     radius: 0.45,
     thickness: 0.048,
-    hexColor: '#25354B', // Competition Steel Blue
-    accentHex: '#F4F1EA',
+    hexColor: '#1565C0', // IPF Competition Cobalt Blue
+    accentHex: '#F6F5F2',
   },
   15: {
     weightKg: 15,
     label: '15 KG',
     radius: 0.41,
     thickness: 0.042,
-    hexColor: '#B58932', // Raw Machined Brass
+    hexColor: '#D99B00', // IPF Competition Signal Yellow
     accentHex: '#0B0B0A',
   },
   10: {
@@ -50,15 +50,15 @@ export const PLATE_SPECS: Record<PlateWeightKg, PlateSpec> = {
     label: '10 KG',
     radius: 0.36,
     thickness: 0.036,
-    hexColor: '#242523', // Cast Iron Matte Graphite
-    accentHex: '#F4F1EA',
+    hexColor: '#1E7E45', // IPF Competition Emerald Green
+    accentHex: '#F6F5F2',
   },
   5: {
     weightKg: 5,
     label: '5 KG',
     radius: 0.28,
     thickness: 0.028,
-    hexColor: '#C9C4B8', // Chalk-Steel 5kg Change Plate
+    hexColor: '#E5E7EB', // Machined Chrome White Change Plate
     accentHex: '#0B0B0A',
   },
 };
@@ -67,41 +67,41 @@ export const LOADOUT_PRESETS: LoadoutPreset[] = [
   {
     id: '60kg',
     totalKg: 60,
-    title: 'Beginner Foundation',
-    programMatch: 'Day-1 Form & Posture Track',
-    coachNote: '20 kg Olympic bar + 1×20 kg per side — where our floor coaches groove your squat & hinge mechanics.',
+    title: 'Precision Foundation',
+    programMatch: 'Biomechanical Onboarding Track',
+    coachNote: '20 kg Olympic bar + 1×20 kg per side — establishing pristine hinge, squat, and breath mechanics.',
     platesPerSide: [20],
   },
   {
     id: '100kg',
     totalKg: 100,
-    title: 'Hypertrophy Standard',
-    programMatch: '90-Day Strength & Fat-Loss Plan',
-    coachNote: 'Two 20 kg plates per side — the classic Mumbai working-set milestone built on our Kokanipada racks.',
+    title: 'Executive Hypertrophy',
+    programMatch: '90-Day Strength + Contrast Recovery',
+    coachNote: 'Two 20 kg plates per side — controlled hypertrophy paired with post-session cold plunge & red-light sauna.',
     platesPerSide: [20, 20],
   },
   {
     id: '140kg',
     totalKg: 140,
-    title: 'Serious Iron',
-    programMatch: 'Strength & Hypertrophy Block',
-    coachNote: '25 + 20 + 15 kg calibrated iron per side — heavy compound sets under full-floor AC and chalk grip.',
+    title: 'Performance Iron',
+    programMatch: 'Strength & Indoor Track Conditioning',
+    coachNote: '25 + 20 + 15 kg calibrated plates per side — heavy compound blocks backed by indoor track sled work.',
     platesPerSide: [25, 20, 15],
   },
   {
     id: '180kg',
     totalKg: 180,
     title: 'Platform Club',
-    programMatch: 'Power & Conditioning Track',
-    coachNote: 'Double 25 kg + 20 + 10 kg per side — deadlift platform strength backed by proper coaching and recovery.',
+    programMatch: 'Athletic Power & Longevity Block',
+    coachNote: 'Double 25 kg + 20 + 10 kg per side — high-output pulling followed by SYRO Eats recovery nutrition.',
     platesPerSide: [25, 25, 20, 10],
   },
   {
     id: '220kg',
     totalKg: 220,
-    title: 'Heavy PR Load',
-    programMatch: 'Peak Strength & Personal Training',
-    coachNote: 'Four 25 kg competition plates per side — 200 kg of machined steel on a 20 kg IPF-spec knurled shaft.',
+    title: 'Peak PR Load',
+    programMatch: '1-on-1 Bespoke Coaching & Diagnostics',
+    coachNote: 'Four 25 kg crimson IPF competition plates per side — 200 kg of calibrated load on an IPF-spec knurled shaft.',
     platesPerSide: [25, 25, 25, 25],
   },
 ];

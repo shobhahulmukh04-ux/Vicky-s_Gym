@@ -30,7 +30,7 @@ export function LocationPageView({ location }: LocationPageViewProps) {
 
   const schemaData = [
     buildLocationJsonLd({
-      name: `Vicky's Gym & Fitness Centre — ${location.shortName}`,
+      name: `SYRO Innovative Fitness — ${location.shortName}`,
       slug: location.slug,
       streetAddress: location.address,
       locality: location.area,
@@ -92,14 +92,14 @@ export function LocationPageView({ location }: LocationPageViewProps) {
                   href="/free-trial"
                   className="inline-flex h-12 items-center justify-center bg-[var(--accent)] px-7 text-sm font-semibold text-[var(--accent-fg)] hover:bg-[var(--accent-hover)] transition-colors whitespace-nowrap"
                 >
-                  <span>Book Free Trial at {location.chipLabel}</span>
+                  <span>Book Private Tour at {location.chipLabel}</span>
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </PondRippleLink>
                 <a
                   href={mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-12 items-center justify-center gap-2 border border-white/25 bg-[#131311] px-6 text-sm font-semibold text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors whitespace-nowrap"
+                  className="inline-flex h-12 items-center justify-center gap-2 border border-white/25 bg-[var(--surface-900)] px-6 text-sm font-semibold text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors whitespace-nowrap"
                 >
                   <span>Open in Google Maps</span>
                   <ExternalLink className="h-4 w-4" aria-hidden="true" />
@@ -108,7 +108,7 @@ export function LocationPageView({ location }: LocationPageViewProps) {
             </div>
 
             <div className="lg:col-span-5">
-              <div className="liquid-glass-card relative aspect-[4/3] overflow-hidden border border-white/15 bg-[#131311]">
+              <div className="liquid-glass-card relative aspect-[4/3] overflow-hidden border border-white/15 bg-[var(--surface-900)]">
                 <Image
                   src={location.heroImage}
                   alt={location.heroAlt}
@@ -124,7 +124,7 @@ export function LocationPageView({ location }: LocationPageViewProps) {
 
           {/* Hairline Architectural 4-Column Key Facts Ledger */}
           <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-white/12">
-            <div className="border-r border-b border-white/12 bg-[#131311]/70 p-5">
+            <div className="border-r border-b border-white/12 bg-[var(--surface-900)]/75 p-5">
               <div className="flex items-center gap-2 text-xs text-[var(--text-secondary)]">
                 <Clock className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
                 <span>Weekday Hours</span>
@@ -133,7 +133,7 @@ export function LocationPageView({ location }: LocationPageViewProps) {
                 {location.hoursWeekday}
               </div>
             </div>
-            <div className="border-r border-b border-white/12 bg-[#131311]/70 p-5">
+            <div className="border-r border-b border-white/12 bg-[var(--surface-900)]/75 p-5">
               <div className="flex items-center gap-2 text-xs text-[var(--text-secondary)]">
                 <Clock className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
                 <span>Sunday Hours</span>
@@ -142,7 +142,7 @@ export function LocationPageView({ location }: LocationPageViewProps) {
                 {location.hoursSunday}
               </div>
             </div>
-            <div className="border-r border-b border-white/12 bg-[#131311]/70 p-5">
+            <div className="border-r border-b border-white/12 bg-[var(--surface-900)]/75 p-5">
               <div className="flex items-center gap-2 text-xs text-[var(--text-secondary)]">
                 <Phone className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
                 <span>Reception Desk</span>
@@ -154,7 +154,7 @@ export function LocationPageView({ location }: LocationPageViewProps) {
                 {location.phoneDisplay}
               </a>
             </div>
-            <div className="border-r border-b border-white/12 bg-[#131311]/70 p-5">
+            <div className="border-r border-b border-white/12 bg-[var(--surface-900)]/75 p-5">
               <div className="flex items-center gap-2 text-xs text-[var(--text-secondary)]">
                 <Star className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
                 <span>Peak Window</span>
@@ -216,7 +216,7 @@ export function LocationPageView({ location }: LocationPageViewProps) {
             {location.gallery.map((photo) => (
               <figure
                 key={photo.caption}
-                className="border border-white/12 bg-[#131311] overflow-hidden"
+                className="border border-white/12 bg-[var(--surface-900)] overflow-hidden"
               >
                 <div className="liquid-glass-card relative aspect-[16/10] w-full">
                   <Image
@@ -312,21 +312,21 @@ export function LocationPageView({ location }: LocationPageViewProps) {
         </div>
       </section>
 
-      {/* Sister Branches */}
-      <section className="bg-[#0B0B0A] py-16">
+      {/* Sister Sanctuary */}
+      <section className="bg-[var(--surface-950)] py-16">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
-          <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)] mb-6">
-            Explore our other northern Mumbai branches
+          <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[var(--text-primary)] mb-6">
+            Explore our sister SYRO Mumbai club
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 border-t border-l border-white/12">
             {sisterBranches.map((branch) => (
               <Link
                 key={branch.slug}
                 href={`/locations/${branch.slug}`}
-                className="group flex items-center justify-between border-r border-b border-white/12 bg-[#131311] p-6 hover:bg-white/[0.04] transition-colors"
+                className="group flex items-center justify-between border-r border-b border-white/12 bg-[#111114] p-6 hover:bg-white/[0.04] transition-colors"
               >
                 <div>
-                  <div className="font-display text-2xl font-bold text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors">
+                  <div className="font-display text-2xl font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors">
                     {branch.shortName}
                   </div>
                   <div className="mt-1 text-xs text-[var(--text-secondary)]">
@@ -344,8 +344,8 @@ export function LocationPageView({ location }: LocationPageViewProps) {
       </section>
 
       <FinalCtaBand
-        headline={`Ready to train at ${location.shortName}?`}
-        subhead={`Reserve your complimentary trial slot at ${location.area} or call ${location.phoneDisplay} for immediate directions.`}
+        headline={`Experience ${location.shortName} in person.`}
+        subhead={`Reserve your complimentary private club walkthrough in ${location.area} or call ${location.phoneDisplay} for immediate concierge assistance.`}
       />
     </>
   );

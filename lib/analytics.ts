@@ -14,7 +14,10 @@ export type AnalyticsEventName =
   | 'dossier_page_flip'
   | 'offer_shatter_unlock'
   | 'forge_camera_view'
-  | 'forge_weight_select';
+  | 'forge_weight_select'
+  | 'concierge_drawer_open'
+  | 'free_trial_submit'
+  | 'gallery_plate_inspect';
 
 declare global {
   interface Window {

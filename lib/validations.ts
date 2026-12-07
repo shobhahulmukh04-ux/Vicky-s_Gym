@@ -1,33 +1,30 @@
 import { z } from 'zod';
 
 export const BRANCH_OPTIONS = [
-  'Kokanipada (Dahisar East)',
-  'C.S. Road (Dahisar East)',
-  'Maratha Colony (Dahisar East)',
-  'Dahisar West',
-  'Malad East',
+  'Mindspace (Malad West)',
+  'Thakur Village (Kandivali East)',
 ] as const;
 
 export const TIME_OPTIONS = [
-  'Morning (6:00 AM – 11:00 AM)',
-  'Afternoon (11:00 AM – 5:00 PM)',
+  'Morning (6:00 AM – 10:30 AM)',
+  'Midday Calm (11:00 AM – 4:30 PM)',
   'Evening Peak (5:00 PM – 11:00 PM)',
 ] as const;
 
 export const GOAL_OPTIONS = [
-  'Fat Loss',
-  'Muscle Gain',
-  'General Fitness',
-  'Strength & Conditioning',
-  'Rehabilitation & Mobility',
+  'Strength & Longevity',
+  'Fat Loss & Recomposition',
+  'Contrast Recovery (Ice + Sauna)',
+  'Track & Hybrid Conditioning',
+  'Yoga, Mobility & Stress Reset',
 ] as const;
 
 export const SOURCE_OPTIONS = [
   'Google',
-  'Justdial',
-  'Friend & Family',
-  'Instagram',
-  'Walked Past',
+  'Instagram (@syrofitness)',
+  'Member Referral',
+  'Mindspace / Link Road',
+  'Vishnu Shivam Mall',
   'Other',
 ] as const;
 
@@ -52,7 +49,7 @@ export const indianPhoneSchema = z
   .min(1, 'Please enter your 10-digit mobile number.')
   .transform((val) => normalizeIndianPhone(val))
   .refine((val) => /^[6-9]\d{9}$/.test(val), {
-    message: 'Enter a valid 10-digit Indian mobile number (e.g., 98334 87070).',
+    message: 'Enter a valid 10-digit Indian mobile number (e.g., 90826 76005).',
   });
 
 export const freeTrialSchema = z.object({
@@ -72,17 +69,17 @@ export const freeTrialSchema = z.object({
       'Please enter a valid email address or leave it blank.'
     ),
   branch: z.enum(BRANCH_OPTIONS, {
-    message: 'Please select your preferred Vicky’s Gym branch.',
+    message: 'Please select your preferred SYRO sanctuary.',
   }),
   preferredTime: z.enum(TIME_OPTIONS, {
-    message: 'Please choose your preferred workout window.',
+    message: 'Please choose your preferred visit window.',
   }),
   goal: z.enum(GOAL_OPTIONS, {
-    message: 'Please choose your primary fitness goal.',
+    message: 'Please choose your primary wellness focus.',
   }),
   heardFrom: z.enum(SOURCE_OPTIONS).optional().or(z.literal('')),
   consent: z.boolean().refine((val) => val === true, {
-    message: 'Please agree to be contacted about your free trial.',
+    message: 'Please agree to be contacted by the SYRO concierge.',
   }),
   website: z.string().max(0, 'Invalid submission.').optional().default(''),
   formType: z.enum(['full', 'modal', 'contact']).optional().default('full'),
@@ -100,10 +97,10 @@ export const quickTrialSchema = z.object({
     .max(80),
   phone: indianPhoneSchema,
   branch: z.enum(BRANCH_OPTIONS, {
-    message: 'Please select a branch.',
+    message: 'Please select a club.',
   }),
   consent: z.boolean().refine((val) => val === true, {
-    message: 'Please confirm we can contact you about your trial.',
+    message: 'Please confirm our concierge can contact you about your private tour.',
   }),
   website: z.string().max(0, 'Invalid submission.').optional().default(''),
 });
@@ -114,7 +111,7 @@ export const contactEnquirySchema = z.object({
   fullName: z.string().trim().min(2, 'Please enter your name.').max(80),
   phone: indianPhoneSchema,
   branch: z.enum(BRANCH_OPTIONS, {
-    message: 'Please choose the branch you want to contact.',
+    message: 'Please choose the club you want to contact.',
   }),
   message: z
     .string()
@@ -122,7 +119,7 @@ export const contactEnquirySchema = z.object({
     .min(8, 'Please add a short note (at least 8 characters).')
     .max(500, 'Message must be 500 characters or fewer.'),
   consent: z.boolean().refine((val) => val === true, {
-    message: 'Please agree so our front desk can reply to you.',
+    message: 'Please agree so our concierge desk can reply to you.',
   }),
   website: z.string().max(0, 'Invalid submission.').optional().default(''),
 });

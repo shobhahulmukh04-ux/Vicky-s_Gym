@@ -35,7 +35,7 @@ export function BlogArticleView({ article }: BlogArticleViewProps) {
     <>
       <StructuredData data={schemas} />
 
-      <article className="bg-[#0B0B0A] pt-28 pb-20 lg:pt-32 lg:pb-24">
+      <article className="bg-[var(--surface-950)] pt-28 pb-20 lg:pt-32 lg:pb-24">
         <div className="mx-auto max-w-[1080px] px-4 sm:px-8 lg:px-12">
           <nav
             aria-label="Breadcrumb"
@@ -46,17 +46,17 @@ export function BlogArticleView({ article }: BlogArticleViewProps) {
             </Link>
             <span aria-hidden="true">/</span>
             <Link href="/blog" className="hover:text-[var(--text-primary)]">
-              Blog
+              Journal
             </Link>
             <span aria-hidden="true">/</span>
             <span className="text-[var(--accent)]">{article.category}</span>
           </nav>
 
           <header className="max-w-3xl">
-            <div className="text-sm font-medium text-[var(--accent)]">
+            <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--accent)]">
               {article.category}
             </div>
-            <h1 className="mt-3 font-display text-4xl font-extrabold tracking-[-0.015em] text-[var(--text-primary)] sm:text-5xl leading-[1.02]">
+            <h1 className="mt-3 font-display text-4xl font-semibold tracking-[-0.015em] text-[var(--text-primary)] sm:text-5xl leading-[1.04]">
               {article.title}
             </h1>
 
@@ -76,7 +76,7 @@ export function BlogArticleView({ article }: BlogArticleViewProps) {
           </header>
 
           {/* Hero Image */}
-          <div className="liquid-glass-card relative mt-8 aspect-[16/9] w-full overflow-hidden border border-white/12 bg-[#131311]">
+          <div className="liquid-glass-card relative mt-8 aspect-[16/9] w-full overflow-hidden border border-white/12 bg-[#111114]">
             <Image
               src={article.heroImage}
               alt={article.heroAlt}
@@ -89,7 +89,7 @@ export function BlogArticleView({ article }: BlogArticleViewProps) {
           </div>
 
           {/* TL;DR Summary Box */}
-          <div className="mt-10 border border-[var(--accent)]/40 bg-[#131311] p-6 sm:p-7">
+          <div className="mt-10 border border-[var(--accent)]/40 bg-[#111114] p-6 sm:p-7">
             <div className="flex items-center gap-2 text-xs font-semibold text-[var(--accent)]">
               <BookOpen className="h-4 w-4" aria-hidden="true" />
               <span>Summary — 5 Key Takeaways</span>
@@ -110,7 +110,7 @@ export function BlogArticleView({ article }: BlogArticleViewProps) {
           {/* Layout with TOC Sidebar on Desktop */}
           <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-12">
             <aside className="lg:col-span-4 lg:sticky lg:top-24 lg:self-start space-y-6">
-              <div className="border border-white/12 bg-[#131311] p-5">
+              <div className="border border-white/12 bg-[#111114] p-5">
                 <div className="text-xs font-semibold text-[var(--text-primary)] mb-3">
                   Table of Contents
                 </div>
@@ -128,29 +128,29 @@ export function BlogArticleView({ article }: BlogArticleViewProps) {
                 </ol>
               </div>
 
-              <div className="border border-white/12 bg-[#131311] p-5 space-y-3">
-                <div className="text-xs font-semibold text-[var(--accent)]">
-                  Train Near You
+              <div className="border border-white/12 bg-[#111114] p-5 space-y-3">
+                <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--accent)]">
+                  Visit the Sanctuary
                 </div>
-                <p className="font-display text-xl font-bold text-[var(--text-primary)]">
-                  Visit {article.nearestBranchName}
+                <p className="font-display text-xl font-semibold text-[var(--text-primary)]">
+                  Tour {article.nearestBranchName}
                 </p>
                 <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-                  Tour our AC floor, test the weights, and speak to a coach during a complimentary
-                  trial.
+                  Walk the strength floor, indoor track, and ice plunge &amp; salt sauna contrast
+                  suite with a SYRO coach.
                 </p>
                 <div className="flex flex-col gap-2 pt-1">
                   <Link
                     href="/free-trial"
                     className="inline-flex h-10 items-center justify-center bg-[var(--accent)] text-xs font-semibold text-[var(--accent-fg)] hover:bg-[var(--accent-hover)] transition-colors"
                   >
-                    Book Free Trial
+                    Book Private Tour
                   </Link>
                   <Link
                     href={`/locations/${article.nearestBranchSlug}`}
                     className="inline-flex h-10 items-center justify-center border border-white/20 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--accent)] transition-colors"
                   >
-                    View Branch Details
+                    View Club Details
                   </Link>
                 </div>
               </div>
@@ -159,7 +159,7 @@ export function BlogArticleView({ article }: BlogArticleViewProps) {
             <div className="lg:col-span-8 space-y-10">
               {article.sections.map((sec) => (
                 <section key={sec.id} id={sec.id} className="scroll-mt-24 space-y-4">
-                  <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)]">
+                  <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[var(--text-primary)]">
                     {sec.heading}
                   </h2>
                   {sec.paragraphs.map((p, idx) => (
@@ -168,12 +168,12 @@ export function BlogArticleView({ article }: BlogArticleViewProps) {
                     </p>
                   ))}
                   {sec.subheading && (
-                    <h3 className="pt-2 font-display text-xl font-bold text-[var(--text-primary)]">
+                    <h3 className="pt-2 font-display text-xl font-semibold text-[var(--text-primary)]">
                       {sec.subheading}
                     </h3>
                   )}
                   {sec.bullets && (
-                    <ul className="space-y-3 border border-white/12 bg-[#131311] p-5 text-sm text-[var(--text-primary)]/90">
+                    <ul className="space-y-3 border border-white/12 bg-[#111114] p-5 text-sm text-[var(--text-primary)]/90">
                       {sec.bullets.map((b, i) => (
                         <li key={b} className="flex items-start gap-3">
                           <span className="mt-0.5 font-mono text-xs font-bold text-[var(--accent)] tabular-nums shrink-0">
@@ -189,16 +189,16 @@ export function BlogArticleView({ article }: BlogArticleViewProps) {
 
               {/* Article FAQs */}
               <section className="border-t border-white/10 pt-8 space-y-4">
-                <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)]">
+                <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[var(--text-primary)]">
                   Quick Answers
                 </h2>
                 <div className="space-y-4">
                   {article.faqs.map((faq) => (
                     <div
                       key={faq.question}
-                      className="border border-white/12 bg-[#131311] p-5"
+                      className="border border-white/12 bg-[#111114] p-5"
                     >
-                      <h3 className="font-display text-lg font-bold text-[var(--text-primary)]">
+                      <h3 className="font-display text-lg font-semibold text-[var(--text-primary)]">
                         {faq.question}
                       </h3>
                       <p className="mt-2 text-sm text-[var(--text-secondary)] leading-relaxed">
@@ -210,8 +210,8 @@ export function BlogArticleView({ article }: BlogArticleViewProps) {
               </section>
 
               {/* Author Box */}
-              <div className="border border-white/12 bg-[#131311] p-6 text-xs text-[var(--text-secondary)]">
-                <div className="font-display text-base font-bold text-[var(--text-primary)]">
+              <div className="border border-white/12 bg-[#111114] p-6 text-xs text-[var(--text-secondary)]">
+                <div className="font-display text-base font-semibold text-[var(--text-primary)]">
                   About {article.author}
                 </div>
                 <p className="mt-1.5 leading-relaxed">{article.authorBio}</p>
@@ -221,7 +221,7 @@ export function BlogArticleView({ article }: BlogArticleViewProps) {
 
           {/* Related Articles */}
           <div className="mt-16 border-t border-white/10 pt-12">
-            <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)] mb-6">
+            <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[var(--text-primary)] mb-6">
               Keep reading
             </h2>
             <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
@@ -229,13 +229,13 @@ export function BlogArticleView({ article }: BlogArticleViewProps) {
                 <Link
                   key={post.slug}
                   href={`/blog/${post.slug}`}
-                  className="group border border-white/12 bg-[#131311] p-6 hover:border-[var(--accent)] transition-colors flex flex-col justify-between gap-4"
+                  className="group border border-white/12 bg-[#111114] p-6 hover:border-[var(--accent)] transition-colors flex flex-col justify-between gap-4"
                 >
                   <div>
                     <div className="font-mono text-xs text-[var(--accent)]">
                       {post.category} · {post.readTime}
                     </div>
-                    <h3 className="mt-2 font-display text-xl font-bold text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors">
+                    <h3 className="mt-2 font-display text-xl font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors">
                       {post.title}
                     </h3>
                   </div>

@@ -6,9 +6,9 @@ import { StructuredData } from '@/components/seo/StructuredData';
 import { buildBreadcrumbJsonLd, buildPageMetadata } from '@/lib/seo';
 
 export const metadata = buildPageMetadata({
-  title: 'Member Transformations & Stories',
+  title: 'Member Journeys & Longevity Results',
   description:
-    'Illustrative member transformation showcase for Vicky’s Gym & Fitness Centre in Dahisar East and Malad East. Real habits, coached lifting, zero crash diets.',
+    'Illustrative member progression showcase for SYRO Innovative Fitness in Mindspace (Malad West) and Thakur Village (Kandivali East). Structured strength, contrast recovery & macro dining.',
   path: '/transformations',
 });
 
@@ -18,25 +18,26 @@ export default function TransformationsPage() {
       <StructuredData
         data={buildBreadcrumbJsonLd([
           { name: 'Home', path: '/' },
-          { name: 'Transformations', path: '/transformations' },
+          { name: 'Member Journeys', path: '/transformations' },
         ])}
       />
-      <section className="bg-[var(--surface-950)] pt-24 pb-6 lg:pt-28">
+      <section className="bg-[var(--surface-950)] pt-28 pb-6 lg:pt-32">
         <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--accent)]">
-              PROGRESS BUILT SAFELY · DEMO SHOWCASE
+          <div className="max-w-3xl">
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--accent)]">
+              MEASURED LONGEVITY · ILLUSTRATIVE DOSSIER
             </p>
-            <h1 className="mt-3 font-display text-4xl font-extrabold tracking-[-0.025em] text-[var(--text-primary)] sm:text-5xl">
-              Sustainable transformations, not 30-day gimmicks
+            <h1 className="mt-3 font-display text-4xl font-semibold tracking-[-0.02em] text-[var(--text-primary)] sm:text-5xl leading-[1.02]">
+              Sustainable recomposition, never{' '}
+              <em className="italic font-normal text-[var(--accent)]">short-term</em> gimmicks.
             </h1>
             <p className="mt-4 text-base text-[var(--text-secondary)] leading-relaxed">
-              Consistent strength training, practical Indian home nutrition, and attentive floor
-              coaching deliver lasting results. See our{' '}
+              Structured biomechanical lifting, indoor track conditioning, contrast recovery, and
+              SYRO Eats macro precision build lasting physique and healthspan gains. Review our{' '}
               <Link href="/disclaimer" className="text-[var(--accent)] underline underline-offset-2">
                 Health &amp; Fitness Disclaimer
               </Link>{' '}
-              for full safety guidance.
+              for full medical clearance guidance.
             </p>
           </div>
         </div>

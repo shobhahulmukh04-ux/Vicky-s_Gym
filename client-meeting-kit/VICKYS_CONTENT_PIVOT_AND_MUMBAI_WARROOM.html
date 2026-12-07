@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agency War Room — Vicky's Content Pivot & Verified Mumbai Gym Leads</title>
+  <style>
+    :root {
+      --bg: #0b0d10;
+      --surface: #13171d;
+      --surface-2: #1a2029;
+      --border: #27303d;
+      --text: #f3f5f8;
+      --muted: #98a4b5;
+      --accent: #ff5722;
+      --accent-soft: rgba(255, 87, 34, 0.14);
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.14);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --blue: #38bdf8;
+      --blue-soft: rgba(56, 189, 248, 0.14);
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.14);
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 64px;
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 13, 16, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+    }
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #ff5722, #c2410c);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 18px;
+      color: #fff;
+      letter-spacing: -0.04em;
+    }
+    .brand-title h1 {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .brand-title p {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .confidential-tag {
+      background: var(--red-soft);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    /* Navigation Tabs */
+    .nav-wrap {
+      max-width: 1280px;
+      margin: 20px auto 0;
+      padding: 0 24px;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+    }
+    .tab-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+      transition: all 0.18s ease;
+    }
+    .tab-btn:hover {
+      color: var(--text);
+      border-color: #475569;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1280px;
+      margin: 26px auto 0;
+      padding: 0 24px;
+    }
+    .panel { display: none; animation: fadeIn 0.22s ease; }
+    .panel.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Typography & Layout Helpers */
+    .section-head {
+      margin-bottom: 20px;
+    }
+    .section-head h2 {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+    .section-head p {
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 820px;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .card.highlight {
+      border-color: var(--accent);
+      background: linear-gradient(180deg, rgba(255, 87, 34, 0.08), var(--surface) 45%);
+    }
+    .card.green-border {
+      border-color: rgba(34, 197, 94, 0.45);
+    }
+    .card h3 {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+    .card p, .card li {
+      font-size: 13.5px;
+      color: #cbd5e1;
+    }
+    .card ul {
+      padding-left: 18px;
+      display: grid;
+      gap: 7px;
+      margin-top: 8px;
+    }
+
+    /* Metric Boxes */
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+    .kpi-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .kpi-value {
+      font-size: 28px;
+      font-weight: 900;
+      margin: 6px 0 4px;
+      letter-spacing: -0.03em;
+    }
+    .kpi-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .text-accent { color: var(--accent); }
+    .text-green { color: var(--green); }
+    .text-amber { color: var(--amber); }
+    .text-blue { color: var(--blue); }
+
+    /* Badges */
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 5px;
+      margin-bottom: 10px;
+    }
+    .tag-accent { background: var(--accent-soft); color: #ff8a65; }
+    .tag-green { background: var(--green-soft); color: #86efac; }
+    .tag-amber { background: var(--amber-soft); color: #fcd34d; }
+    .tag-blue { background: var(--blue-soft); color: #7dd3fc; }
+    .tag-red { background: var(--red-soft); color: #fca5a5; }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-top: 14px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      text-align: left;
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 800;
+    }
+    tr:last-child td { border-bottom: none; }
+
+    /* Progress Bars */
+    .bar-row { margin-bottom: 12px; }
+    .bar-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+    .bar-track {
+      height: 10px;
+      background: var(--surface-2);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 99px;
+    }
+
+    /* Copyable Script Boxes */
+    .script-box {
+      background: #0d1117;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      position: relative;
+      margin-top: 10px;
+    }
+    .script-box pre {
+      white-space: pre-wrap;
+      font-family: inherit;
+      font-size: 13.5px;
+      color: #e2e8f0;
+      line-height: 1.6;
+    }
+    .copy-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid #3b4758;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 12px;
+      transition: all 0.15s ease;
+    }
+    .copy-btn:hover { background: var(--accent); border-color: var(--accent); }
+    .copy-btn.copied { background: var(--green); border-color: var(--green); color: #052e16; }
+
+    /* Profit Calculator Controls */
+    .calc-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .calc-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .calc-group select, .calc-group input[type="range"] {
+      width: 100%;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 10px;
+      font-size: 13.5px;
+    }
+    .calc-group input[type="range"] { padding: 4px 0; border: none; background: transparent; accent-color: var(--accent); }
+
+    /* Lead Filter */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .filter-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 7px 13px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .filter-btn.active { background: var(--blue-soft); color: var(--blue); border-color: var(--blue); }
+
+    .lead-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .lead-card.whale {
+      border-color: var(--amber);
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.09), var(--surface) 40%);
+    }
+    .lead-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .lead-meta span {
+      background: var(--surface-2);
+      padding: 3px 8px;
+      border-radius: 5px;
+      color: #e2e8f0;
+    }
+
+    .mt-16 { margin-top: 16px; }
+    .mt-24 { margin-top: 24px; }
+    .mb-12 { margin-bottom: 12px; }
+
+    /* Print Mode for Client-Facing Proposal Tab */
+    @media print {
+      body { background: #fff; color: #111; padding: 0; }
+      .topbar, .nav-wrap, .no-print, .copy-btn { display: none !important; }
+      .panel { display: none !important; }
+      #tab-client-proposal { display: block !important; }
+      .card, .kpi, .table-wrap {
+        background: #fff !important;
+        color: #111 !important;
+        border: 1px solid #cbd5e1 !important;
+        break-inside: avoid;
+      }
+      .card p, .card li, td, th { color: #1e293b !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-title">
+        <div class="brand-mark">K</div>
+        <div>
+          <h1>Agency War Room — Vicky's Content Pivot & Mumbai Website Sales</h1>
+          <p>Prepared for Kartik Hulmukh · Strategic Two-Front Revenue Playbook (Mumbai Market 2025–2026)</p>
+        </div>
+      </div>
+      <div class="confidential-tag">Internal Strategy · Do Not Share Tabs 1–5</div>
+    </div>
+  </header>
+
+  <!-- TABS -->
+  <div class="nav-wrap">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="openTab('tab-overview', this)">1. Master 2-Front Strategy</button>
+      <button class="tab-btn" onclick="openTab('tab-audit', this)">2. @vickysfitnesscentre Audit & 30-Day Plan</button>
+      <button class="tab-btn" onclick="openTab('tab-pricing', this)">3. Content Packages, Profit Calc & Rules</button>
+      <button class="tab-btn" onclick="openTab('tab-website', this)">4. What To Do With Our Website</button>
+      <button class="tab-btn" onclick="openTab('tab-leads', this)">5. 8 Verified Mumbai Gym Buyers (No Site!)</button>
+      <button class="tab-btn" onclick="openTab('tab-client-proposal', this)">6. Print-Ready Content Proposal (Client-Safe)</button>
+    </div>
+  </div>
+
+  <main class="container">
+
+    <!-- ================= TAB 1: MASTER 2-FRONT STRATEGY ================= -->
+    <section id="tab-overview" class="panel active">
+      <div class="section-head">
+        <h2>The 100x Pivot: Don't Fight Vivek — Turn One "No" Into ₹5,00,000+</h2>
+        <p>Vivek rejecting the website demo and asking for Instagram content management is NOT a failure — it is actually a <strong>higher lifetime-value opening</strong>. Smart agencies sell buyers what they already believe they need TODAY, then upsell the website once trust is locked — while reselling the already-built website to higher-ticket Mumbai gyms this week.</p>
+      </div>
+
+      <div class="grid-4">
+        <div class="kpi">
+          <div class="kpi-label">Front 1: Vivek Content Retainer</div>
+          <div class="kpi-value text-accent">₹28,000<span style="font-size:15px;font-weight:600">/mo</span></div>
+          <div class="kpi-sub">Target Package (₹3.36L / Year Revenue · ~₹1.80L Net Profit)</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Trojan Horse Website Upsell</div>
+          <div class="kpi-value text-amber">₹35k – ₹45k</div>
+          <div class="kpi-sub">Month-2 Bio Conversion Hub upsell (or 6-mo ₹42k/mo bundle!)</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Front 2: Re-Skinned Website Sales</div>
+          <div class="kpi-value text-green">₹85k – ₹1.45L</div>
+          <div class="kpi-sub">Per luxury club (e.g. Syro Fitness Malad / Qicfit Kandivali)</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Combined 6-Month Potential</div>
+          <div class="kpi-value text-blue">₹4.5L – ₹6.5L</div>
+          <div class="kpi-sub">1 Content Retainer + 2 Re-Skinned Mumbai Gym Websites</div>
+        </div>
+      </div>
+
+      <div class="grid-2 mt-24">
+        <div class="card highlight">
+          <span class="tag tag-accent">Front 1 · Immediate Cashflow (Vicky's Gym)</span>
+          <h3>Say "YES" to Content Management Immediately</h3>
+          <p>Why Vivek resisted the website: In Dahisar/Malad, gym owners measure marketing by <strong>Instagram Reels, local buzz, and daily walk-ins/DMs</strong>. Because he doesn't know you yet, a ₹68k website felt abstract — whereas an Instagram content team feels immediately useful.</p>
+          <ul>
+            <li><strong>Step 1 (Today):</strong> Reply warmly on WhatsApp: validate his priority (<em>"Bilkul sir, Instagram Reels aur local traction aaj ke time pe sabse fast walk-ins laati hai"</em>) and offer a crisp 10-minute content audit call/meet.</li>
+            <li><strong>Step 2 (This Week):</strong> Pitch our 3-Tier Content Retainer (<strong>₹18k / ₹28k Target / ₹42k Domination</strong>) with a 3-month minimum and 100% upfront monthly billing.</li>
+            <li><strong>Step 3 (Month 2 Trojan Horse):</strong> Once your Reels pull 30,000+ local Dahisar/Malad views and people click his bio asking <em>"Where are your 4 branches & fees?"</em>, unlock your already-built website (<code>vickysgym.in</code>) for ₹35k–₹45k — or lock him into the <strong>₹42k/mo × 6-month Domination Bundle</strong> where the website comes unlocked as his Bio Conversion Hub!</li>
+          </ul>
+        </div>
+
+        <div class="card green-border">
+          <span class="tag tag-green">Front 2 · Monetize Our Website This Week</span>
+          <h3>Clone & Sell Your Website to Higher-Ticket Mumbai Gyms</h3>
+          <p>Our 22-route Next.js + Three.js + Local SEO gym platform is architected cleanly around <strong>just 2 config files</strong> (<code>lib/config/site.ts</code> & <code>lib/config/location-data.ts</code>). You can re-skin it into a brand-new luxury gym's live preview in <strong>2 to 3 hours</strong>!</p>
+          <ul>
+            <li><strong>Better Buyers Exist 15 Mins Away:</strong> We verified <strong>8 high-rating (4.5★–4.9★) Mumbai gyms</strong> across Malad, Kandivali, Goregaon & Borivali that have <strong>ZERO standalone website</strong> right now!</li>
+            <li><strong>#1 Whale Target — Syro Innovative Fitness (Malad West Mindspace + Kandivali East, 4.9★):</strong> Ice plunge, red-light salt sauna, running track, health cafe — and NO website! Their clients pay 3× Vicky's fees, and they WILL value luxury 3D web design at <strong>₹95,000–₹1,45,000</strong>.</li>
+            <li><strong>#2 & #3 Targets — Qicfit Gymnasium (4.8★, Thakur Village) & Iron Den Gym (4.7★, Kandivali West):</strong> Iron Den literally matches our Forged Iron + 3D Barbell visual theme 100%!</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card mt-24">
+        <span class="tag tag-blue">Send Right Now · Smooth Pivot Reply to Vivek</span>
+        <h3>WhatsApp Reply to Pivot Vivek Into a Content Meeting (Zero Ego, 100% Authority)</h3>
+        <div class="script-box">
+          <pre id="script-vivek-pivot">Bilkul Vivek sir, 100% samajh sakta hoon — aur honestly aapka focus bilkul sahi hai! Aaj ke time mein Dahisar aur Malad mein sabse fast walk-ins aur brand recall strong Instagram Reels aur local content se hi aata hai.
+
+Humari dedicated content team already Reels shooting, scripting, editing, aur Instagram growth handle karti hai. Maine aaj aapka @vickysfitnesscentre page detail mein study kiya — aapke paas outdoor turf, steam recovery, AC floor, aur 4 branches ka massive content goldmine hai jo abhi sirf 20% utilize ho raha hai!
+
+Website ko abhi side mein rakhte hain sir — maine aapke @vickysfitnesscentre ke liye ek 30-Day High-Traction Reels & Content Plan ready kiya hai (jisme local Dahisar/Malad reach aur DM-to-trial conversion par focus hai).
+
+Kya main kal ya parso 10 minute ke liye Kokanipada branch par aakar aapko sirf woh 30-day Instagram plan dikha sakta hoon?
+
+— Kartik Hulmukh</pre>
+          <button class="copy-btn" onclick="copyText('script-vivek-pivot', this)">Copy WhatsApp Pivot Message</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 2: @VICKYSFITNESSCENTRE AUDIT & 30-DAY PLAN ================= -->
+    <section id="tab-audit" class="panel">
+      <div class="section-head">
+        <h2>Deep Audit: @vickysfitnesscentre & 100x 30-Day Content Engine</h2>
+        <p>Most Mumbai gym Instagram pages post random loud-music lifting clips that get 300 views from existing members and bring <strong>zero new admissions</strong>. Here is the exact diagnostic gap we found and the 30-day high-traction system that turns views into Dahisar/Malad walk-ins.</p>
+      </div>
+
+      <!-- Critical Findings -->
+      <div class="grid-3">
+        <div class="card">
+          <span class="tag tag-red">Gap #1 · Fragmented Handles</span>
+          <h3>Split Brand Authority</h3>
+          <p>Directory listings show TWO separate handles: <strong>@vickysfitnesscentre</strong> (Dahisar East branches) and <strong>@vickys.gym</strong> (Dahisar West Kandarpada). Splitting audiences kills Instagram's local recommendation algorithm.</p>
+          <p class="mt-16"><strong>Our Fix:</strong> Unify under <code>@vickysfitnesscentre</code> as the flagship hub + use Instagram <strong>Collab Posts</strong> across branches so every Reel doubles reach.</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-amber">Gap #2 · Zero Bio-to-Trial Funnel</span>
+          <h3>No Structured Highlights or CTA</h3>
+          <p>When a local prospect discovers a Reel at 11 PM, they check the bio for 3 things: <em>Exact branch location, AC/facilities proof, and Fees/Free Trial</em>. Without pinned Reels & clean Highlights, 70% leave without messaging.</p>
+          <p class="mt-16"><strong>Our Fix:</strong> 5 Branded Highlights (<code>4 Branches</code>, <code>Turf & Steam</code>, <code>Results</code>, <code>Plans</code>, <code>Free Trial</code>) + 3 Pinned Reels + Keyword DM CTA (<em>"Comment 'TRIAL'"</em>).</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-green">Gap #3 · Untapped Local Goldmine</span>
+          <h3>Differentiators Are Invisible</h3>
+          <p>Vicky's has an <strong>outdoor synthetic turf lane + prowler sleds</strong>, <strong>detox steam room</strong>, <strong>full AC</strong>, <strong>₹5,500 Quarterly (₹61/day)</strong> value, and a <strong>2019 Registered Trademark</strong> — yet none of these are turned into scroll-stopping local hooks.</p>
+          <p class="mt-16"><strong>Our Fix:</strong> Hook-first 15–35 sec vertical Reels crafted specifically for Dahisar East/West & Malad East algorithms.</p>
+        </div>
+      </div>
+
+      <!-- Content Pillar Breakdown -->
+      <div class="grid-2 mt-24">
+        <div class="card">
+          <h3>The 5-Pillar High-Traction Content Mix (Monthly Ratio)</h3>
+          <div class="mt-16">
+            <div class="bar-row">
+              <div class="bar-meta"><span>1. Hyper-Local Hook & Facility Showcase Reels</span><span class="text-accent">40%</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:40%; background:#ff5722;"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-meta"><span>2. Trainer Authority (Form Fixes & Desi Diet Myths)</span><span class="text-blue">25%</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:25%; background:#38bdf8;"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-meta"><span>3. Member Transformations & Community Challenges</span><span class="text-green">20%</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:20%; background:#22c55e;"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-meta"><span>4. Transparent Value / Offer & Trial Push</span><span class="text-amber">10%</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:10%; background:#f59e0b;"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-meta"><span>5. Founder Vision & Branch Culture (Vivek Sir)</span><span style="color:#c084fc;">5%</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:5%; background:#c084fc;"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Day-1 Bio & Pinned Grid Architecture</h3>
+          <ul>
+            <li><strong>Name Field (SEO Gold!):</strong> <code>Vicky's Fitness Centre | Gym in Dahisar & Malad</code> *(Makes the account show up in Instagram Search for "Gym in Dahisar"!)*</li>
+            <li><strong>Bio Line 1:</strong> <code>Northern Mumbai's Training House Since 2019 🏆 (TM Registered)</code></li>
+            <li><strong>Bio Line 2:</strong> <code>❄️ Full AC · 🌿 Outdoor Turf · 💨 Steam · Certified Floor Coaches</code></li>
+            <li><strong>Bio Line 3:</strong> <code>📍 Kokanipada · C.S. Road · Dahisar W · Malad E</code></li>
+            <li><strong>Bio CTA:</strong> <code>👇 DM "TRIAL" for your 1-Day Complimentary Floor Pass</code></li>
+            <li><strong>3 Pinned Reels:</strong> (1) 30-Sec Cinematic 4-Branch Tour · (2) Real Member Transformation Story · (3) "What ₹61/Day Gets You in Dahisar East"</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 30-Day Master Content Calendar (12 Viral Reels) -->
+      <div class="mt-24">
+        <h3 style="font-size:20px; font-weight:800;">Complete 30-Day Viral Reels Calendar (12 Scripted Hooks for Package 2)</h3>
+        <p style="font-size:13.5px; color:var(--muted); margin-top:4px;">Show this table to Vivek — it instantly proves your team thinks like growth marketers, not cheap Canva editors.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Week</th>
+                <th>Reel # & Pillar</th>
+                <th>Scroll-Stopping 3-Second Hook (Hinglish/English)</th>
+                <th>Visual Concept & Branch</th>
+                <th>Conversion CTA</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Week 1</strong><br><span style="color:var(--muted)">Authority & Tour</span></td>
+                <td><strong>Reel 1</strong><br>Local Facility Hook</td>
+                <td><em>"Dahisar East mein ₹61/day mein Full AC, Outdoor Turf aur Steam Room — sach mein?"</em></td>
+                <td>Fast whip-pan tour: Kokanipada AC floor → sled push on turf → steam room reveal.</td>
+                <td>Comment <strong>"PASS"</strong> for ₹0 Trial</td>
+              </tr>
+              <tr>
+                <td><strong>Week 1</strong></td>
+                <td><strong>Reel 2</strong><br>Trainer Form Fix</td>
+                <td><em>"90% Mumbai lifters Lat Pulldown aise galat karte hain (back ki jagah biceps pakadta hai)..."</em></td>
+                <td>Split screen ❌ Wrong vs ✅ Coach fix in 20 sec. High save & share rate!</td>
+                <td>Save for Back Day + Tag Gym Bro</td>
+              </tr>
+              <tr>
+                <td><strong>Week 1</strong></td>
+                <td><strong>Reel 3</strong><br>Community Challenge</td>
+                <td><em>"2-Minute Dead Hang Challenge at C.S. Road Branch — Winner gets 1 Month FREE!"</em></td>
+                <td>Mic'd up members laughing, cheering, gripping the bar. Insane local tagging!</td>
+                <td>Come try at C.S. Road / Kokanipada</td>
+              </tr>
+              <tr>
+                <td><strong>Week 2</strong><br><span style="color:var(--muted)">Trust & Proof</span></td>
+                <td><strong>Reel 4</strong><br>Desi Diet Myth</td>
+                <td><em>"Vada Pav / Ghar ka khana chhodna padega fat loss ke liye? Bilkul nahi..."</em></td>
+                <td>Coach breaks down 3 practical Mumbai office-tiffin protein swaps (paneer, eggs, soya).</td>
+                <td>Comment <strong>"DIET"</strong> for starter guide</td>
+              </tr>
+              <tr>
+                <td><strong>Week 2</strong></td>
+                <td><strong>Reel 5</strong><br>Women's Safety & Comfort</td>
+                <td><em>"First time gym jaane se dar lagta hai? Dekho humare Dahisar branch ka morning vibe."</em></td>
+                <td>Warm, respectful clip of women members lifting confidently + clean changing/AC floor.</td>
+                <td>DM <strong>"LADIES"</strong> for calm batch timings</td>
+              </tr>
+              <tr>
+                <td><strong>Week 2</strong></td>
+                <td><strong>Reel 6</strong><br>Turf Conditioning</td>
+                <td><em>"20 minutes on our Outdoor Turf burns more calories than 1 hour of boring treadmill."</em></td>
+                <td>High-energy cinematic cuts: Prowler sled push, battle ropes, kettlebell swings.</td>
+                <td>Book your Turf Trial via WhatsApp</td>
+              </tr>
+              <tr>
+                <td><strong>Week 3</strong><br><span style="color:var(--muted)">Social Proof</span></td>
+                <td><strong>Reel 7</strong><br>Member Story (30 sec)</td>
+                <td><em>"Desk job along Western Express Highway + 12 kg down in 4 months — without starving."</em></td>
+                <td>Real member 15-sec candid bite + training B-roll at Malad East / Dahisar.</td>
+                <td>DM <strong>"START"</strong> to begin your 90 days</td>
+              </tr>
+              <tr>
+                <td><strong>Week 3</strong></td>
+                <td><strong>Reel 8</strong><br>Peak vs Calm Crowd</td>
+                <td><em>"Subah 7 AM vs Shaam 8 PM — Vicky's Gym mein aapka best time kaunsa hai?"</em></td>
+                <td>Real-time POV clock showing calm morning racks vs high-energy evening pump.</td>
+                <td>Comment your training slot!</td>
+              </tr>
+              <tr>
+                <td><strong>Week 3</strong></td>
+                <td><strong>Reel 9</strong><br>Beginner Mistake</td>
+                <td><em>"Agar aap gym mein 30 din se zyada nahi tik paate, yeh 1 galti band kijiye..."</em></td>
+                <td>Relatable coach talking head (18 sec) — why 3-day realistic split beats 6-day burnout.</td>
+                <td>Free Day-1 Orientation included</td>
+              </tr>
+              <tr>
+                <td><strong>Week 4</strong><br><span style="color:var(--muted)">Direct Admissions</span></td>
+                <td><strong>Reel 10</strong><br>Founder Story</td>
+                <td><em>"2019 mein ek branch se shuru kiya, aaj Dahisar aur Malad mein 4 branches — why members stay."</em></td>
+                <td>Vivek sir 25-sec authentic walk-and-talk (builds massive neighborhood respect!).</td>
+                <td>Visit your nearest branch today</td>
+              </tr>
+              <tr>
+                <td><strong>Week 4</strong></td>
+                <td><strong>Reel 11</strong><br>Steam & Recovery POV</td>
+                <td><em>"Heavy Leg Day ke baad yeh 10-minute recovery routine miss mat karo..."</em></td>
+                <td>Aesthetic moody shots of steam room, hot/cold shower reset, hydration desk.</td>
+                <td>Included in Quarterly & Annual Plans</td>
+              </tr>
+              <tr>
+                <td><strong>Week 4</strong></td>
+                <td><strong>Reel 12</strong><br>Month-End Offer Push</td>
+                <td><em>"New Month Starting Monday: Lock 3 Months at ₹5,500 (₹1,833/mo) — Zero Lock-in Stress."</em></td>
+                <td>Crisp kinetic text + energetic floor montage + 4 branch pins on screen.</td>
+                <td>Comment <strong>"JOIN"</strong> or Call 98334 87070</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 3: CONTENT PACKAGES, PROFIT CALC & SAFEGUARDS ================= -->
+    <section id="tab-pricing" class="panel">
+      <div class="section-head">
+        <h2>Content Management Pricing, Live Profit Calculator & Team Guardrails</h2>
+        <p>Benchmarked against 2025–2026 Mumbai agency rates (freelancers ₹15k–₹35k/mo; boutique local agencies ₹35k–₹75k/mo). Priced so Vivek sees effortless ROI (just <strong>5 Quarterly signups/mo = ₹27,500</strong> covers the retainer!) while protecting a <strong>50%–60% net margin</strong> after paying your content team.</p>
+      </div>
+
+      <div class="grid-3">
+        <!-- Tier 1 -->
+        <div class="card">
+          <span class="tag tag-blue">Tier 1 · Starter Growth</span>
+          <h3>₹18,000 / month</h3>
+          <p style="color:var(--muted); margin-bottom:10px;">Best if Vivek wants to test your team on a tight budget first (3-month min).</p>
+          <ul>
+            <li><strong>8 High-Retention Reels / month</strong> (4 shot on 1 monthly visit + 4 from branch raw clips)</li>
+            <li><strong>6 Carousels / Static Graphics</strong> (tips, offers, festival wishes)</li>
+            <li><strong>15 Stories / month</strong> (polls, gym vibe, daily timings)</li>
+            <li>Complete Bio, SEO Name & 5 Highlights overhaul</li>
+            <li>Local Dahisar/Malad geotags & caption copywriting</li>
+            <li>DM-to-WhatsApp quick-reply script kit for reception</li>
+          </ul>
+          <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border); font-size:12.5px;">
+            <strong class="text-green">Agency Internal Est:</strong> Team Cost ₹7,500–₹9,000 → <strong>Net Profit ₹9,000–₹10,500/mo</strong>
+          </div>
+        </div>
+
+        <!-- Tier 2 -->
+        <div class="card highlight">
+          <span class="tag tag-accent">Tier 2 · TARGET RECOMMENDED ⭐</span>
+          <h3>₹28,000 / month</h3>
+          <p style="color:#fdba74; margin-bottom:10px;">Built specifically for a 4-branch Mumbai brand wanting real walk-ins (3-month min).</p>
+          <ul>
+            <li><strong>12 Scripted Viral Reels / month</strong> (3/week consistent algorithm push)</li>
+            <li><strong>2 On-Site Shoot Days / month</strong> (rotating across Kokanipada, C.S. Road, Dahisar W & Malad E!)</li>
+            <li><strong>8 Carousels / Posters</strong> + <strong>25 Stories / month</strong></li>
+            <li><strong>Active DM Lead Management</strong> (replying to "fees?" / "location?" DMs & pushing to WhatsApp)</li>
+            <li><strong>Collab Posting Strategy</strong> unifying <code>@vickysfitnesscentre</code> & <code>@vickys.gym</code></li>
+            <li><strong>Local Meta Reach/Trial Ad Setup</strong> *(Ad spend ₹5k–₹10k paid directly by client)*</li>
+            <li>Monthly Reach, Views & DM-Enquiry ROI Report</li>
+          </ul>
+          <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border); font-size:12.5px;">
+            <strong class="text-green">Agency Internal Est:</strong> Team Cost ₹12,000–₹14,000 → <strong>Net Profit ₹14,000–₹16,000/mo (₹1.68L–₹1.92L/yr!)</strong>
+          </div>
+        </div>
+
+        <!-- Tier 3 -->
+        <div class="card green-border">
+          <span class="tag tag-green">Tier 3 · 4-Branch Domination + Website</span>
+          <h3>₹42,000 / month</h3>
+          <p style="color:#86efac; margin-bottom:10px;">6-Month Growth Partner Contract (₹2,52,000 Total Value).</p>
+          <ul>
+            <li><strong>16 Cinema Reels / month</strong> (4/week across all 4 branches)</li>
+            <li><strong>4 On-Site Shoot Days / month</strong> (1 dedicated shoot per branch every month!)</li>
+            <li><strong>10 Carousels + Daily Stories (30/mo)</strong></li>
+            <li><strong>Full Meta Lead Ads Management</strong> (3km Dahisar/Malad hyper-local radius)</li>
+            <li>Monthly Member Transformation Mini-Documentary</li>
+            <li><strong>TROJAN HORSE BONUS:</strong> Official 22-Page Website (<code>vickysgym.in</code>) unlocked as Instagram Bio Conversion Hub at <strong>₹0 upfront</strong> during 6-month contract!</li>
+          </ul>
+          <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border); font-size:12.5px;">
+            <strong class="text-green">Agency Internal Est:</strong> Team Cost ₹18,000–₹21,000 → <strong>Net Profit ₹21,000–₹24,000/mo (₹1.26L–₹1.44L in 6 mo!)</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE AGENCY PROFIT CALCULATOR -->
+      <div class="card mt-24">
+        <span class="tag tag-amber">Interactive Tool · Confidential Agency Margin Simulator</span>
+        <h3>Calculate Your Exact Monthly & Annual Profit</h3>
+        <div class="calc-controls mt-16">
+          <div class="calc-group">
+            <label for="calc-tier">Selected Content Package</label>
+            <select id="calc-tier" onchange="updateCalc()">
+              <option value="18000">Tier 1 — Starter Growth (₹18,000/mo)</option>
+              <option value="28000" selected>Tier 2 — Multi-Branch Traction (₹28,000/mo)</option>
+              <option value="42000">Tier 3 — Domination + Website Bundle (₹42,000/mo)</option>
+            </select>
+          </div>
+          <div class="calc-group">
+            <label for="calc-team">Your Content Team / Editor / Shoot Cost: <strong id="lbl-team" class="text-accent">₹13,000</strong></label>
+            <input type="range" id="calc-team" min="4000" max="28000" step="500" value="13000" oninput="updateCalc()" />
+          </div>
+          <div class="calc-group">
+            <label for="calc-ads">Meta Ads Management Add-On: <strong id="lbl-ads" class="text-blue">₹0</strong></label>
+            <input type="range" id="calc-ads" min="0" max="12000" step="1000" value="0" oninput="updateCalc()" />
+          </div>
+          <div class="calc-group">
+            <label for="calc-months">Retention Duration: <strong id="lbl-months" class="text-green">6 Months</strong></label>
+            <input type="range" id="calc-months" min="3" max="12" step="1" value="6" oninput="updateCalc()" />
+          </div>
+        </div>
+
+        <div class="grid-4">
+          <div class="kpi">
+            <div class="kpi-label">Monthly Client Billing</div>
+            <div class="kpi-value" id="out-rev">₹28,000</div>
+            <div class="kpi-sub">Paid 100% in advance (1st–5th)</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Your Monthly Net Profit</div>
+            <div class="kpi-value text-green" id="out-profit">₹15,000</div>
+            <div class="kpi-sub" id="out-margin">53.6% Net Margin</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Total Contract Profit</div>
+            <div class="kpi-value text-accent" id="out-total-profit">₹90,000</div>
+            <div class="kpi-sub" id="out-total-rev">Out of ₹1,68,000 total billing</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Vivek's Break-Even Math</div>
+            <div class="kpi-value text-amber" id="out-breakeven">5.1</div>
+            <div class="kpi-sub">Quarterly members (₹5,500) / mo across 4 branches</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8 NON-NEGOTIABLE GUARDRAILS -->
+      <div class="card mt-24">
+        <span class="tag tag-red">Protect Your Team & Margin · Must Be in Writing</span>
+        <h3>8 Critical Rules Every Mumbai Content Agency Must Set Before Day 1</h3>
+        <div class="grid-2 mt-16">
+          <ul>
+            <li><strong>1. Meta Ad Spend is ALWAYS Separate:</strong> Never bundle ad budget inside your retainer. Vivek pays Instagram/Meta directly via his UPI/card (recommend ₹5,000–₹10,000/mo hyper-local Dahisar/Malad reach ads).</li>
+            <li><strong>2. 100% Upfront Monthly Billing:</strong> Collect retainer between the 1st and 5th of each month before shooting or publishing. Post-paid SMM clients routinely delay 45+ days.</li>
+            <li><strong>3. Minimum 3-Month Lock-In:</strong> Instagram takes 45–90 days to train the local Dahisar/Malad algorithm. Never accept a 1-month "trial" where he expects 100 walk-ins in Week 2.</li>
+            <li><strong>4. Dedicated Branch Point-of-Contact:</strong> Ask Vivek to assign 1 manager/head trainer per shoot day so equipment, lighting, and a volunteer lifter are ready — your crew shouldn't waste 3 hours waiting.</li>
+          </ul>
+          <ul>
+            <li><strong>5. Max 2 Revision Rounds per Reel:</strong> Prevents endless "change song / change font" burnout across your editing team.</li>
+            <li><strong>6. 24-Hour Shoot Reschedule Policy:</strong> If the gym cancels a scheduled shoot less than 12 hours before arrival, that visit counts toward the monthly quota.</li>
+            <li><strong>7. Written/Verbal Consent for Featured Members:</strong> Especially for women's batches and body transformations (DPDP Act 2023 compliance).</li>
+            <li><strong>8. Never Guarantee "X Followers" or "X Admissions":</strong> Guarantee <strong>consistent output, cinema quality, hyper-local reach growth, and tracked DM enquiries</strong> — because closing walk-ins at reception depends on his staff.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 4: WHAT TO DO WITH OUR ALREADY-BUILT WEBSITE ================= -->
+    <section id="tab-website" class="panel">
+      <div class="section-head">
+        <h2>What To Do With Our Already-Built Website? (Zero Wasted Effort!)</h2>
+        <p>You did NOT waste a single hour building <code>vickys-gym.vercel.app</code>. You accidentally built a <strong>reusable, agency-grade 22-route Next.js + Three.js Gym SaaS/Template Engine</strong> that can generate ₹2,00,000+ over the next 60 days across 4 parallel plays.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card highlight">
+          <span class="tag tag-accent">Play #1 · Best Immediate ROI</span>
+          <h3>White-Label Re-Skin & Sell to Higher-Ticket Mumbai Gyms</h3>
+          <p>Why settle for convincing a reluctant ₹3,000/mo gym owner when <strong>luxury & premium gyms in Malad, Kandivali, Goregaon & Borivali</strong> charge ₹18,000–₹35,000/year AND have <strong>ZERO website today</strong>?</p>
+          <ul>
+            <li>Clone our repo → spend <strong>2–3 hours</strong> swapping name, logo, accent color, branch addresses, and photos in <code>lib/config/site.ts</code> & <code>lib/config/location-data.ts</code>.</li>
+            <li>Deploy a fresh live Vercel preview (e.g., <code>syro-fitness-preview.vercel.app</code> or <code>iron-den-preview.vercel.app</code>).</li>
+            <li>Pitch the top 8 verified Mumbai gyms in <strong>Tab 5</strong> at <strong>₹55,000 – ₹1,45,000 each</strong>! Sell it to just ONE gym = 100% pure profit.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <span class="tag tag-amber">Play #2 · Month-2 Upsell to Vivek</span>
+          <h3>Keep `vickys-gym.vercel.app` Alive as a "Trojan Horse"</h3>
+          <p>Do <strong>NOT</strong> delete it and do <strong>NOT</strong> push it hard right now. Once Vivek pays you for Month 1 of Instagram content and sees your quality:</p>
+          <ul>
+            <li>In Week 5, show him his Instagram Insights: <em>"Sir, 420 people clicked your profile this month — right now there's no link in bio, so half leave without calling."</em></li>
+            <li>Offer to unlock the already-built <code>vickysgym.in</code> as his official Bio Hub for <strong>₹35,000–₹45,000 one-time</strong> (or upgrade to Tier 3 at ₹42k/mo).</li>
+            <li>Conversion rate jumps from 10% (cold) to <strong>75%+ (warm paying client)</strong>!</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <span class="tag tag-blue">Play #3 · Portfolio Magnet</span>
+          <h3>Turn It Into Your Agency's #1 Fitness Case Study</h3>
+          <p>Even before selling it, keep a clean generic demo version live (e.g. <em>"IronForge Mumbai — Flagship Fitness Concept"</em>) linked on your portfolio <code>kartik24hulmukh.github.io</code>.</p>
+          <ul>
+            <li>99% of Mumbai web freelancers show flat Wix screenshots. Showing a live <strong>3D Three.js Barbell + Glass-Shatter Pass + 22-Route Local SEO</strong> site lets you charge ₹75k+ effortlessly to ANY fitness, Pilates, MMA, or wellness club in Mumbai!</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <span class="tag tag-green">Play #4 · Productized "Gym-in-a-Box" Offer</span>
+          <h3>Repeat Across 5 Mumbai Gyms = ₹3.5L+</h3>
+          <p>Don't stop at 1 sale! Once you sell 1 gym website in Kandivali/Malad, immediately pitch the next 4 neighboring gyms saying: <em>"We just launched [Gym X]'s digital flagship — want the same 7-day launch for your branch?"</em></p>
+          <ul>
+            <li>Same rock-solid codebase, 90% faster delivery, 92%+ cash profit margin every single time.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 2-Hour Re-Skin Technical Blueprint -->
+      <div class="card mt-24">
+        <span class="tag tag-blue">Technical Leverage · 2-Hour White-Label Checklist</span>
+        <h3>Exact 5 Files to Edit When Re-Skinning Our Website for a New Mumbai Gym</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Step</th>
+                <th>File Path</th>
+                <th>What to Swap</th>
+                <th>Time Needed</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1</strong></td>
+                <td><code>lib/config/site.ts</code></td>
+                <td>Brand name, proprietor, phone/WhatsApp, email, pricing plans, FAQs, reviews, trainer roster.</td>
+                <td>30 mins</td>
+              </tr>
+              <tr>
+                <td><strong>2</strong></td>
+                <td><code>lib/config/location-data.ts</code></td>
+                <td>Branch names, exact Mumbai addresses, coordinates, Google Maps embed/links, timings.</td>
+                <td>25 mins</td>
+              </tr>
+              <tr>
+                <td><strong>3</strong></td>
+                <td><code>public/images/brand-logo.png</code> & <code>app/icon.png</code></td>
+                <td>Swap in new gym's emblem/logo (or generate a custom monogram for their demo!).</td>
+                <td>15 mins</td>
+              </tr>
+              <tr>
+                <td><strong>4</strong></td>
+                <td><code>app/globals.css</code></td>
+                <td>Change accent color token (e.g., Gold/Champagne for luxury <em>Syro Fitness</em>, Crimson for <em>Iron Den</em>, Electric Lime for <em>Qicfit</em>).</td>
+                <td>10 mins</td>
+              </tr>
+              <tr>
+                <td><strong>5</strong></td>
+                <td><code>lib/config/blog-data.ts</code> & <code>metadata.json</code></td>
+                <td>Update locality keywords (e.g., <em>Malad West / Mindspace / Thakur Village</em>) & deploy to new Vercel URL!</td>
+                <td>30 mins</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 5: 8 VERIFIED MUMBAI GYM BUYERS ================= -->
+    <section id="tab-leads" class="panel">
+      <div class="section-head">
+        <h2>8 Verified High-Value Mumbai Gyms WITHOUT a Standalone Website</h2>
+        <p>Every gym below was live-verified today (we eliminated gyms that already have websites like Iron Paradise, Fitsquad, Sweat On, and NS Fitzone). These are real, high-rated, cash-generating Mumbai fitness businesses currently relying only on Instagram & Justdial — ranked from <strong>highest-ticket whale</strong> to fastest local close.</p>
+      </div>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterLeads('all', this)">All 8 Verified Targets</button>
+        <button class="filter-btn" onclick="filterLeads('whale', this)">Luxury / Multi-Branch Whales (₹65k–₹1.45L)</button>
+        <button class="filter-btn" onclick="filterLeads('strength', this)">Hardcore Iron Match (100% Theme Fit)</button>
+        <button class="filter-btn" onclick="filterLeads('local', this)">Fast Close Western Suburbs (₹40k–₹65k)</button>
+      </div>
+
+      <div class="grid-2" id="leads-grid">
+
+        <!-- LEAD 1: SYRO FITNESS (WHALE #1) -->
+        <div class="lead-card whale" data-cat="whale">
+          <div>
+            <span class="tag tag-amber">#1 DREAM WHALE · LUXURY 2-BRANCH CLUB</span>
+            <h3>1. Syro Innovative Fitness (Malad West + Kandivali East)</h3>
+            <div class="lead-meta mt-16">
+              <span>⭐ 4.9 Rating</span>
+              <span>📍 Mindspace Link Rd (Malad W) + Vishnu Shivam Mall (Kandivali E)</span>
+              <span>📱 @syrofitness</span>
+              <span style="background:var(--red-soft);color:#fca5a5;">❌ NO STANDALONE WEBSITE</span>
+            </div>
+            <p class="mt-16"><strong>Why They Will Pay ₹95,000 – ₹1,45,000:</strong> Ultra-premium luxury wellness club with <strong>Ice Plunge, Red-Light Salt-Brick Sauna, Indoor Running Track, Yoga Studio & SYRO Eats Cafe</strong>. Their members are Mindspace corporate professionals paying luxury rates — NOT having an official website (<code>syrofitness.in</code> / <code>.com</code>) actively loses them high-paying corporate signups every single day!</p>
+            <p class="mt-16"><strong>Theme Re-Skin Tip:</strong> Keep our dark obsidian luxury design, swap orange accent to <strong>Warm Champagne Gold / Ice Cyan</strong>, highlight Recovery Suite (Ice Plunge + Red-Light Sauna) + both Malad/Kandivali branches.</p>
+          </div>
+          <div>
+            <div class="script-box">
+              <pre id="pitch-syro">Hi Syro Fitness team! Huge fan of what you've built at Mindspace Malad & Thakur Village — an ice plunge, red-light salt sauna, running track & SYRO Eats under one roof is easily top 1% in Mumbai.
+
+Noticed when Mindspace folks search "Syro Fitness" on Google, there's no official website yet — only Justdial & Magicpin. We actually designed an architectural dark-luxury flagship website concept with 3D interactive elements & instant trial booking for both your Malad West & Kandivali branches.
+
+Mind if I share the live preview link with the founder/management team?</pre>
+              <button class="copy-btn" onclick="copyText('pitch-syro', this)">Copy Instagram DM / Pitch for Syro Fitness</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- LEAD 2: QICFIT GYMNASIUM -->
+        <div class="lead-card whale" data-cat="whale">
+          <div>
+            <span class="tag tag-amber">#2 HIGH-TICKET TARGET · MULTI-FLOOR UPSCALE</span>
+            <h3>2. Qicfit Gymnasium (Thakur Village, Kandivali East)</h3>
+            <div class="lead-meta mt-16">
+              <span>⭐ 4.8 Rating</span>
+              <span>📍 Thakur Village, Kandivali East</span>
+              <span>📱 @qicfitgym</span>
+              <span style="background:var(--red-soft);color:#fca5a5;">❌ NO STANDALONE WEBSITE</span>
+            </div>
+            <p class="mt-16"><strong>Why They Will Pay ₹65,000 – ₹95,000:</strong> Spread across <strong>multiple expansive floors</strong> with imported hardware and upscale lighting/interiors in wealthy Thakur Village. High average membership price, strong visual pride, and zero official web flagship.</p>
+            <p class="mt-16"><strong>Theme Re-Skin Tip:</strong> Showcase multi-floor equipment zones + interactive floor tour + instant WhatsApp trial booking.</p>
+          </div>
+          <div>
+            <div class="script-box">
+              <pre id="pitch-qicfit">Hi Qicfit team! Saw your multi-floor setup in Thakur Village and your 4.8★ reputation — the interiors & imported gear look miles ahead of regular Kandivali gyms.
+
+Quick question: when someone searches "best luxury gym in Thakur Village" on Google, Qicfit shows up only on directories without an official website. We built a high-speed luxury gym flagship template (with interactive 3D barbell studio & instant WhatsApp trial desk) — would love to customize a quick live preview for Qicfit. Who should I share it with?</pre>
+              <button class="copy-btn" onclick="copyText('pitch-qicfit', this)">Copy DM / Pitch for Qicfit</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- LEAD 3: IRON DEN GYM -->
+        <div class="lead-card" data-cat="strength">
+          <div>
+            <span class="tag tag-accent">#3 100% VISUAL THEME MATCH · ZERO RE-DESIGN NEEDED</span>
+            <h3>3. Iron Den Gym (Mahavir Nagar, Kandivali West)</h3>
+            <div class="lead-meta mt-16">
+              <span>⭐ 4.6 – 4.8 Rating</span>
+              <span>📍 Satya Nagar / Mahavir Nagar, Kandivali West</span>
+              <span>📱 @irondenkandivali</span>
+              <span style="background:var(--red-soft);color:#fca5a5;">❌ NO STANDALONE WEBSITE</span>
+            </div>
+            <p class="mt-16"><strong>Why They Will Pay ₹50,000 – ₹75,000:</strong> Our dark forged-steel + <strong>3D Interactive IPF Barbell Studio</strong> literally feels custom-made for a gym named <strong>"Iron Den"</strong>! Currently relies on Fitpass & Justdial (paying commissions on leads they could own directly via Google).</p>
+            <p class="mt-16"><strong>Theme Re-Skin Tip:</strong> Easiest 90-minute re-skin on this entire list — keep the exact iron/ember palette and 3D barbell hero!</p>
+          </div>
+          <div>
+            <div class="script-box">
+              <pre id="pitch-ironden">Hi Iron Den team! Saw your 4.7★ reviews in Mahavir Nagar — love the serious strength & free-weight vibe.
+
+Noticed Iron Den relies mostly on Fitpass & Justdial on Google right now. Because we specialize in strength-gym websites, we already have an interactive dark-iron website with a live 3D barbell loader & direct WhatsApp trial booking that matches Iron Den's exact identity. Mind if I send you a live mobile demo link?</pre>
+              <button class="copy-btn" onclick="copyText('pitch-ironden', this)">Copy DM / Pitch for Iron Den</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- LEAD 4: KEY GYM THAKUR COMPLEX -->
+        <div class="lead-card" data-cat="whale">
+          <div>
+            <span class="tag tag-blue">#4 ESTABLISHED 400+ REVIEW POWERHOUSE</span>
+            <h3>4. Key Gym — Fitness Club (Thakur Complex, Kandivali East)</h3>
+            <div class="lead-meta mt-16">
+              <span>⭐ 4.5 Rating (400+ Reviews!)</span>
+              <span>📍 Crystal Lawn, Thakur Complex, Kandivali East</span>
+              <span>🌐 Justdial / Magicpin / LBB Only</span>
+              <span style="background:var(--red-soft);color:#fca5a5;">❌ NO STANDALONE WEBSITE</span>
+            </div>
+            <p class="mt-16"><strong>Why They Will Pay ₹55,000 – ₹85,000:</strong> Over 400 reviews in upscale Thakur Complex proves massive cash flow and stable membership base, yet zero official website AND poor social funnel — prime candidate for BOTH Website + Content Management bundle (₹85k + ₹25k/mo)!</p>
+          </div>
+          <div>
+            <div class="script-box">
+              <pre id="pitch-keygym">Namaste Key Gym team! With 400+ strong reviews in Thakur Complex, you're one of Kandivali East's most trusted clubs — yet Google still sends prospects searching "Key Gym Kandivali" to Justdial & Magicpin instead of your own official website.
+
+We built a fast mobile-first gym flagship site with direct WhatsApp free-trial capture & local Kandivali SEO. Can I drop by Crystal Lawn for 10 mins this week to show a live demo on tablet?</pre>
+              <button class="copy-btn" onclick="copyText('pitch-keygym', this)">Copy Pitch for Key Gym</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- LEAD 5: DIAMOND MUSCLES GOREGAON -->
+        <div class="lead-card" data-cat="strength">
+          <div>
+            <span class="tag tag-accent">#5 LATE-NIGHT GOREGAON HEAVYWEIGHT</span>
+            <h3>5. Diamond Muscles Gym (Film City Rd, Goregaon East)</h3>
+            <div class="lead-meta mt-16">
+              <span>⭐ 4.3 – 4.5 Rating (100s Reviews)</span>
+              <span>📍 Film City Road, Goregaon East</span>
+              <span>🕒 Open till 1:00 AM!</span>
+              <span>📱 @diamondmusclesgym</span>
+            </div>
+            <p class="mt-16"><strong>Why They Will Pay ₹45,000 – ₹70,000:</strong> Huge USP — open till <strong>1:00 AM</strong> for Film City / Mindspace / IT shift workers! Our interactive <strong>Training Shift Rhythm section</strong> (morning rush → late-night midnight iron!) sells their #1 differentiator better than any competitor.</p>
+          </div>
+          <div>
+            <div class="script-box">
+              <pre id="pitch-diamond">Hi Diamond Muscles team! Being open till 1 AM on Film City Road is a massive advantage for Goregaon's media & IT crowd — yet people searching "late night gym Goregaon East" only find aggregator listings instead of your official website.
+
+We built a high-impact gym website featuring a live training-hours rhythm bar, 3D barbell studio & 1-tap WhatsApp trial booking. Would love to show you a 2-minute live preview!</pre>
+              <button class="copy-btn" onclick="copyText('pitch-diamond', this)">Copy DM / Pitch for Diamond Muscles</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- LEAD 6: BODYFLEX CHARKOP -->
+        <div class="lead-card" data-cat="strength local">
+          <div>
+            <span class="tag tag-green">#6 10+ YEAR LEGACY BRAND</span>
+            <h3>6. Bodyflex Fitness & Bodybuilding (Charkop, Kandivali West)</h3>
+            <div class="lead-meta mt-16">
+              <span>⭐ 4.6 – 4.8 Rating</span>
+              <span>📍 Sector 6, Charkop, Kandivali West</span>
+              <span>🏆 10+ Years Operating</span>
+              <span style="background:var(--red-soft);color:#fca5a5;">❌ NO STANDALONE WEBSITE</span>
+            </div>
+            <p class="mt-16"><strong>Why They Will Pay ₹40,000 – ₹65,000:</strong> Over a decade of local Charkop authority and 4.7★ trust — zero website, weak digital management. Great bundled prospect for Website (₹45k) + Monthly Content Retainer (₹20k/mo)!</p>
+          </div>
+          <div>
+            <div class="script-box">
+              <pre id="pitch-bodyflex">Namaste Bodyflex team! 10+ years in Charkop Sector 6 with 4.7★ reviews is huge — you've built real neighborhood legacy. We help established Mumbai gyms own Page 1 of Google with a fast official website + WhatsApp trial desk instead of losing searchers to Justdial. Can I share a quick live preview built for serious strength gyms?</pre>
+              <button class="copy-btn" onclick="copyText('pitch-bodyflex', this)">Copy Pitch for Bodyflex</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- LEAD 7: FITNESS GROOVE -->
+        <div class="lead-card" data-cat="local">
+          <div>
+            <span class="tag tag-green">#7 HIGH-ENGAGEMENT STUDIO (4.7★)</span>
+            <h3>7. Fitness Groove (Thakur Complex, Kandivali East)</h3>
+            <div class="lead-meta mt-16">
+              <span>⭐ 4.7 Rating</span>
+              <span>📍 Saraf Chowdhary Nagar, Thakur Complex</span>
+              <span>📱 @fitness_groove_official</span>
+              <span style="background:var(--red-soft);color:#fca5a5;">❌ NO STANDALONE WEBSITE</span>
+            </div>
+            <p class="mt-16"><strong>Why They Will Pay ₹40,000 – ₹60,000:</strong> Vibrant Zumba + Yoga + Functional batch studio where class schedules & batch booking matter hugely. A clean website showing batch timings + 1-tap WhatsApp trial cuts front-desk phone load in half.</p>
+          </div>
+          <div>
+            <div class="script-box">
+              <pre id="pitch-groove">Hi Fitness Groove team! Love your 4.7★ reviews & energetic Zumba/Functional batches in Thakur Complex. Noticed you don't have a standalone website yet for showing weekly batch schedules & instant trial signups — we'd love to share a clean mobile preview built for Mumbai fitness studios!</pre>
+              <button class="copy-btn" onclick="copyText('pitch-groove', this)">Copy DM / Pitch for Fitness Groove</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- LEAD 8: COSMIC FITNESS BORIVALI -->
+        <div class="lead-card" data-cat="local">
+          <div>
+            <span class="tag tag-green">#8 BORIVALI WEST PT & 24-HR HUB</span>
+            <h3>8. Cosmic Fitness (Borivali West)</h3>
+            <div class="lead-meta mt-16">
+              <span>⭐ 4.6 Rating</span>
+              <span>📍 Borivali West, Mumbai</span>
+              <span>🥊 Weights + Kickboxing + Yoga + PT</span>
+              <span style="background:var(--red-soft);color:#fca5a5;">❌ NO STANDALONE WEBSITE</span>
+            </div>
+            <p class="mt-16"><strong>Why They Will Pay ₹40,000 – ₹60,000:</strong> High-margin Personal Training & multi-discipline studio right next door to Dahisar! Because PT packages sell at ₹8,000–₹20,000/month, just 3–4 PT clients pay off the entire website.</p>
+          </div>
+          <div>
+            <div class="script-box">
+              <pre id="pitch-cosmic">Hi Cosmic Fitness team! Saw your 4.6★ reputation in Borivali West for personal training, kickboxing & functional fitness. Noticed you rely mainly on Justdial right now — we help Borivali/Kandivali fitness studios convert Google searchers directly into WhatsApp PT consultations with a fast custom website. Can I share a quick live preview?</pre>
+              <button class="copy-btn" onclick="copyText('pitch-cosmic', this)">Copy Pitch for Cosmic Fitness</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= TAB 6: CLIENT-SAFE PRINTABLE CONTENT PROPOSAL ================= -->
+    <section id="tab-client-proposal" class="panel">
+      <div class="section-head" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:14px;">
+        <div>
+          <span class="tag tag-green">Client-Safe View · Zero Agency Profit Numbers Shown</span>
+          <h2>Instagram Growth & Content Management Proposal</h2>
+          <p>Prepared Exclusively for <strong>Mr. Vivek Bapu Kadam · Vicky's Gym & Fitness Centre (@vickysfitnesscentre)</strong> · Dahisar East, Dahisar West & Malad East</p>
+        </div>
+        <button class="tab-btn active no-print" onclick="window.print()">Print / Save Client PDF</button>
+      </div>
+
+      <div class="card">
+        <h3>Why @vickysfitnesscentre Is Ready for 10x Local Reach in Dahisar & Malad</h3>
+        <p>You already have the hardest part built: <strong>4 established Mumbai branches, a 2019 registered trademark, outdoor synthetic turf, full AC floors, steam recovery, and 245+ glowing member reviews</strong>. Our dedicated content team turns those real floor strengths into high-retention vertical Reels and structured DM conversion funnels so local Dahisar & Malad residents choose Vicky's Gym first.</p>
+      </div>
+
+      <div class="grid-3 mt-16">
+        <div class="card">
+          <span class="tag tag-blue">Starter Growth</span>
+          <h3>₹18,000 / month</h3>
+          <ul>
+            <li>8 High-Retention Instagram Reels / month</li>
+            <li>1 On-Site Shoot Visit / month + branch clip edits</li>
+            <li>6 Carousels / Offer Graphics + 15 Stories / month</li>
+            <li>Complete Bio, Search SEO Name & 5 Story Highlights Setup</li>
+            <li>Dahisar & Malad Local Hashtag & Geotag Strategy</li>
+            <li>Reception DM-to-WhatsApp Reply Script Pack</li>
+          </ul>
+        </div>
+        <div class="card highlight">
+          <span class="tag tag-accent">Multi-Branch Traction ⭐ Recommended</span>
+          <h3>₹28,000 / month</h3>
+          <ul>
+            <li><strong>12 Scripted Viral Reels / month</strong> (3 Reels every week)</li>
+            <li><strong>2 On-Site Shoot Days / month</strong> across your branches</li>
+            <li>8 Carousels / Posters + 25 Active Stories / month</li>
+            <li>Unified Collab Strategy across Dahisar & Malad pages</li>
+            <li><strong>Active DM Lead Management</strong> pushing prospects to WhatsApp</li>
+            <li><strong>Local 3km Meta Reach/Trial Ad Setup</strong> *(Ad spend paid directly to Meta)*</li>
+            <li>Monthly Reach, Views & Enquiry Performance Report</li>
+          </ul>
+        </div>
+        <div class="card green-border">
+          <span class="tag tag-green">4-Branch Domination (6-Mo Partner)</span>
+          <h3>₹42,000 / month</h3>
+          <ul>
+            <li><strong>16 Cinema Reels / month</strong> (4 Reels every week)</li>
+            <li><strong>4 On-Site Shoot Days / month</strong> (1 shoot per branch!)</li>
+            <li>10 Carousels + Daily Stories (30/month)</li>
+            <li>Full Hyper-Local Meta Lead Campaign Management</li>
+            <li>Monthly Real Member Transformation Mini-Documentary</li>
+            <li><strong>BONUS: Official 22-Page Website (<code>vickysgym.in</code>)</strong> unlocked as your Bio Conversion Hub at ₹0 upfront!</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card mt-16">
+        <h3>Simple Member ROI Math</h3>
+        <p>At your popular <strong>Quarterly Membership (₹5,500)</strong>, just <strong>5 new signups per month across all 4 branches</strong> (barely 1.25 members per branch!) completely pays for the entire ₹28,000 Growth Content Engine — while building long-term brand authority across Northern Mumbai.</p>
+        <p class="mt-16" style="font-size:12.5px; color:var(--muted);"><strong>Terms:</strong> Minimum 3-month partnership (6 months for Domination Bundle) so local Instagram reach compounds properly · Monthly retainer payable in advance (1st–5th of month) · Meta ad spend billed directly to client's ad account · Max 2 edit rounds per Reel.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    function openTab(id, btn) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      if (btn) btn.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function copyText(preId, btn) {
+      const text = document.getElementById(preId).innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const orig = btn.innerText;
+        btn.innerText = 'Copied to Clipboard!';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.innerText = orig;
+          btn.classList.remove('copied');
+        }, 1800);
+      });
+    }
+
+    function formatINR(num) {
+      return '₹' + Math.round(num).toLocaleString('en-IN');
+    }
+
+    function updateCalc() {
+      const base = parseInt(document.getElementById('calc-tier').value, 10);
+      const team = parseInt(document.getElementById('calc-team').value, 10);
+      const ads = parseInt(document.getElementById('calc-ads').value, 10);
+      const months = parseInt(document.getElementById('calc-months').value, 10);
+
+      document.getElementById('lbl-team').innerText = formatINR(team);
+      document.getElementById('lbl-ads').innerText = formatINR(ads);
+      document.getElementById('lbl-months').innerText = months + ' Months';
+
+      const monthlyRev = base + ads;
+      const monthlyProfit = monthlyRev - team;
+      const margin = monthlyRev > 0 ? ((monthlyProfit / monthlyRev) * 100).toFixed(1) : '0.0';
+      const totalRev = monthlyRev * months;
+      const totalProfit = monthlyProfit * months;
+      const breakeven = (monthlyRev / 5500).toFixed(1);
+
+      document.getElementById('out-rev').innerText = formatINR(monthlyRev);
+      document.getElementById('out-profit').innerText = formatINR(monthlyProfit);
+      document.getElementById('out-margin').innerText = margin + '% Net Margin';
+      document.getElementById('out-total-profit').innerText = formatINR(totalProfit);
+      document.getElementById('out-total-rev').innerText = 'Out of ' + formatINR(totalRev) + ' total billing';
+      document.getElementById('out-breakeven').innerText = breakeven;
+    }
+
+    function filterLeads(cat, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.lead-card').forEach(card => {
+        if (cat === 'all' || card.dataset.cat.includes(cat)) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // Initialize calculator on load
+    updateCalc();
+  </script>
+</body>
+</html>

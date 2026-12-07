@@ -6,9 +6,9 @@ import { StructuredData } from '@/components/seo/StructuredData';
 import { buildBreadcrumbJsonLd, buildPageMetadata } from '@/lib/seo';
 
 export const metadata = buildPageMetadata({
-  title: 'Floor & Equipment Gallery',
+  title: 'Sanctuary & Equipment Lookbook',
   description:
-    'Tour Vicky’s Gym air-conditioned floors, dual cable crossovers, heavy dumbbells, outdoor synthetic turf lane, cardio studio, and steam recovery rooms.',
+    'Explore SYRO Innovative Fitness architectural floors, imported strength iron, elevated indoor running track, ice plunge & red-light Himalayan salt sauna, and SYRO Eats lounge.',
   path: '/gallery',
 });
 
@@ -21,31 +21,34 @@ export default function GalleryPage() {
           { name: 'Gallery', path: '/gallery' },
         ])}
       />
-      <section className="bg-[#0B0B0A] pt-28 pb-10 lg:pt-32">
+      <section className="bg-[var(--surface-950)] pt-28 pb-10 lg:pt-32">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
           <div className="max-w-3xl">
-            <p className="text-sm font-medium text-[var(--accent)]">Floor &amp; Equipment Tour</p>
-            <h1 className="mt-3 font-display text-4xl font-extrabold leading-[0.95] tracking-[-0.015em] text-[var(--text-primary)] sm:text-6xl">
-              Step inside our Dahisar &amp; Malad training spaces.
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--accent)]">
+              Architectural Sanctuary Lookbook
+            </p>
+            <h1 className="mt-3 font-display text-4xl font-semibold leading-[0.98] tracking-[-0.015em] text-[var(--text-primary)] sm:text-6xl">
+              Step inside our Mindspace &amp; Thakur Village{' '}
+              <em className="italic font-normal text-[var(--accent)]">sanctuaries</em>.
             </h1>
             <p className="mt-4 max-w-2xl text-base text-[var(--text-secondary)] leading-relaxed">
-              Click any photo to open full-screen view with keyboard arrow navigation. Filter by
-              strength zone, turf lane, cardio studio, or steam recovery.
+              Select any plate to inspect full-screen with keyboard arrow navigation. Filter by
+              strength floor, indoor track, contrast recovery suite, or SYRO Eats nutrition lounge.
             </p>
           </div>
 
           {/* Consent-First Photography Policy Callout */}
-          <div className="mt-8 flex flex-col gap-4 border border-white/12 bg-[#131311] p-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-8 flex flex-col gap-4 border border-white/12 bg-[#111114] p-5 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-start gap-3">
               <ShieldCheck
                 className="mt-0.5 h-5 w-5 shrink-0 text-[var(--accent)]"
                 aria-hidden="true"
               />
               <div className="text-xs sm:text-sm text-[var(--text-secondary)]">
-                <strong className="text-[var(--text-primary)]">Member Photo Consent Policy:</strong>{' '}
-                Every member photograph published on Vicky&apos;s Gym channels requires a signed
-                DPDP-compliant release form. We never publish candid floor photos without explicit
-                permission.
+                <strong className="text-[var(--text-primary)]">Member Privacy &amp; Consent Policy:</strong>{' '}
+                Every member photograph published on SYRO Innovative Fitness channels requires a
+                signed DPDP-compliant release form. We uphold strict privacy across all floors and
+                recovery suites.
               </div>
             </div>
             <a
@@ -63,8 +66,8 @@ export default function GalleryPage() {
       <GalleryFilterGrid />
 
       <FinalCtaBand
-        headline="Photos only tell half the story — feel the floor yourself"
-        subhead="Book a free trial tour at Kokanipada, C.S. Road, Dahisar West, or Malad East."
+        headline="Photography tells half the story — experience the sanctuary in person"
+        subhead="Reserve a private club tour at Mindspace (Malad West) or Thakur Village (Kandivali East)."
       />
     </>
   );

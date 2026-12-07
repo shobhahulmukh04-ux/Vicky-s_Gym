@@ -4,32 +4,36 @@ import { DAY_PASS_INFO, PRICING_PLANS, SITE_CONFIG, TRANSFORMATIONS } from './co
 import { LOCATIONS } from './config/location-data.ts';
 import { BLOG_ARTICLES } from './config/blog-data.ts';
 
-test('Verified Vicky’s Gym brand facts and pricing match client brief verbatim', () => {
-  assert.equal(SITE_CONFIG.proprietor, 'Vivek Bapu Kadam');
-  assert.equal(SITE_CONFIG.trademark.appId, '4116149');
-  assert.equal(SITE_CONFIG.domain, 'https://www.vickysgym.in');
-  assert.equal(SITE_CONFIG.email, 'vivekkadam7070@gmail.com');
+test('Verified SYRO Innovative Fitness brand facts and pricing match specification verbatim', () => {
+  assert.equal(SITE_CONFIG.brandName, 'SYRO');
+  assert.equal(SITE_CONFIG.legalName, 'SYRO Innovative Fitness');
+  assert.equal(SITE_CONFIG.domain, 'https://www.syrofitness.in');
+  assert.equal(SITE_CONFIG.email, 'concierge@syrofitness.in');
 
   const prices = Object.fromEntries(PRICING_PLANS.map((p) => [p.id, p.price]));
   assert.deepEqual(prices, {
-    monthly: 3000,
-    quarterly: 5500,
-    'half-yearly': 8000,
-    annual: 11000,
+    monthly: 5500,
+    quarterly: 13500,
+    'half-yearly': 22000,
+    annual: 36000,
   });
-  assert.equal(DAY_PASS_INFO.priceFormatted, '₹49');
-  assert.equal(DAY_PASS_INFO.provider, 'FlexIndia');
+  assert.equal(DAY_PASS_INFO.priceFormatted, 'Complimentary');
+  assert.equal(DAY_PASS_INFO.provider, 'Private Concierge');
 });
 
-test('All 3 required location pages and 3 blog articles exist with unique slugs and zero lorem ipsum', () => {
+test('Both Mumbai flagship club pages and 3 journal guides exist with unique slugs and zero lorem ipsum', () => {
   assert.deepEqual(
     LOCATIONS.map((l) => l.slug),
-    ['dahisar-east-kokanipada', 'dahisar-east-cs-road', 'malad-east']
+    ['malad-west-mindspace', 'kandivali-east-thakur-village']
   );
 
   assert.deepEqual(
     BLOG_ARTICLES.map((b) => b.slug),
-    ['gym-in-dahisar-east-guide', 'cardio-vs-weights-fat-loss', 'first-day-at-gym-beginner']
+    [
+      'luxury-gym-mindspace-malad-west-guide',
+      'cardio-vs-weights-fat-loss',
+      'first-day-at-gym-beginner',
+    ]
   );
 
   for (const story of TRANSFORMATIONS) {
