@@ -38,7 +38,7 @@ export function GalleryFilterGrid() {
                   'h-9 px-4 font-mono text-[11px] uppercase tracking-[0.14em] transition-colors cursor-pointer',
                   active
                     ? 'bg-[var(--accent)] text-[var(--accent-fg)] font-bold'
-                    : 'border border-white/15 bg-[#111114] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                    : 'border border-white/15 bg-[#1E1317] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                 )}
               >
                 {cat}

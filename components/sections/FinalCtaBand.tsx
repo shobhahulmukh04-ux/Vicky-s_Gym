@@ -3,8 +3,8 @@
 import React from 'react';
 import { ArrowUpRight, Phone } from 'lucide-react';
 import { SITE_CONFIG } from '@/lib/config/site';
-import { PondRippleLink } from '@/components/effects/PondRippleButton';
 import { MagneticField, MaskedLineReveal } from '@/components/effects/AtelierMotion';
+import { useConcierge } from '@/components/providers/ConciergeProvider';
 import { trackEvent } from '@/lib/analytics';
 
 interface FinalCtaBandProps {
@@ -16,6 +16,8 @@ export function FinalCtaBand({
   headline,
   subhead = 'Visit Link House (Mindspace, Malad West) or Vishnu Shivam Mall (Thakur Village, Kandivali East) for a guided tour, biomechanics check, and contrast recovery preview.',
 }: FinalCtaBandProps) {
+  const { openConcierge } = useConcierge();
+
   return (
     <section
       aria-label="Book your private club tour"
@@ -59,17 +61,20 @@ export function FinalCtaBand({
 
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center shrink-0">
           <MagneticField strength={0.18}>
-            <PondRippleLink
-              href="/free-trial"
-              onClick={() => trackEvent('cta_click', { location: 'final_cta_band' })}
-              className="group inline-flex h-12 w-full sm:w-auto items-center justify-center rounded-full bg-[#F4EFE6] px-8 text-[12px] font-semibold tracking-[0.14em] uppercase text-[#150D10] hover:bg-[var(--accent)] transition-colors whitespace-nowrap"
+            <button
+              type="button"
+              onClick={() => {
+                trackEvent('cta_click', { location: 'final_cta_band' });
+                openConcierge({ source: 'final_cta_band' });
+              }}
+              className="group inline-flex h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[#F4EFE6] px-8 text-[12px] font-semibold tracking-[0.14em] uppercase text-[#150D10] hover:bg-[var(--accent)] transition-colors whitespace-nowrap cursor-pointer"
             >
               <span>Book Private Tour</span>
               <ArrowUpRight
                 className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                 aria-hidden="true"
               />
-            </PondRippleLink>
+            </button>
           </MagneticField>
           <a
             href={SITE_CONFIG.primaryPhoneHref}

@@ -94,14 +94,14 @@ export function HeroSection() {
             preload="auto"
             onPlay={() => setIsPlaying(true)}
             onPause={() => setIsPlaying(false)}
-            className="h-full w-full object-cover object-[48%_45%] saturate-[0.84] contrast-[1.08] brightness-[0.84]"
+            className="h-full w-full object-cover object-[48%_45%] saturate-[0.94] contrast-[1.06] brightness-[0.94]"
           />
         </motion.div>
 
-        {/* Smoked Oxblood-Umber Museum Cinema Scrims: rich dark perimeter, unobstructed sprint corridor */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_90%_82%_at_50%_58%,rgba(21,13,16,0.22)_0%,rgba(21,13,16,0.72)_62%,rgba(21,13,16,0.92)_100%)]" />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#150D10]/72 via-transparent to-[#150D10]/94" />
-        <div className="absolute inset-x-0 bottom-0 h-52 bg-gradient-to-t from-[#150D10] via-[#150D10]/65 to-transparent" />
+        {/* Smoked Oxblood-Umber Museum Cinema Scrims: luminous sprint corridor with 4.5:1+ bottom typography contrast */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_92%_80%_at_54%_48%,rgba(21,13,16,0.10)_0%,rgba(21,13,16,0.60)_62%,rgba(21,13,16,0.88)_100%)]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#150D10]/65 via-transparent to-[#150D10]/94" />
+        <div className="absolute inset-x-0 bottom-0 h-60 bg-gradient-to-t from-[#150D10] via-[#150D10]/72 to-transparent" />
       </div>
 
       {/* Quiet Top Museum Coordinates Bar (Floating gracefully below transparent Header) */}

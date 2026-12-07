@@ -6,7 +6,6 @@ import { ArrowUpRight, Check } from 'lucide-react';
 import { DAY_PASS_INFO, PRICING_PLANS } from '@/lib/config/site';
 import { computeMembershipDailyValue } from '@/lib/forge';
 import { ImpactBreakReveal } from '@/components/effects/ImpactBreakReveal';
-import { PondRippleLink } from '@/components/effects/PondRippleButton';
 import { SilkCurtain } from '@/components/effects/PourScrollBar';
 import { MaskedLineReveal } from '@/components/effects/AtelierMotion';
 import { useConcierge } from '@/components/providers/ConciergeProvider';
@@ -163,7 +162,7 @@ export function PricingPreview({
                   />
                 )}
                 <div>
-                  <div className="flex items-start justify-between gap-3 text-xs">
+                  <div className="flex min-h-[3.5rem] items-start justify-between gap-3 text-xs">
                     <span className="font-display text-[1.55rem] font-medium leading-[1.08] tracking-[-0.015em]">
                       {plan.name}
                     </span>
@@ -241,23 +240,21 @@ export function PricingPreview({
                 </div>
 
                 <div className="mt-8">
-                  {plan.popular ? (
-                    <PondRippleLink
-                      href="/free-trial"
-                      onClick={() => trackEvent('cta_click', { location: `pricing_${plan.id}` })}
-                      className="flex h-12 w-full items-center justify-center rounded-full bg-[#F4EFE6] text-xs font-semibold uppercase tracking-[0.14em] text-[#150D10] hover:bg-[var(--accent)] transition-colors"
-                    >
-                      <span>{plan.ctaLabel}</span>
-                    </PondRippleLink>
-                  ) : (
-                    <Link
-                      href="/free-trial"
-                      onClick={() => trackEvent('cta_click', { location: `pricing_${plan.id}` })}
-                      className="flex h-12 w-full items-center justify-center rounded-full border border-[var(--paper-ink)] bg-transparent text-xs font-semibold uppercase tracking-[0.14em] text-[var(--paper-ink)] hover:bg-[var(--paper-ink)] hover:text-[var(--paper-100)] transition-colors"
-                    >
-                      {plan.ctaLabel}
-                    </Link>
-                  )}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      trackEvent('cta_click', { location: `pricing_${plan.id}` });
+                      openConcierge({ source: `pricing_${plan.id}` });
+                    }}
+                    className={cn(
+                      'flex h-12 w-full items-center justify-center rounded-full text-xs font-semibold uppercase tracking-[0.14em] transition-colors cursor-pointer',
+                      plan.popular
+                        ? 'bg-[#F4EFE6] text-[#150D10] hover:bg-[var(--accent)]'
+                        : 'border border-[var(--paper-ink)] bg-transparent text-[var(--paper-ink)] hover:bg-[var(--paper-ink)] hover:text-[var(--paper-100)]'
+                    )}
+                  >
+                    <span>{plan.ctaLabel}</span>
+                  </button>
                 </div>
               </div>
             );

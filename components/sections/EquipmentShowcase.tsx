@@ -113,7 +113,7 @@ export function EquipmentShowcase({
                   }}
                   aria-label={`Inspect photo plate: ${item.title}`}
                   className={cn(
-                    'relative w-full overflow-hidden bg-[#111114] text-left focus-visible:ring-2 focus-visible:ring-[var(--accent)] cursor-pointer',
+                    'relative w-full overflow-hidden bg-[#1E1317] text-left focus-visible:ring-2 focus-visible:ring-[var(--accent)] cursor-pointer',
                     aspectClass
                   )}
                 >
@@ -176,7 +176,7 @@ export function EquipmentShowcase({
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.97 }}
               transition={{ duration: 0.2 }}
-              className="relative z-10 w-full max-w-5xl border border-white/15 bg-[#111114]"
+              className="relative z-10 w-full max-w-5xl border border-white/15 bg-[#1E1317]"
             >
               <div className="relative aspect-[16/10] w-full bg-black">
                 <Image

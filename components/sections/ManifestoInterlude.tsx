@@ -17,29 +17,27 @@ function KineticWord({ word, italic, progress, range, reduced }: KineticWordProp
 
   if (reduced) {
     return (
-      <span
-        className={
-          italic
-            ? 'italic font-normal text-[var(--accent-ink)] mr-[0.24em] inline-block'
-            : 'mr-[0.24em] inline-block'
-        }
-      >
-        {word}
-      </span>
+      <>
+        <span className={italic ? 'italic font-normal text-[var(--accent-ink)] inline-block' : 'inline-block'}>
+          {word}
+        </span>{' '}
+      </>
     );
   }
 
   return (
-    <motion.span
-      style={{ opacity }}
-      className={
-        italic
-          ? 'italic font-normal text-[var(--accent-ink)] mr-[0.24em] inline-block will-change-[opacity]'
-          : 'mr-[0.24em] inline-block will-change-[opacity]'
-      }
-    >
-      {word}
-    </motion.span>
+    <>
+      <motion.span
+        style={{ opacity }}
+        className={
+          italic
+            ? 'italic font-normal text-[var(--accent-ink)] inline-block will-change-[opacity]'
+            : 'inline-block will-change-[opacity]'
+        }
+      >
+        {word}
+      </motion.span>{' '}
+    </>
   );
 }
 

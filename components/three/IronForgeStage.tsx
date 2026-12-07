@@ -16,7 +16,7 @@ import {
 } from 'lucide-react';
 import { LOADOUT_PRESETS, type LoadoutPreset } from '@/lib/forge';
 import { buildOlympicBarbellRig, type OlympicBarbellRig } from '@/components/three/barbellModel';
-import { PondRippleLink } from '@/components/effects/PondRippleButton';
+import { useConcierge } from '@/components/providers/ConciergeProvider';
 import { trackEvent } from '@/lib/analytics';
 import { cn } from '@/lib/utils';
 
@@ -31,13 +31,14 @@ interface CameraPreset {
 }
 
 const CAMERA_PRESETS: CameraPreset[] = [
-  { id: 'hero', label: 'Hero 3/4', position: [2.25, 1.38, 2.95], target: [0, 0.42, 0] },
-  { id: 'knurl', label: 'Knurling', position: [0.35, 0.72, 1.15], target: [0.22, 0.48, 0] },
-  { id: 'plate', label: 'Plate Face', position: [2.38, 0.56, 0.46], target: [1.02, 0.48, 0] },
-  { id: 'exploded', label: 'Exploded', position: [0.35, 1.95, 3.65], target: [0, 0.44, 0] },
+  { id: 'hero', label: 'Hero 3/4', position: [2.25, 1.38, 3.05], target: [0, 0.34, 0] },
+  { id: 'knurl', label: 'Knurling', position: [0.35, 0.72, 1.15], target: [0.22, 0.44, 0] },
+  { id: 'plate', label: 'Plate Face', position: [2.38, 0.54, 0.46], target: [1.02, 0.44, 0] },
+  { id: 'exploded', label: 'Exploded', position: [0.35, 1.95, 3.65], target: [0, 0.38, 0] },
 ];
 
 export function IronForgeStage() {
+  const { openConcierge } = useConcierge();
   const canvasMountRef = useRef<HTMLDivElement | null>(null);
   const rigRef = useRef<OlympicBarbellRig | null>(null);
   const requestRenderRef = useRef<(() => void) | null>(null);
@@ -142,10 +143,10 @@ export function IronForgeStage() {
       0.1,
       40
     );
-    camera.position.set(2.25, 1.38, 2.95);
+    camera.position.set(2.25, 1.38, 3.05);
 
     const controls = new OrbitControls(camera, renderer.domElement);
-    controls.target.set(0, 0.42, 0);
+    controls.target.set(0, 0.34, 0);
     controls.enableDamping = true;
     controls.dampingFactor = 0.07;
     controls.enablePan = false;
@@ -208,8 +209,8 @@ export function IronForgeStage() {
     }
 
     // Pre-allocated scratch vectors & colors for zero-GC render loop
-    const goalPos = new THREE.Vector3(2.25, 1.38, 2.95);
-    const goalTarget = new THREE.Vector3(0, 0.42, 0);
+    const goalPos = new THREE.Vector3(2.25, 1.38, 3.05);
+    const goalTarget = new THREE.Vector3(0, 0.34, 0);
     const targetBg = new THREE.Color(0x150d10);
     const targetKeyColor = new THREE.Color(0xfff0dc);
     const targetRimColor = new THREE.Color(0xb84a5e);
@@ -547,8 +548,8 @@ export function IronForgeStage() {
               </div>
             </div>
 
-            {/* Top-Right Compact Interaction Cue */}
-            <div className="pointer-events-none absolute top-4 right-4 sm:top-6 sm:right-6 z-10 hidden sm:flex items-center gap-2 rounded-full border border-white/14 bg-[#150D10]/94 px-4 py-2 font-mono text-[10.5px] uppercase tracking-[0.16em] text-[var(--text-secondary)]">
+            {/* Top-Right Quiet Unboxed Interaction Cue */}
+            <div className="pointer-events-none absolute top-5 right-5 sm:top-7 sm:right-7 z-10 hidden sm:flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.20em] text-[#F4EFE6]/68">
               <Eye className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
               <span>
                 {lightMode === 'flashlight'
@@ -557,9 +558,9 @@ export function IronForgeStage() {
               </span>
             </div>
 
-            {/* Collapsible Bottom Control Dock (Unobstructed Center Viewport) */}
-            <div className="absolute inset-x-3 bottom-3 sm:inset-x-5 sm:bottom-5 z-10">
-              <div className="border border-white/14 bg-[#150D10]/96">
+            {/* Flush Bottom Control Dock (Zero Viewport Bleed Underneath) */}
+            <div className="absolute inset-x-0 bottom-0 z-10">
+              <div className="border-t border-white/14 bg-[#150D10]/96">
                 <div className="flex items-center justify-between gap-3 px-4 py-2.5 border-b border-white/10">
                   <div className="flex items-center gap-2 text-xs text-[var(--text-secondary)]">
                     <span className="font-semibold text-[var(--text-primary)]">
@@ -721,19 +722,23 @@ export function IronForgeStage() {
               </p>
             </div>
             <div className="lg:col-span-4 lg:text-right">
-              <PondRippleLink
-                href="/free-trial"
-                onClick={() =>
+              <button
+                type="button"
+                onClick={() => {
                   trackEvent('cta_click', {
                     location: 'iron_forge_3d',
                     preset: selectedPreset.id,
-                  })
-                }
-                className="inline-flex h-12 w-full lg:w-auto items-center justify-center rounded-full bg-[#F4EFE6] px-7 text-xs font-semibold uppercase tracking-[0.14em] text-[#150D10] hover:bg-[var(--accent)] transition-colors whitespace-nowrap"
+                  });
+                  openConcierge({ source: `iron_forge_${selectedPreset.id}` });
+                }}
+                className="group inline-flex h-12 w-full lg:w-auto items-center justify-center gap-2 rounded-full bg-[#F4EFE6] px-7 text-xs font-semibold uppercase tracking-[0.14em] text-[#150D10] hover:bg-[var(--accent)] transition-colors whitespace-nowrap cursor-pointer"
               >
                 <span>Train This Track Free</span>
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </PondRippleLink>
+                <ArrowUpRight
+                  className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden="true"
+                />
+              </button>
             </div>
           </div>
         </div>

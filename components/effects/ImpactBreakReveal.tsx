@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { ArrowUpRight, Check, ShieldCheck } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { PondRippleLink } from '@/components/effects/PondRippleButton';
+import { useConcierge } from '@/components/providers/ConciergeProvider';
 import { trackEvent } from '@/lib/analytics';
 
 interface ShardSpec {
@@ -39,6 +39,7 @@ export function ImpactBreakReveal() {
   const [shattered, setShattered] = useState(false);
   const [bursting, setBursting] = useState(false);
   const prefersReduced = useReducedMotion();
+  const { openConcierge } = useConcierge();
 
   const triggerBreak = () => {
     if (shattered) return;
@@ -95,14 +96,20 @@ export function ImpactBreakReveal() {
               <span className="line-through opacity-55">₹2,500</span>{' '}
               <span className="text-[var(--accent)] font-bold text-base">₹0</span>
             </div>
-            <PondRippleLink
-              href="/free-trial"
-              onClick={() => trackEvent('cta_click', { location: 'value_stack_book_trial' })}
-              className="inline-flex h-12 items-center justify-center rounded-full bg-[#F4EFE6] px-8 text-xs font-semibold uppercase tracking-[0.14em] text-[#150D10] hover:bg-[var(--accent)] transition-colors whitespace-nowrap"
+            <button
+              type="button"
+              onClick={() => {
+                trackEvent('cta_click', { location: 'value_stack_book_trial' });
+                openConcierge({ source: 'value_stack_book_trial' });
+              }}
+              className="group inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#F4EFE6] px-8 text-xs font-semibold uppercase tracking-[0.14em] text-[#150D10] hover:bg-[var(--accent)] transition-colors whitespace-nowrap cursor-pointer"
             >
               <span>Claim Your ₹0 Club Tour</span>
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </PondRippleLink>
+              <ArrowUpRight
+                className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                aria-hidden="true"
+              />
+            </button>
           </div>
         </div>
       </div>

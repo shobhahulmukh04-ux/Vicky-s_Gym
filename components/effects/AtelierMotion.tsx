@@ -149,6 +149,8 @@ const CHAPTERS = [
   { id: 'manual', code: '05', label: 'Manual' },
   { id: 'floor-lookbook', code: '06', label: 'Lookbook' },
   { id: 'clubs', code: '07', label: 'Clubs' },
+  { id: 'reviews', code: '08', label: 'Members' },
+  { id: 'faq', code: '09', label: 'Concierge' },
 ] as const;
 
 /**
@@ -174,7 +176,7 @@ export function EditorialChapterRail() {
         }
       },
       {
-        rootMargin: '-32% 0px -48% 0px',
+        rootMargin: '-30% 0px -48% 0px',
         threshold: [0.05, 0.25, 0.5],
       }
     );
@@ -192,7 +194,7 @@ export function EditorialChapterRail() {
   return (
     <nav
       aria-label="Sanctuary chapters"
-      className="fixed right-4 top-1/2 z-30 hidden -translate-y-1/2 xl:flex flex-col items-end gap-2.5 rounded-full border border-[#F4EFE6]/14 bg-[#150D10]/72 px-3 py-4 backdrop-blur-md shadow-[0_12px_36px_rgba(0,0,0,0.35)]"
+      className="fixed right-5 top-1/2 z-30 hidden -translate-y-1/2 2xl:flex flex-col items-end gap-2.5 mix-blend-difference"
     >
       {CHAPTERS.map((chapter) => {
         const isActive = activeId === chapter.id;
@@ -207,10 +209,10 @@ export function EditorialChapterRail() {
           >
             <span
               className={cn(
-                'font-mono text-[9.5px] uppercase tracking-[0.18em] transition-all duration-300 hidden 2xl:inline',
+                'font-mono text-[9.5px] uppercase tracking-[0.18em] transition-all duration-300',
                 isActive
-                  ? 'opacity-100 text-[var(--accent)] translate-x-0'
-                  : 'opacity-0 translate-x-1 text-[#F4EFE6]/70 group-hover:opacity-95 group-hover:translate-x-0'
+                  ? 'opacity-100 text-[#F4EFE6] translate-x-0'
+                  : 'opacity-0 translate-x-1 text-[#F4EFE6]/75 group-hover:opacity-95 group-hover:translate-x-0'
               )}
             >
               {chapter.label}
@@ -219,7 +221,7 @@ export function EditorialChapterRail() {
               className={cn(
                 'font-mono text-[10px] tabular-nums transition-colors duration-200',
                 isActive
-                  ? 'text-[var(--accent)] font-semibold'
+                  ? 'text-[#F4EFE6] font-semibold'
                   : 'text-[#F4EFE6]/45 group-hover:text-[#F4EFE6]/90'
               )}
             >
@@ -230,8 +232,8 @@ export function EditorialChapterRail() {
               className={cn(
                 'h-[1px] transition-all duration-300',
                 isActive
-                  ? 'w-5 bg-[var(--accent)]'
-                  : 'w-2.5 bg-[#F4EFE6]/30 group-hover:w-4 group-hover:bg-[#F4EFE6]/75'
+                  ? 'w-5 bg-[#F4EFE6]'
+                  : 'w-2.5 bg-[#F4EFE6]/35 group-hover:w-4 group-hover:bg-[#F4EFE6]/80'
               )}
             />
           </button>

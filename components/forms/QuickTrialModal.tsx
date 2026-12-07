@@ -126,7 +126,7 @@ export function QuickTrialModal() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
             transition={{ duration: 0.2 }}
-            className="relative z-10 w-full max-w-md border border-white/15 bg-[#111114] p-6 shadow-2xl"
+            className="relative z-10 w-full max-w-md border border-white/15 bg-[var(--surface-900)] p-6 shadow-2xl"
           >
             <div className="flex items-start justify-between gap-4 mb-5">
               <div>
@@ -168,7 +168,7 @@ export function QuickTrialModal() {
                   href={result.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex h-12 w-full items-center justify-center gap-2 rounded-sm bg-[#25D366] text-sm font-bold text-[#052410]"
+                  className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#F4EFE6] text-xs font-semibold uppercase tracking-[0.14em] text-[#150D10] hover:bg-[var(--accent)] transition-colors"
                 >
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
                   <span>Confirm Faster on WhatsApp</span>
@@ -285,7 +285,7 @@ export function QuickTrialModal() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="flex h-12 w-full items-center justify-center gap-2 rounded-sm bg-[var(--accent)] text-sm font-semibold text-[var(--accent-fg)] hover:bg-[var(--accent-hover)] disabled:opacity-60 transition-colors cursor-pointer"
+                  className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#F4EFE6] text-xs font-semibold uppercase tracking-[0.16em] text-[#150D10] hover:bg-[var(--accent)] disabled:opacity-60 transition-colors cursor-pointer"
                 >
                   {isSubmitting ? (
                     <>

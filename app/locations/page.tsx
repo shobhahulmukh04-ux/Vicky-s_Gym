@@ -48,7 +48,7 @@ export default function LocationsIndexPage() {
             {LOCATIONS.map((loc, idx) => (
               <article
                 key={loc.slug}
-                className="overflow-hidden border border-white/12 bg-[#111114] flex flex-col justify-between"
+                className="overflow-hidden border border-white/12 bg-[#1E1317] flex flex-col justify-between"
               >
                 <div>
                   <div className="liquid-glass-card relative aspect-[16/10] w-full">
@@ -63,7 +63,7 @@ export default function LocationsIndexPage() {
                     />
                     <div
                       aria-hidden="true"
-                      className="absolute inset-0 bg-gradient-to-t from-[#111114] via-transparent to-transparent"
+                      className="absolute inset-0 bg-gradient-to-t from-[#1E1317] via-transparent to-transparent"
                     />
                     <div className="absolute bottom-3 left-5 z-20 font-mono text-xs font-semibold text-[var(--accent)]">
                       {loc.area} · {loc.rating}
@@ -121,7 +121,7 @@ export default function LocationsIndexPage() {
             {ADDITIONAL_NETWORK_AREAS.map((area) => (
               <div
                 key={area.name}
-                className="border-r border-b border-white/12 bg-[#111114] p-6 space-y-2"
+                className="border-r border-b border-white/12 bg-[#1E1317] p-6 space-y-2"
               >
                 <div className="flex items-center justify-between gap-2">
                   <h2 className="font-display text-2xl font-semibold text-[var(--text-primary)]">
@@ -139,7 +139,7 @@ export default function LocationsIndexPage() {
             ))}
           </div>
 
-          <div className="mt-6 border border-white/12 bg-[#111114]/70 p-6 text-sm text-[var(--text-secondary)]">
+          <div className="mt-6 border border-white/12 bg-[#1E1317]/70 p-6 text-sm text-[var(--text-secondary)]">
             <strong className="text-[var(--text-primary)]">
               Commuting from Goregaon West, Mindspace IT Park, Lokhandwala, or Borivali East?
             </strong>{' '}

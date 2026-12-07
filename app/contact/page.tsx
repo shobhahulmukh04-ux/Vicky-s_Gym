@@ -44,7 +44,7 @@ export default function ContactPage() {
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
           {/* Contact Info & Club Directory */}
           <div className="lg:col-span-6 space-y-5">
-            <div className="border border-white/12 bg-[#111114] p-6 space-y-4">
+            <div className="border border-white/12 bg-[#1E1317] p-6 space-y-4">
               <h2 className="font-display text-2xl font-semibold text-[var(--text-primary)]">
                 SYRO Concierge &amp; Direct Club Lines
               </h2>
@@ -80,7 +80,7 @@ export default function ContactPage() {
             {LOCATIONS.map((loc) => (
               <div
                 key={loc.slug}
-                className="border border-white/12 bg-[#111114] p-5 space-y-2"
+                className="border border-white/12 bg-[#1E1317] p-5 space-y-2"
               >
                 <div className="flex items-center justify-between gap-2">
                   <Link
@@ -115,7 +115,7 @@ export default function ContactPage() {
               {ADDITIONAL_NETWORK_AREAS.map((area) => (
                 <div
                   key={area.name}
-                  className="border border-white/12 bg-[#111114] p-4 text-xs"
+                  className="border border-white/12 bg-[#1E1317] p-4 text-xs"
                 >
                   <div className="font-bold text-[var(--text-primary)]">{area.name}</div>
                   <p className="mt-1 text-[var(--text-secondary)]">{area.address}</p>

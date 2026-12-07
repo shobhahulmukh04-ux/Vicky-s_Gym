@@ -38,7 +38,7 @@ export default function GalleryPage() {
           </div>
 
           {/* Consent-First Photography Policy Callout */}
-          <div className="mt-8 flex flex-col gap-4 border border-white/12 bg-[#111114] p-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-8 flex flex-col gap-4 border border-white/12 bg-[#1E1317] p-5 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-start gap-3">
               <ShieldCheck
                 className="mt-0.5 h-5 w-5 shrink-0 text-[var(--accent)]"

@@ -91,11 +91,16 @@ export function ConciergeProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if (!isOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') closeConcierge();
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, [isOpen, closeConcierge]);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -132,7 +137,7 @@ export function ConciergeProvider({ children }: { children: React.ReactNode }) {
       });
 
       const data = await res.json().catch(() => ({}));
-      if (!res.ok) {
+      if (!res.ok || !data?.ok) {
         setStatus('error');
         setErrorMessage(
           data?.error || 'Could not confirm your private tour right now. Please try WhatsApp below.'

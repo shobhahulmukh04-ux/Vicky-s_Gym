@@ -25,8 +25,9 @@ export function FaqAccordion({
 
   return (
     <section
+      id="faq"
       aria-labelledby="faq-section-heading"
-      className="bg-[var(--surface-900)] text-[var(--text-primary)] py-24 lg:py-36 border-t border-white/10"
+      className="scroll-mt-[72px] bg-[var(--surface-900)] text-[var(--text-primary)] py-24 lg:py-36 border-t border-white/10"
     >
       <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">

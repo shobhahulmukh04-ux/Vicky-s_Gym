@@ -61,7 +61,7 @@ export function ContactForm() {
     return (
       <div
         role="status"
-        className="border border-[var(--accent)] bg-[#111114] p-7 sm:p-8 space-y-5"
+        className="border border-[var(--accent)]/45 bg-[var(--surface-900)] p-7 sm:p-8 space-y-5"
       >
         <div className="flex items-center gap-2.5 text-[var(--success)]">
           <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
@@ -77,7 +77,7 @@ export function ContactForm() {
             href={successInfo.whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-11 items-center gap-2 bg-[#25D366] px-5 text-xs font-semibold text-[#052410]"
+            className="inline-flex h-11 items-center gap-2 rounded-full bg-[#F4EFE6] px-6 text-xs font-semibold uppercase tracking-[0.14em] text-[#150D10] hover:bg-[var(--accent)] transition-colors"
           >
             <MessageCircle className="h-4 w-4" aria-hidden="true" />
             <span>Continue on WhatsApp</span>
@@ -98,7 +98,7 @@ export function ContactForm() {
     <form
       onSubmit={handleSubmit(onSubmit)}
       noValidate
-      className="border border-white/12 bg-[#111114] p-6 sm:p-8 space-y-5"
+      className="border border-white/12 bg-[var(--surface-900)] p-6 sm:p-8 space-y-5"
     >
       <div className="hidden" aria-hidden="true">
         <input tabIndex={-1} autoComplete="off" {...register('website')} />
@@ -208,7 +208,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="inline-flex h-12 w-full items-center justify-center gap-2 bg-[var(--accent)] text-sm font-semibold text-[var(--accent-fg)] hover:bg-[var(--accent-hover)] disabled:opacity-60 transition-colors cursor-pointer"
+        className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#F4EFE6] text-xs font-semibold uppercase tracking-[0.16em] text-[#150D10] hover:bg-[var(--accent)] disabled:opacity-60 transition-colors cursor-pointer"
       >
         {isSubmitting ? (
           <>

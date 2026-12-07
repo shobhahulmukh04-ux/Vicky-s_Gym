@@ -28,8 +28,9 @@ export function TestimonialCarousel() {
 
   return (
     <section
+      id="reviews"
       aria-labelledby="reviews-heading"
-      className="bg-[var(--surface-950)] text-[var(--text-primary)] border-t border-white/10"
+      className="scroll-mt-[72px] bg-[var(--surface-950)] text-[var(--text-primary)] border-t border-white/10"
     >
       <FlashlightSurface beamRadius={460} className="py-24 lg:py-36">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">

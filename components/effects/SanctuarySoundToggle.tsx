@@ -140,9 +140,9 @@ export function SanctuarySoundToggle({ className }: { className?: string }) {
       {active ? (
         <>
           <span className="inline-flex items-end gap-[2px] h-3" aria-hidden="true">
-            <span className="w-[2px] h-2 bg-[var(--accent)] animate-pulse" />
-            <span className="w-[2px] h-3 bg-[var(--accent)] animate-pulse [animation-delay:150ms]" />
-            <span className="w-[2px] h-1.5 bg-[var(--accent)] animate-pulse [animation-delay:300ms]" />
+            <span className="w-[2px] h-2.5 origin-bottom bg-[var(--accent)] animate-[sanctuary-eq_1.1s_ease-in-out_infinite]" />
+            <span className="w-[2px] h-3 origin-bottom bg-[var(--accent)] animate-[sanctuary-eq_0.9s_ease-in-out_infinite_180ms]" />
+            <span className="w-[2px] h-2 origin-bottom bg-[var(--accent)] animate-[sanctuary-eq_1.25s_ease-in-out_infinite_320ms]" />
           </span>
           <Volume2 className="h-3 w-3 text-[var(--accent)] hidden sm:inline" aria-hidden="true" />
           <span>Ambient On</span>

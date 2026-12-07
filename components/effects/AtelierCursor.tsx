@@ -46,10 +46,15 @@ export function AtelierCursor() {
       setInteractive(isInteractive);
     };
 
+    let scrollRaf = 0;
     const handleScroll = () => {
-      const el = document.elementFromPoint(mouseX.get(), mouseY.get()) as HTMLElement | null;
-      const labelledZone = el?.closest<HTMLElement>('[data-cursor]');
-      setCursorLabel(labelledZone?.getAttribute('data-cursor') || null);
+      if (scrollRaf) return;
+      scrollRaf = window.requestAnimationFrame(() => {
+        scrollRaf = 0;
+        const el = document.elementFromPoint(mouseX.get(), mouseY.get()) as HTMLElement | null;
+        const labelledZone = el?.closest<HTMLElement>('[data-cursor]');
+        setCursorLabel(labelledZone?.getAttribute('data-cursor') || null);
+      });
     };
 
     const handleLeave = () => {
@@ -63,6 +68,7 @@ export function AtelierCursor() {
 
     return () => {
       window.cancelAnimationFrame(enableFrame);
+      if (scrollRaf) window.cancelAnimationFrame(scrollRaf);
       window.removeEventListener('pointermove', handleMove);
       window.removeEventListener('scroll', handleScroll);
       document.removeEventListener('mouseleave', handleLeave);

@@ -3,6 +3,8 @@ import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import {
+  GOAL_OPTIONS,
+  TIME_OPTIONS,
   buildWhatsAppUrl,
   createDuplicateGuard,
   createRateLimiter,
@@ -81,8 +83,8 @@ export async function POST(req: NextRequest) {
 
     const parsed = freeTrialSchema.safeParse({
       ...body,
-      preferredTime: body?.preferredTime || 'Evening Track & Iron (5:00 PM – 11:00 PM)',
-      goal: body?.goal || 'Longevity & General Fitness',
+      preferredTime: body?.preferredTime || TIME_OPTIONS[2],
+      goal: body?.goal || GOAL_OPTIONS[0],
       website: body?.website ?? '',
     });
 

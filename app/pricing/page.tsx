@@ -77,7 +77,7 @@ export default function PricingPage() {
             What&apos;s included in each membership tier.
           </h2>
 
-          <div className="overflow-x-auto border border-white/12 bg-[#111114]">
+          <div className="overflow-x-auto border border-white/12 bg-[#1E1317]">
             <table className="w-full min-w-[640px] border-collapse text-left text-sm">
               <thead>
                 <tr className="border-b border-white/12 text-xs text-[var(--text-secondary)]">

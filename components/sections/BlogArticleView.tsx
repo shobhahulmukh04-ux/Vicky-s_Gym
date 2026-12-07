@@ -76,7 +76,7 @@ export function BlogArticleView({ article }: BlogArticleViewProps) {
           </header>
 
           {/* Hero Image */}
-          <div className="liquid-glass-card relative mt-8 aspect-[16/9] w-full overflow-hidden border border-white/12 bg-[#111114]">
+          <div className="liquid-glass-card relative mt-8 aspect-[16/9] w-full overflow-hidden border border-white/12 bg-[#1E1317]">
             <Image
               src={article.heroImage}
               alt={article.heroAlt}
@@ -89,7 +89,7 @@ export function BlogArticleView({ article }: BlogArticleViewProps) {
           </div>
 
           {/* TL;DR Summary Box */}
-          <div className="mt-10 border border-[var(--accent)]/40 bg-[#111114] p-6 sm:p-7">
+          <div className="mt-10 border border-[var(--accent)]/40 bg-[#1E1317] p-6 sm:p-7">
             <div className="flex items-center gap-2 text-xs font-semibold text-[var(--accent)]">
               <BookOpen className="h-4 w-4" aria-hidden="true" />
               <span>Summary — 5 Key Takeaways</span>
@@ -110,7 +110,7 @@ export function BlogArticleView({ article }: BlogArticleViewProps) {
           {/* Layout with TOC Sidebar on Desktop */}
           <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-12">
             <aside className="lg:col-span-4 lg:sticky lg:top-24 lg:self-start space-y-6">
-              <div className="border border-white/12 bg-[#111114] p-5">
+              <div className="border border-white/12 bg-[#1E1317] p-5">
                 <div className="text-xs font-semibold text-[var(--text-primary)] mb-3">
                   Table of Contents
                 </div>
@@ -128,7 +128,7 @@ export function BlogArticleView({ article }: BlogArticleViewProps) {
                 </ol>
               </div>
 
-              <div className="border border-white/12 bg-[#111114] p-5 space-y-3">
+              <div className="border border-white/12 bg-[#1E1317] p-5 space-y-3">
                 <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--accent)]">
                   Visit the Sanctuary
                 </div>
@@ -173,7 +173,7 @@ export function BlogArticleView({ article }: BlogArticleViewProps) {
                     </h3>
                   )}
                   {sec.bullets && (
-                    <ul className="space-y-3 border border-white/12 bg-[#111114] p-5 text-sm text-[var(--text-primary)]/90">
+                    <ul className="space-y-3 border border-white/12 bg-[#1E1317] p-5 text-sm text-[var(--text-primary)]/90">
                       {sec.bullets.map((b, i) => (
                         <li key={b} className="flex items-start gap-3">
                           <span className="mt-0.5 font-mono text-xs font-bold text-[var(--accent)] tabular-nums shrink-0">
@@ -196,7 +196,7 @@ export function BlogArticleView({ article }: BlogArticleViewProps) {
                   {article.faqs.map((faq) => (
                     <div
                       key={faq.question}
-                      className="border border-white/12 bg-[#111114] p-5"
+                      className="border border-white/12 bg-[#1E1317] p-5"
                     >
                       <h3 className="font-display text-lg font-semibold text-[var(--text-primary)]">
                         {faq.question}
@@ -210,7 +210,7 @@ export function BlogArticleView({ article }: BlogArticleViewProps) {
               </section>
 
               {/* Author Box */}
-              <div className="border border-white/12 bg-[#111114] p-6 text-xs text-[var(--text-secondary)]">
+              <div className="border border-white/12 bg-[#1E1317] p-6 text-xs text-[var(--text-secondary)]">
                 <div className="font-display text-base font-semibold text-[var(--text-primary)]">
                   About {article.author}
                 </div>
@@ -229,7 +229,7 @@ export function BlogArticleView({ article }: BlogArticleViewProps) {
                 <Link
                   key={post.slug}
                   href={`/blog/${post.slug}`}
-                  className="group border border-white/12 bg-[#111114] p-6 hover:border-[var(--accent)] transition-colors flex flex-col justify-between gap-4"
+                  className="group border border-white/12 bg-[#1E1317] p-6 hover:border-[var(--accent)] transition-colors flex flex-col justify-between gap-4"
                 >
                   <div>
                     <div className="font-mono text-xs text-[var(--accent)]">

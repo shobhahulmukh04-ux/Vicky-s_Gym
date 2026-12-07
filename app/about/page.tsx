@@ -77,7 +77,7 @@ export default function AboutPage() {
               </p>
 
               <div className="mt-7 grid grid-cols-2 border-t border-l border-white/12">
-                <div className="border-r border-b border-white/12 bg-[#111114] p-5">
+                <div className="border-r border-b border-white/12 bg-[#1E1317] p-5">
                   <Award className="h-5 w-5 text-[var(--accent)]" aria-hidden="true" />
                   <div className="mt-2 font-mono text-sm font-semibold text-[var(--text-primary)]">
                     4.9★ Member Rating
@@ -86,7 +86,7 @@ export default function AboutPage() {
                     Verified across Mindspace &amp; Thakur Village
                   </div>
                 </div>
-                <div className="border-r border-b border-white/12 bg-[#111114] p-5">
+                <div className="border-r border-b border-white/12 bg-[#1E1317] p-5">
                   <ShieldCheck className="h-5 w-5 text-[var(--accent)]" aria-hidden="true" />
                   <div className="mt-2 font-mono text-sm font-semibold text-[var(--text-primary)]">
                     6 Architectural Zones
@@ -99,7 +99,7 @@ export default function AboutPage() {
             </div>
 
             <div className="lg:col-span-6">
-              <div className="liquid-glass-card relative aspect-[4/3] overflow-hidden border border-white/15 bg-[#111114]">
+              <div className="liquid-glass-card relative aspect-[4/3] overflow-hidden border border-white/15 bg-[#1E1317]">
                 <Image
                   src="/images/syro-hero-club.jpg"
                   alt="SYRO Innovative Fitness flagship architectural training floor in Mindspace, Malad West"
@@ -122,7 +122,7 @@ export default function AboutPage() {
               {TIMELINE.map((step) => (
                 <div
                   key={step.year}
-                  className="border-r border-b border-white/12 bg-[#111114] p-6"
+                  className="border-r border-b border-white/12 bg-[#1E1317] p-6"
                 >
                   <div className="font-mono text-sm uppercase tracking-[0.16em] font-semibold text-[var(--accent)]">
                     {step.year}
@@ -140,7 +140,7 @@ export default function AboutPage() {
 
           {/* Values Strip */}
           <div className="mt-10 grid grid-cols-1 md:grid-cols-2 border-t border-l border-white/12">
-            <div className="border-r border-b border-white/12 bg-[#111114] p-6 flex items-start gap-4">
+            <div className="border-r border-b border-white/12 bg-[#1E1317] p-6 flex items-start gap-4">
               <Users className="h-6 w-6 shrink-0 text-[var(--accent)]" aria-hidden="true" />
               <div>
                 <h3 className="font-display text-xl font-semibold text-[var(--text-primary)]">
@@ -152,7 +152,7 @@ export default function AboutPage() {
                 </p>
               </div>
             </div>
-            <div className="border-r border-b border-white/12 bg-[#111114] p-6 flex items-start gap-4">
+            <div className="border-r border-b border-white/12 bg-[#1E1317] p-6 flex items-start gap-4">
               <MapPin className="h-6 w-6 shrink-0 text-[var(--accent)]" aria-hidden="true" />
               <div>
                 <h3 className="font-display text-xl font-semibold text-[var(--text-primary)]">

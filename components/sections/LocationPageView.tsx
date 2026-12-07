@@ -323,7 +323,7 @@ export function LocationPageView({ location }: LocationPageViewProps) {
               <Link
                 key={branch.slug}
                 href={`/locations/${branch.slug}`}
-                className="group flex items-center justify-between border-r border-b border-white/12 bg-[#111114] p-6 hover:bg-white/[0.04] transition-colors"
+                className="group flex items-center justify-between border-r border-b border-white/12 bg-[#1E1317] p-6 hover:bg-white/[0.04] transition-colors"
               >
                 <div>
                   <div className="font-display text-2xl font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors">

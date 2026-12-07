@@ -112,7 +112,7 @@ export function FreeTrialForm({
       <div
         role="status"
         aria-live="polite"
-        className="border border-[var(--accent)]/60 bg-[#111114] p-7 sm:p-9 space-y-6"
+        className="border border-[var(--accent)]/45 bg-[var(--surface-900)] p-7 sm:p-9 space-y-6"
       >
         <div className="flex items-start gap-3">
           <CheckCircle2 className="mt-0.5 h-7 w-7 shrink-0 text-[var(--success)]" aria-hidden="true" />
@@ -151,14 +151,14 @@ export function FreeTrialForm({
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackEvent('whatsapp_click', { location: 'trial_success' })}
-            className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-sm bg-[#25D366] px-6 text-sm font-bold text-[#052410] hover:brightness-105 transition-all"
+            className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-[#F4EFE6] px-6 text-xs font-semibold uppercase tracking-[0.14em] text-[#150D10] hover:bg-[var(--accent)] transition-colors"
           >
             <MessageCircle className="h-4 w-4" aria-hidden="true" />
             <span>Open WhatsApp Concierge</span>
           </a>
           <a
             href={SITE_CONFIG.primaryPhoneHref}
-            className="inline-flex h-12 items-center justify-center gap-2 rounded-sm border border-[var(--surface-700)] px-6 text-sm font-semibold text-[var(--text-primary)] hover:border-[var(--accent)] font-mono tabular-nums"
+            className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-white/20 px-6 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--text-primary)] hover:border-[var(--accent)] font-mono tabular-nums transition-colors"
           >
             <Phone className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
             <span>Call Desk</span>
@@ -196,7 +196,7 @@ export function FreeTrialForm({
       onSubmit={handleSubmit(onSubmit)}
       onFocus={handleFirstInteraction}
       noValidate
-      className="border border-white/12 bg-[#111114] p-6 sm:p-8 space-y-5"
+      className="border border-white/12 bg-[var(--surface-900)] p-6 sm:p-8 space-y-5"
     >
       {/* Hidden Honeypot */}
       <div className="hidden" aria-hidden="true">
@@ -424,7 +424,7 @@ export function FreeTrialForm({
       <button
         type="submit"
         disabled={isSubmitting}
-        className="flex h-13 w-full items-center justify-center gap-2 rounded-sm bg-[var(--accent)] text-sm font-semibold text-[var(--accent-fg)] hover:bg-[var(--accent-hover)] disabled:opacity-60 transition-colors cursor-pointer"
+        className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#F4EFE6] text-xs font-semibold uppercase tracking-[0.16em] text-[#150D10] hover:bg-[var(--accent)] disabled:opacity-60 transition-colors cursor-pointer"
       >
         {isSubmitting ? (
           <>

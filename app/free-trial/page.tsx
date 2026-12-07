@@ -47,7 +47,7 @@ export default function FreeTrialPage() {
 
           {/* Desktop / Tablet Sanctuary Trust Sidebar */}
           <aside className="lg:col-span-5 space-y-5">
-            <div className="overflow-hidden border border-white/12 bg-[#111114]">
+            <div className="overflow-hidden border border-white/12 bg-[#1E1317]">
               <div className="liquid-glass-card relative aspect-[16/10] w-full">
                 <Image
                   src="/images/syro-hero-club.jpg"
@@ -60,7 +60,7 @@ export default function FreeTrialPage() {
                 />
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-[#111114] via-transparent to-transparent"
+                  className="absolute inset-0 bg-gradient-to-t from-[#1E1317] via-transparent to-transparent"
                 />
               </div>
               <div className="p-6 space-y-4">
@@ -90,7 +90,7 @@ export default function FreeTrialPage() {
               </div>
             </div>
 
-            <div className="border border-white/12 bg-[#111114] p-6 space-y-3 text-xs text-[var(--text-secondary)]">
+            <div className="border border-white/12 bg-[#1E1317] p-6 space-y-3 text-xs text-[var(--text-secondary)]">
               <div className="flex items-center gap-2 font-semibold text-[var(--text-primary)]">
                 <Clock className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
                 <span>Open 7 Days a Week</span>

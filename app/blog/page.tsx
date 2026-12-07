@@ -44,7 +44,7 @@ export default function BlogHubPage() {
             {BLOG_ARTICLES.map((post, idx) => (
               <article
                 key={post.slug}
-                className="group overflow-hidden border border-white/12 bg-[#111114] flex flex-col justify-between"
+                className="group overflow-hidden border border-white/12 bg-[#1E1317] flex flex-col justify-between"
               >
                 <div>
                   <Link

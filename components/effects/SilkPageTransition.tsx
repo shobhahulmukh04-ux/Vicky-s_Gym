@@ -19,10 +19,9 @@ export function SilkPageTransition({ children }: { children: React.ReactNode }) 
   return (
     <motion.div
       key={pathname}
-      initial={{ opacity: 0.92, y: 8 }}
-      animate={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0.92 }}
+      animate={{ opacity: 1 }}
       transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-      className="will-change-transform"
     >
       {children}
     </motion.div>
